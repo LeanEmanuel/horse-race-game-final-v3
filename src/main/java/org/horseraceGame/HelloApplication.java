@@ -1,4 +1,4 @@
-package org.example.demo;
+package org.horseraceGame;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
