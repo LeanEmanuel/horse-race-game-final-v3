@@ -1,8 +1,8 @@
-module org.horseraceGame {
+module org.horseracegame {
     requires javafx.controls;
     requires javafx.fxml;
 
 
-    opens org.horseraceGame to javafx.fxml;
-    exports org.horseraceGame;
+    opens org.horseracegame to javafx.fxml;
+    exports org.horseracegame;
 }
