@@ -5,4 +5,5 @@ module org.horseracegame {
 
     opens org.horseracegame to javafx.fxml;
     exports org.horseracegame;
+    exports org.horseracegame.controllers;
 }

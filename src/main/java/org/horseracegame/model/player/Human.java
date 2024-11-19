@@ -1,0 +1,8 @@
+package org.horseracegame.model.player;
+
+public class Human extends Player {
+    public Human(String userName, int bankroll) {
+        super(userName, bankroll);
+    }
+
+}
