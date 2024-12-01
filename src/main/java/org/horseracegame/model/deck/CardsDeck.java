@@ -13,6 +13,7 @@ import java.util.Iterator;
  */
 public class CardsDeck {
     private HashSet<Card> cardsDeck = new HashSet<>(); // The Deck himself
+    private int initialDeckSize;
     private int[] num = {1, 2, 3, 4, 5, 6, 7, 8, 9}; // The numbers who use to create Deck
     private CardSuit[] cardSuits = {CardSuit.GOLD, CardSuit.CLUBS, CardSuit.CUPS, CardSuit.SWORDS}; // The suits to create Deck
     private CardFace[] cardFaces = {CardFace.JACK, CardFace.KNIGHT, CardFace.KING}; // Figures/face to create Deck
@@ -37,6 +38,8 @@ public class CardsDeck {
                 cardsDeck.add(card);
             }
         }
+
+        this.initialDeckSize = cardsDeck.size();
     }
 
 
@@ -122,4 +125,10 @@ public class CardsDeck {
     public HashSet<Card> getCards() {
         return new HashSet<>(cardsDeck);
     }
+
+    //Retorna tamaña inicial de deck para los test
+    public int getInitialDeckSize() {
+        return initialDeckSize;
+    }
+
 }
