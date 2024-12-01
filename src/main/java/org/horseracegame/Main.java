@@ -14,10 +14,9 @@ import org.horseracegame.view.ConsoleView;
 import java.util.Objects;
 
 
-public class Main {
+public class Main extends Application {
 
-    /* extends Application
-         @Override
+    @Override
     public void start(Stage primaryStage) throws Exception {
         BorderPane root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
         Scene scene = new Scene(root);
@@ -29,8 +28,6 @@ public class Main {
     public static void main(String[] args) {
         launch(args);
     }
-
-     */
 
 
     /**
@@ -56,7 +53,7 @@ public class Main {
      * @author Roger Navarro
      */
 
-
+/*
     public static void main(String[] args) {
 
         PlayerManager playerManager = new PlayerManager();
@@ -67,4 +64,5 @@ public class Main {
 
         gameController.init();
     }
+*/
 }
