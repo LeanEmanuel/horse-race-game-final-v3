@@ -12,9 +12,11 @@ import org.horseracegame.view.ConsoleView;
 
 import java.util.Objects;
 
-public class Main extends Application {
 
-    @Override
+public class Main {
+
+    /* extends Application
+         @Override
     public void start(Stage primaryStage) throws Exception {
         VBox root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
         Scene scene = new Scene(root);
@@ -26,6 +28,9 @@ public class Main extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
+     */
+
 
     /**
      * Entry point for the Horse Race Betting game application.
@@ -48,7 +53,9 @@ public class Main extends Application {
      * @author Samuel Mateos
      * @author Leandro Struni
      * @author Roger Navarro
-     *//*
+     */
+
+
     public static void main(String[] args) {
 
         PlayerManager playerManager = new PlayerManager();
@@ -58,5 +65,5 @@ public class Main extends Application {
         GameController gameController = new GameController(playerManager, gameHorsesRace, consoleView);
 
         gameController.init();
-    }*/
+    }
 }
