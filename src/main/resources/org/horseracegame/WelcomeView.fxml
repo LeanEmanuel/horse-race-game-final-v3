@@ -4,47 +4,48 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane style="-fx-background-image: url('/extraResources/javaFXImages/horseRaceMain.png');
+<BorderPane style="-fx-background-image: url(horseRaceMain.png);
            -fx-background-size: cover;
            -fx-background-repeat: no-repeat;"
+            fx:controller="org.horseracegame.controllers.WelcomeController"
             maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
     <top>
-        <Label alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Horse Race Game" BorderPane.alignment="CENTER">
+        <Label alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Horse Race Game" BorderPane.alignment="CENTER" textFill="white">
             <BorderPane.margin>
                 <Insets bottom="10.0" />
             </BorderPane.margin>
         </Label>
     </top>
-   <left>
-       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="150.0">
-           <children>
-               <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="New Game">
-                   <VBox.margin>
-                       <Insets bottom="10.0" top="10.0" />
-                   </VBox.margin></Button>
-               <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Next Race">
-                   <VBox.margin>
-                       <Insets bottom="10.0" top="10.0" />
-                   </VBox.margin></Button>
-               <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Game Rules">
-                   <VBox.margin>
-                       <Insets bottom="10.0" top="10.0" />
-                   </VBox.margin></Button>
-               <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Exit">
-                   <VBox.margin>
-                       <Insets bottom="10.0" top="10.0" />
-                   </VBox.margin></Button>
-           </children></VBox>
-   </left>
-   <center>
+    <left>
+        <VBox alignment="CENTER" prefHeight="400.0" prefWidth="150.0">
+            <children>
+                <Button fx:id="newGameButton" onAction="#goToPlayerCreation" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="New Game">
+                    <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </VBox.margin></Button>
+                <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Next Race">
+                    <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </VBox.margin></Button>
+                <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Game Rules">
+                    <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </VBox.margin></Button>
+                <Button fx:id="exitButton" onAction="#exitApp" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Exit">
+                    <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </VBox.margin></Button>
+            </children></VBox>
+    </left>
+    <center>
         <VBox alignment="TOP_CENTER" prefHeight="346.0" prefWidth="650.0" spacing="10.0" BorderPane.alignment="CENTER">
             <children>
                 <Label fx:id="dynamicText" style="-fx-font-size: 14px;" text="Dynamic Content Here" wrapText="true" />
             </children>
         </VBox>
-   </center>
+    </center>
     <bottom>
-        <Label alignment="CENTER" style="-fx-font-size: 12px;" text="© 2024 Horse Race Game. All rights reserved." BorderPane.alignment="CENTER">
+        <Label alignment="CENTER" style="-fx-font-size: 12px;" text="© 2024 Horse Race Game. All rights reserved." BorderPane.alignment="BOTTOM_RIGHT" textFill="white">
             <BorderPane.margin>
                 <Insets top="10.0" />
             </BorderPane.margin>
