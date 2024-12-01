@@ -18,7 +18,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws Exception {
         VBox root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
         Scene scene = new Scene(root);
-        primaryStage.setTitle("Welcome");
+        primaryStage.setTitle("Game Horse Race");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
