@@ -3,6 +3,7 @@ package org.horseracegame;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.horseracegame.controllers.GameController;
@@ -16,7 +17,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        VBox root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
+        BorderPane root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
         Scene scene = new Scene(root);
         primaryStage.setTitle("Welcome");
         primaryStage.setScene(scene);
