@@ -88,7 +88,7 @@ public class CardsDeck {
 
     /**
      * Returns a random card from the card deck and removes it.
-     *
+     * <p>
      * This method selects a card randomly from the deck, removes it, and returns it.
      * If the deck is empty, it throws a {@link GameExceptions.DeckEmptyException}.
      *
@@ -109,4 +109,17 @@ public class CardsDeck {
         return drawnCard;
     }
 
+    //Méto-do que devuelve true si esta la carta en el Set
+    public boolean contains(Card card) {
+        return cardsDeck.contains(card);
+    }
+
+    public void clear() {
+        cardsDeck.clear();
+    }
+
+    //Retorna una copia del conjunto de cartas
+    public HashSet<Card> getCards() {
+        return new HashSet<>(cardsDeck);
+    }
 }
