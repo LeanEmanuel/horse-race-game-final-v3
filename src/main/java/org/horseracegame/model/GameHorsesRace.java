@@ -234,6 +234,11 @@ public class GameHorsesRace {
     public Card getLastDrawnCard() {
         return lastDrawnCard;
     }
+
+
+    public CardsDeck getCardsDeck() {
+        return cardsDeck;
+    }
 }
 
 
