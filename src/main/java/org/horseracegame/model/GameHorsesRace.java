@@ -1,6 +1,7 @@
 package org.horseracegame.model;
 
 
+import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
@@ -53,7 +54,7 @@ public class GameHorsesRace {
      * This method draws a card from the deck, moves the horse corresponding to the suit of the drawn card,
      * and increments the turn counter.
      */
-    public boolean takeTurn() {
+    public boolean takeTurn() throws GameExceptions.DeckEmptyException {
         if (cardsDeck.isDeckEmpty()) {
             prepareDeck();
         }
@@ -81,7 +82,7 @@ public class GameHorsesRace {
      *
      * @return Card The card drawn from the deck.
      */
-    private Card drawCard() {
+    private Card drawCard() throws GameExceptions.DeckEmptyException {
         return cardsDeck.getCardFromDeck();
     }
 
@@ -126,9 +127,15 @@ public class GameHorsesRace {
 
     /**
      * Modifies the deck according to the rules of the "GameHorsesRace".
+     * <p>
      * This method performs the following actions:
-     * Moves all knight cards (KNIGHT) to a separate list for use in the game.
-     * Removes all king cards (KING) from the deck, as they are not needed in this game.
+     * Moves all knight cards (KNIGHT) to a separate list (cardsKnight) for use in the game.
+     * Removes all king cards (KING) from the deck, as they are not required in this game.</p>
+     * <p>
+     * After extracting the knight cards, they are sorted in ascending order of suit priority
+     * using the getSuitPriority(CardSuit) method.</p>
+     * <p>
+     * The modifications are applied directly to the cardsDeck and cardsKnight collections.</p>
      */
     private void modifyDeck() {
         cardsKnight = new ArrayList<>();
@@ -153,7 +160,20 @@ public class GameHorsesRace {
         });
     }
 
-    //Método para ordenar
+    /**
+     * Retrieves the priority of a card suit in a predefined order.
+     * <p>
+     * This method assigns a priority value based on the card suit.
+     * The values are defined as follows:
+     * SWORDS -> 1
+     * CUPS -> 2
+     * CLUBS -> 3
+     * GOLD -> 4
+     *
+     * @param suit the card suit ({@link CardSuit}) for which the priority is to be determined.
+     * @return an integer representing the priority of the suit, where 1 is the highest priority and 4 is the lowest.
+     * </p>
+     */
     private int getSuitPriority(CardSuit suit) {
         return switch (suit) {
             case SWORDS -> 1;

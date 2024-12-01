@@ -1,6 +1,7 @@
 package org.horseracegame.controllers;
 
 
+import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
@@ -120,7 +121,12 @@ public class GameController {
         do {
 
             consoleView.displayCurrentTurn(gameHorsesRace.getCurrentTurn());
-            movesForward = gameHorsesRace.takeTurn(); // take a turn and make the necessary changes to the state of the game.
+            try {
+                movesForward = gameHorsesRace.takeTurn(); // take a turn and make the necessary changes to the state of the game.
+            } catch (GameExceptions.DeckEmptyException e) {
+                consoleView.displayError(e.getMessage());
+                return null;
+            }
             consoleView.displayBoard(gameHorsesRace.getBoard(), gameHorsesRace.getLastDrawnCard(), movesForward);
             winner = gameHorsesRace.getWinner(); // Checks if there is a winner after the turn.
 

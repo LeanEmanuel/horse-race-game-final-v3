@@ -637,4 +637,9 @@ public class ConsoleView {
                                 (Colors.colorize("🐴 "+playerName,Colors.ORANGE)+
                                 Colors.colorize(" won "+ earnings + " \uD83C\uDF6A chips.", Colors.BLUE))));
     }
+
+    //Method para mostrar mensaje de error
+    public void displayError(String message) {
+        System.err.println("ERROR: " + message);
+    }
 }
