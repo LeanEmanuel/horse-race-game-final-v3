@@ -1,13 +1,13 @@
 package org.horseracegame.model;
 
 
-
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
 import org.horseracegame.model.deck.FacedCard;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 import static org.horseracegame.model.deck.CardFace.KING;
 import static org.horseracegame.model.deck.CardFace.KNIGHT;
@@ -132,15 +132,35 @@ public class GameHorsesRace {
      */
     private void modifyDeck() {
         cardsKnight = new ArrayList<>();
-        for (int i = cardsDeck.getDeckSize() - 1; i >= 0; i--) {
-            Card card = cardsDeck.getCardAt(i);
+
+        Iterator<Card> iterator = cardsDeck.iterator();
+        while (iterator.hasNext()) {
+            Card card = iterator.next();
+
             if (card instanceof FacedCard && ((FacedCard) card).getFace() == KNIGHT) {
                 cardsKnight.add(card);
-                cardsDeck.removeCard(card);
+                iterator.remove();
             } else if (card instanceof FacedCard && ((FacedCard) card).getFace() == KING) {
-                cardsDeck.removeCard(card);
+                iterator.remove();
             }
         }
+
+        cardsKnight.sort((card1, card2) -> {
+            CardSuit suit1 = card1.getSuit();
+            CardSuit suit2 = card2.getSuit();
+
+            return getSuitPriority(suit1) - getSuitPriority(suit2);
+        });
+    }
+
+    //Método para ordenar
+    private int getSuitPriority(CardSuit suit) {
+        return switch (suit) {
+            case SWORDS -> 1;
+            case CUPS -> 2;
+            case CLUBS -> 3;
+            case GOLD -> 4;
+        };
     }
 
 
@@ -175,7 +195,7 @@ public class GameHorsesRace {
 
     /**
      * Get the current turn number og the game.
-     *
+     * <p>
      * This method returns the current turn count, allowing other components
      * to track the progression of turns within the game.
      *

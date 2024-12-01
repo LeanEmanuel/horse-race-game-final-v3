@@ -1,6 +1,8 @@
 package org.horseracegame.model.deck;
 
-import java.util.ArrayList;
+
+import java.util.HashSet;
+import java.util.Iterator;
 
 /**
  * Represents a deck of cards for the game.
@@ -8,11 +10,10 @@ import java.util.ArrayList;
  * managing the cards, and providing methods to draw and remove cards.
  */
 public class CardsDeck {
-    private ArrayList<Card> cardsDeck = new ArrayList<>(); // The Deck himself
+    private HashSet<Card> cardsDeck = new HashSet<>(); // The Deck himself
     private int[] num = {1, 2, 3, 4, 5, 6, 7, 8, 9}; // The numbers who use to create Deck
     private CardSuit[] cardSuits = {CardSuit.GOLD, CardSuit.CLUBS, CardSuit.CUPS, CardSuit.SWORDS}; // The suits to create Deck
     private CardFace[] cardFaces = {CardFace.JACK, CardFace.KNIGHT, CardFace.KING}; // Figures/face to create Deck
-    private ArrayList<Integer> cardNumber; //  To store the index of card who has been distributed yet
 
     /**
      * Constructor to create the cards deck every time you want to play
@@ -33,9 +34,12 @@ public class CardsDeck {
                 cardsDeck.add(card);
             }
         }
-        cardNumber = new ArrayList<>();
     }
 
+    //Mét-odo para iterar el mazo de cartas
+    public Iterator<Card> iterator(){
+        return cardsDeck.iterator();
+    }
 
     /**
      * Returns the size of the card deck.
@@ -54,7 +58,7 @@ public class CardsDeck {
      *          false otherwise.
      */
     public boolean isDeckEmpty(){
-        return cardNumber.size() == cardsDeck.size();
+        return cardsDeck.isEmpty();
     }
 
 
@@ -69,34 +73,29 @@ public class CardsDeck {
 
 
     /**
-     * Sets the indices of the cards that have already been distributed.
-     *
-     * @param cardNumber The list of indices of cards that have been distributed.
-     */
-    public void setCardNumber(ArrayList<Integer> cardNumber) {
-        this.cardNumber = cardNumber;
-    }
-
-
-    /**
      * Method Return a card from the card deck
      *
      * @return A card  from the deck
      */
     public Card getCardFromDeck() {
-        Card drawCard;
-        int cardIndex = checkDistributedCardNumbers();
+        if (cardsDeck.isEmpty()) {
+            return null; //cuando no hay cartas disponibles, TODO: Lanzar exception
+        }
+        // Selecciona una carta aleatoria y la elimina del mazo
+        Card drawnCard = cardsDeck.stream()
+                .skip((int) (Math.random()*cardsDeck.size()))
+                .findFirst()
+                .orElse(null);
+        cardsDeck.remove(drawnCard);
+        return drawnCard;
 
-        drawCard = cardsDeck.get(cardIndex);
-        return drawCard;
     }
-
-
     /**
      * Helper method that returns a random card from Deck that has not been given before
      *
      * @return AN int number that represent the index from the deck
      */
+    /*
     private int checkDistributedCardNumbers() {
         boolean found;
         int cardNumber;
@@ -116,14 +115,17 @@ public class CardsDeck {
         return cardNumber;
     }
 
-
+*/
     /**
      * Returns the card at the specified index.
      *
      * @param i The index of the card.
      * @return The card at the specified index.
      */
+    /*
     public Card getCardAt(int i) {
         return cardsDeck.get(i);
     }
+    */
+
 }
