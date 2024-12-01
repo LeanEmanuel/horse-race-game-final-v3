@@ -18,14 +18,34 @@ public class GameHorseRaceTest {
     }
 
 
+    /**
+     * Test to verify that the deck is recreated automatically when empty.
+     * <p>
+     * This test performs the following actions:
+     * 1. Retrieves the initial deck size and calculates the expected size after applying game rules
+     *    (removal of 4 knights and 4 kings).
+     * 2. Empties the deck by calling `takeTurn()` repeatedly until the deck is empty.
+     * 3. Ensures the deck is empty after all cards have been drawn.
+     * 4. Calls `takeTurn()` again to trigger the recreation of the deck.
+     * 5. Verifies that the recreated deck size matches the expected size minus 1,
+     *    as `takeTurn()` immediately draws a card after recreation.
+     * 6. Confirms that a new card can be drawn after the deck is recreated, allowing the game to continue.
+     * <p>
+     * Assertions:
+     * - The deck should be empty after all cards are drawn.
+     * - The recreated deck should have the correct size based on the game rules.
+     * - A new card should be drawn successfully after the deck is recreated.
+     *
+     * @throws GameExceptions.DeckEmptyException if the deck is empty and no cards are available to draw.
+     */
     @Test
     void testDeckRecreatesAutomaticallyWhenEmpty() throws GameExceptions.DeckEmptyException {
         //Obtener tamaño inicial del mazo
         int initialDeckSize = game.getCardsDeck().getInitialDeckSize();
 
-        int knightRemoved=4;
-        int kingsRemoved=4;
-        int expectededDeckSize = initialDeckSize-kingsRemoved-kingsRemoved;
+        int knightRemoved = 4;
+        int kingsRemoved = 4;
+        int expectededDeckSize = initialDeckSize - knightRemoved - kingsRemoved;
 
         //Vaciar el mazo
         while (!game.getCardsDeck().isDeckEmpty()) {
