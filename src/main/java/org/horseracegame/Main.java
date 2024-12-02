@@ -20,6 +20,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws Exception {
         BorderPane root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
         Scene scene = new Scene(root);
+        scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
         primaryStage.setTitle("Game Horse Race");
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);

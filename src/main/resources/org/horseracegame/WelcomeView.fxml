@@ -4,11 +4,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane style="-fx-background-image: url(horseRaceMain.png);
-           -fx-background-size: cover;
-           -fx-background-repeat: no-repeat;"
+<BorderPane
             fx:controller="org.horseracegame.controllers.WelcomeController"
             maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <styleClass>background</styleClass>
     <top>
         <Label alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Horse Race Game" BorderPane.alignment="CENTER" textFill="white">
             <BorderPane.margin>
