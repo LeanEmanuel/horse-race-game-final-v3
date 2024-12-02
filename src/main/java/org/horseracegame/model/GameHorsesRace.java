@@ -6,8 +6,12 @@ import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
 import org.horseracegame.model.deck.FacedCard;
+import org.horseracegame.utils.JsonUtils;
+import org.horseracegame.view.ConsoleView;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 
 import static org.horseracegame.model.deck.CardFace.KING;
@@ -28,6 +32,8 @@ public class GameHorsesRace {
     private int currentTurn;
     private ArrayList<Card> cardsKnight;
     final int RACE_LENGTH = 9;
+    private HashSet<Card> drawnCards = new HashSet<>();
+    ConsoleView consoleView;
 
 
     /**
@@ -47,6 +53,13 @@ public class GameHorsesRace {
     public void prepareDeck() {
         cardsDeck = new CardsDeck();
         modifyDeck();
+        //Reinicia el archivo json si se prepara un nuevo mazo
+        drawnCards.clear();
+        try {
+            JsonUtils.saveCardsJson(drawnCards, "src/main/resources/json/drawnCards.json");
+        } catch (IOException e) {
+            consoleView.displayError(e.getMessage());
+        }
     }
 
 
@@ -57,8 +70,19 @@ public class GameHorsesRace {
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
         if (cardsDeck.isDeckEmpty()) {
             prepareDeck();
+
         }
         lastDrawnCard = drawCard();
+
+        //Guardar en JSON
+        drawnCards.add(lastDrawnCard);
+
+        try {
+            JsonUtils.saveCardsJson(drawnCards, "src/main/resources/json/drawnCards.json");
+        } catch (IOException e) {
+            consoleView.displayError(e.getMessage());
+        }
+
         boolean directionMove = moveHorse(lastDrawnCard);
         currentTurn++;
         return directionMove;
