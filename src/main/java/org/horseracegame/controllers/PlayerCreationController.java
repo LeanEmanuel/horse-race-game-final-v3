@@ -16,7 +16,7 @@ public class PlayerCreationController {
         try {
             welcomeViewRoot = welcomeViewLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e); //TODO decidir que hacer con esto
         }
         WelcomeController welcomeController = welcomeViewLoader.getController();
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
