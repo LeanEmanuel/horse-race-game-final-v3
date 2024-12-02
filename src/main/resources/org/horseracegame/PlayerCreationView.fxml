@@ -4,7 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:controller="org.horseracegame.controllers.PlayerCreationController"
+        maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <center>
       <GridPane BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -225,7 +226,8 @@
                <HBox.margin>
                   <Insets left="50.0" right="50.0" />
                </HBox.margin></Button>
-            <Button disable="true" mnemonicParsing="false" prefHeight="40.0" prefWidth="125.0" text="Start Game">
+            <Button fx:id="startGameButton" onAction="#backToTitle"
+                    mnemonicParsing="false" prefHeight="40.0" prefWidth="125.0" text="Start Game">
                <HBox.margin>
                   <Insets left="50.0" right="50.0" />
                </HBox.margin></Button>

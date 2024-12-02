@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
+   <top>
+      <Label text="Make your bets!" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+   </top>
+   <padding>
+      <Insets top="20.0" />
+   </padding>
+   <center>
+      <GridPane prefHeight="242.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+
+          <!-- Player 1 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+              <children>
+                  <Label text="Player 1">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox1" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                        <HBox.margin>
+                           <Insets left="20.0" right="5.0" />
+                        </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField1" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+          <!-- Player 2 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+              <children>
+                  <Label text="Player 2">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox2" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                        <HBox.margin>
+                           <Insets left="20.0" right="5.0" />
+                        </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField2" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+          <!-- Player 3 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+              <children>
+                  <Label text="Player 3">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox3" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                              <HBox.margin>
+                                  <Insets left="20.0" right="5.0" />
+                              </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField3" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+          <!-- Player 4 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+              <children>
+                  <Label text="Player 4">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox4" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                              <HBox.margin>
+                                  <Insets left="20.0" right="5.0" />
+                              </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField4" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+          <!-- Player 5 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+              <children>
+                  <Label text="Player 5">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox5" disable="true" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                              <HBox.margin>
+                                  <Insets left="20.0" right="5.0" />
+                              </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField5" disable="true" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+          <!-- Player 6 -->
+          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+              <children>
+                  <Label text="Player 6">
+                      <VBox.margin>
+                          <Insets top="5.0" />
+                      </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                      <children>
+                          <ChoiceBox fx:id="choiceBox6" disable="true" prefWidth="150.0" value="CLUBS">
+                              <items>
+                                  <FXCollections fx:factory="observableArrayList">
+                                      <String fx:value="CLUBS" />
+                                      <String fx:value="SWORDS" />
+                                      <String fx:value="CUPS" />
+                                      <String fx:value="GOLD" />
+                                  </FXCollections>
+                              </items>
+                              <HBox.margin>
+                                  <Insets left="20.0" right="5.0" />
+                              </HBox.margin>
+                          </ChoiceBox>
+                          <TextField fx:id="betField6" disable="true" promptText="Your bet">
+                              <HBox.margin>
+                                  <Insets left="5.0" right="20.0" />
+                              </HBox.margin>
+                          </TextField>
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+
+      </GridPane>
+   </center>
+   <bottom>
+      <VBox alignment="CENTER" prefHeight="117.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Error messages display" textFill="RED">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="600.0">
+               <children>
+                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
+                  <Label alignment="CENTER" prefWidth="200.0" text="Pot: XXX" />
+                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Start race" />
+               </children></HBox>
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>

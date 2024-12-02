@@ -19,7 +19,7 @@ public class WelcomeController {
     public void goToPlayerCreation(ActionEvent actionEvent) {
         // Load Player Creation view
         FXMLLoader playerCreationLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/PlayerCreationView.fxml"));
-        BorderPane playerCreationRoot = null;
+        BorderPane playerCreationRoot;
         try {
             playerCreationRoot = playerCreationLoader.load();
         } catch (IOException e) {
@@ -33,6 +33,21 @@ public class WelcomeController {
         Scene playerCreationScene = new Scene(playerCreationRoot);
         // put the Player Creation scene in the stage
         stage.setScene(playerCreationScene);
+        stage.show();
+    }
+
+    public void goToBettingView(ActionEvent actionEvent) {
+        FXMLLoader bettingViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/BettingView.fxml"));
+        BorderPane bettingViewRoot;
+        try {
+            bettingViewRoot = bettingViewLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e); //TODO decidir que hacer con esto
+        }
+        BettingController bettingController = bettingViewLoader.getController();
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        Scene bettingViewScene = new Scene(bettingViewRoot);
+        stage.setScene(bettingViewScene);
         stage.show();
     }
 }
