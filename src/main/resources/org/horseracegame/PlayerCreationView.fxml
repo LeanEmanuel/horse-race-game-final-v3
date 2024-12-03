@@ -7,7 +7,7 @@
 <BorderPane fx:controller="org.horseracegame.controllers.PlayerCreationController"
         maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <GridPane BorderPane.alignment="CENTER">
+      <GridPane fx:id="gridPane" BorderPane.alignment="CENTER">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -20,7 +20,8 @@
          <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <CheckBox disable="true" mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" selected="true" text="Enabled">
+                  <CheckBox onAction="#handleCheckboxChange"
+                          disable="true" mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" selected="true" text="Enabled">
                      <HBox.margin>
                         <Insets left="20.0" />
                      </HBox.margin>
@@ -31,7 +32,7 @@
                      </padding></TextField>
                   <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                      <children>
-                        <RadioButton disable="true" mnemonicParsing="false" selected="true" text="Human">
+                        <RadioButton onAction="#handleRadiobuttonSelection" disable="true" mnemonicParsing="false" selected="true" text="Human">
                            <toggleGroup>
                               <ToggleGroup fx:id="HumanBot1" />
                            </toggleGroup>
@@ -39,7 +40,8 @@
                               <Insets left="10.0" />
                            </padding>
                         </RadioButton>
-                        <RadioButton disable="true" mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot1">
+                        <RadioButton onAction="#handleRadiobuttonSelection"
+                                     disable="true" mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot1">
                            <padding>
                               <Insets left="10.0" />
                            </padding></RadioButton>
@@ -52,7 +54,8 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
                 <children>
-                    <CheckBox disable="true" mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" selected="true" text="Enabled">
+                    <CheckBox onAction="#handleCheckboxChange"
+                            disable="true" mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" selected="true" text="Enabled">
                         <HBox.margin>
                             <Insets left="20.0" />
                         </HBox.margin>
@@ -63,7 +66,7 @@
                         </padding></TextField>
                     <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                         <children>
-                            <RadioButton mnemonicParsing="false" selected="true" text="Human">
+                            <RadioButton onAction="#handleRadiobuttonSelection" mnemonicParsing="false" selected="true" text="Human">
                                 <toggleGroup>
                                     <ToggleGroup fx:id="HumanBot2" />
                                 </toggleGroup>
@@ -71,7 +74,7 @@
                                     <Insets left="10.0" />
                                 </padding>
                             </RadioButton>
-                            <RadioButton mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot2">
+                            <RadioButton onAction="#handleRadiobuttonSelection" mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot2">
                                 <padding>
                                     <Insets left="10.0" />
                                 </padding></RadioButton>
@@ -84,7 +87,8 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
                 <children>
-                    <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
+                    <CheckBox onAction="#handleCheckboxChange"
+                            mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
                         <HBox.margin>
                             <Insets left="20.0" />
                         </HBox.margin>
@@ -95,7 +99,8 @@
                         </padding></TextField>
                     <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                         <children>
-                            <RadioButton mnemonicParsing="false" selected="true" text="Human">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" selected="true" text="Human">
                                 <toggleGroup>
                                     <ToggleGroup fx:id="HumanBot3" />
                                 </toggleGroup>
@@ -103,7 +108,8 @@
                                     <Insets left="10.0" />
                                 </padding>
                             </RadioButton>
-                            <RadioButton mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot3">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot3">
                                 <padding>
                                     <Insets left="10.0" />
                                 </padding></RadioButton>
@@ -116,7 +122,8 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                 <children>
-                    <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
+                    <CheckBox onAction="#handleCheckboxChange"
+                            mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
                         <HBox.margin>
                             <Insets left="20.0" />
                         </HBox.margin>
@@ -127,7 +134,8 @@
                         </padding></TextField>
                     <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                         <children>
-                            <RadioButton mnemonicParsing="false" selected="true" text="Human">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" selected="true" text="Human">
                                 <toggleGroup>
                                     <ToggleGroup fx:id="HumanBot4" />
                                 </toggleGroup>
@@ -135,7 +143,8 @@
                                     <Insets left="10.0" />
                                 </padding>
                             </RadioButton>
-                            <RadioButton mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot4">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" text="Bot" toggleGroup="$HumanBot4">
                                 <padding>
                                     <Insets left="10.0" />
                                 </padding></RadioButton>
@@ -148,7 +157,8 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="2">
                 <children>
-                    <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
+                    <CheckBox onAction="#handleCheckboxChange"
+                            mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
                         <HBox.margin>
                             <Insets left="20.0" />
                         </HBox.margin>
@@ -159,7 +169,8 @@
                         </padding></TextField>
                     <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                         <children>
-                            <RadioButton disable="true" mnemonicParsing="false" text="Human">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         visible="false" managed="false" disable="true" mnemonicParsing="false" text="Human">
                                 <toggleGroup>
                                     <ToggleGroup fx:id="HumanBot5" />
                                 </toggleGroup>
@@ -167,7 +178,8 @@
                                     <Insets left="10.0" />
                                 </padding>
                             </RadioButton>
-                            <RadioButton disable="true" mnemonicParsing="false" selected="true" text="Bot" toggleGroup="$HumanBot5">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" selected="true" text="Bot" toggleGroup="$HumanBot5">
                                 <padding>
                                     <Insets left="10.0" />
                                 </padding></RadioButton>
@@ -180,7 +192,8 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                 <children>
-                    <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
+                    <CheckBox onAction="#handleCheckboxChange"
+                            mnemonicParsing="false" prefHeight="18.0" prefWidth="107.0" text="Enabled">
                         <HBox.margin>
                             <Insets left="20.0" />
                         </HBox.margin>
@@ -191,7 +204,8 @@
                         </padding></TextField>
                     <VBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="168.0">
                         <children>
-                            <RadioButton disable="true" mnemonicParsing="false" text="Human">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         visible="false" managed="false" disable="true" mnemonicParsing="false" text="Human">
                                 <toggleGroup>
                                     <ToggleGroup fx:id="HumanBot6" />
                                 </toggleGroup>
@@ -199,7 +213,8 @@
                                     <Insets left="10.0" />
                                 </padding>
                             </RadioButton>
-                            <RadioButton disable="true" mnemonicParsing="false" selected="true" text="Bot" toggleGroup="$HumanBot6">
+                            <RadioButton onAction="#handleRadiobuttonSelection"
+                                         disable="true" mnemonicParsing="false" selected="true" text="Bot" toggleGroup="$HumanBot6">
                                 <padding>
                                     <Insets left="10.0" />
                                 </padding></RadioButton>
