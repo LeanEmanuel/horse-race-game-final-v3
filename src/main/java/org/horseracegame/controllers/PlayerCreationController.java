@@ -16,9 +16,14 @@ import javafx.stage.Stage;
 import org.horseracegame.model.PlayerManager;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
 
 public class PlayerCreationController {
 
+    private final String PLAYER_DISABLED = "player is disabled";
+    private final String PLAYER_IS_BOT = "player is a bot";
+    private final String NAME_REGEXP = "[0-9A-Za-z._]{4,15}";
     private PlayerManager playerManager;
 
     @FXML private GridPane gridPane;
@@ -74,6 +79,11 @@ public class PlayerCreationController {
         }
     }
 
+    /**
+     * Handles the selection of a RadioButton and updates the associated TextField's state.
+     * Disables the TextField if the "Bot" RadioButton is selected, otherwise enables it.
+     * @param event the ActionEvent triggered by the CheckBox
+     */
     public void handleRadiobuttonSelection(ActionEvent event) {
         RadioButton radioButton = (RadioButton) event.getSource();
         HBox hBox = (HBox) radioButton.getParent().getParent();
@@ -84,8 +94,27 @@ public class PlayerCreationController {
 
     }
 
+    public void confirmChoices(ActionEvent event) {
+        int bots = 0;
+        ArrayList<String> names = getPlayersConfiguration();
+
+        if (names.isEmpty()) return;
+
+        Iterator<String> iterator = names.iterator();
+        while (iterator.hasNext()) {
+            String name = iterator.next();
+            if (name.equals(PLAYER_IS_BOT)){
+                bots++;
+                iterator.remove();
+            } else if (name.equals(PLAYER_DISABLED)) iterator.remove();
+        }
+
+        String[] humanNames = names.toArray(new String[0]);
+        playerManager.setupPlayers(humanNames,bots);
+
+    }
+
     public void backToTitle(ActionEvent actionEvent) {
-        getPlayers();
         FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
         BorderPane welcomeViewRoot;
         try {
@@ -101,28 +130,46 @@ public class PlayerCreationController {
         stage.show();
     }
 
-    private void getPlayers() {
+
+    private ArrayList<String> getPlayersConfiguration() {
+        ArrayList<String> names = new ArrayList<>();
+        boolean areAllNamesOk = true;
         for (Node node : gridPane.getChildren()) {
-            // Verificamos si el nodo es un HBox
+
             if (node instanceof HBox) {
-                HBox hBox = (HBox) node;
-
-                // Verificamos los 3 hijos dentro del HBox
-                CheckBox checkBox = (CheckBox) hBox.getChildren().get(0); // Primer hijo: CheckBox
-                TextField textField = (TextField) hBox.getChildren().get(1); // Segundo hijo: TextField
-                VBox vBox = (VBox) hBox.getChildren().get(2); // Tercer hijo: VBox
-
-                // Accedemos a los RadioButtons dentro del VBox
-                RadioButton humanRadioButton = (RadioButton) vBox.getChildren().get(0); // Primer RadioButton: "Human"
-                RadioButton botRadioButton = (RadioButton) vBox.getChildren().get(1); // Segundo RadioButton: "Bot"
-
-                // Imprimimos información sobre los controles
-                System.out.println("Checkbox: " + checkBox.getText() + " is " + checkBox.isSelected());
-                System.out.println("Nickname: " + textField.getText());
-                System.out.println("Human: " + humanRadioButton.isSelected());
-                System.out.println("Bot: " + botRadioButton.isSelected());
-                System.out.println("-----");
+                HBox hBox = (HBox) node; // Verify if it is a Hbox node
+                String name = getPlayer(hBox);
+                if (!checkNameIsOk(name)){
+                    areAllNamesOk = false;
+                    markWrongNameInUI(hBox);
+                }
+                if (areAllNamesOk) names.add(name); // Get and store the result
             }
         }
+        return (areAllNamesOk) ? names : new ArrayList<>();
+    }
+
+    private void markWrongNameInUI(HBox hBox) { //TODO
+    }
+
+    private boolean checkNameIsOk(String name) {
+        return (
+                name.matches(NAME_REGEXP) ||
+                name.equals(PLAYER_IS_BOT) ||
+                name.equals(PLAYER_DISABLED)
+            );
+    }
+
+    private String getPlayer(HBox hBox) {
+
+        // Access the three children inside the HBox
+        CheckBox checkBox = (CheckBox) hBox.getChildren().get(0); // First child: CheckBox
+        TextField textField = (TextField) hBox.getChildren().get(1); // Second child: TextField
+        VBox vBox = (VBox) hBox.getChildren().get(2); // Third child: VBox
+        RadioButton botRadioButton = (RadioButton) vBox.getChildren().get(1); // Second RadioButton: "Bot"
+
+        if (!checkBox.isSelected()) return PLAYER_DISABLED;
+        if (botRadioButton.isSelected()) return PLAYER_IS_BOT;
+        return textField.getText();
     }
 }

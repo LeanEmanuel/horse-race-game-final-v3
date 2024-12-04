@@ -237,7 +237,8 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="77.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="125.0" text="Confirm Choices">
+            <Button fx:id="confirmChoices" onAction="#confirmChoices"
+                    mnemonicParsing="false" prefHeight="40.0" prefWidth="125.0" text="Confirm Choices">
                <HBox.margin>
                   <Insets left="50.0" right="50.0" />
                </HBox.margin></Button>
