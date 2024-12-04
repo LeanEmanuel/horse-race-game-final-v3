@@ -5,9 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -26,7 +24,10 @@ public class PlayerCreationController {
     private final String NAME_REGEXP = "[0-9A-Za-z._]{4,15}";
     private PlayerManager playerManager;
 
+    @FXML private Button confirmChoices;
+    @FXML private Button startGameButton;
     @FXML private GridPane gridPane;
+    @FXML private Label errorMessage;
 
     /**
      * Special method called by JavaFX automatically when the linked FXML is loaded.
@@ -98,7 +99,10 @@ public class PlayerCreationController {
         int bots = 0;
         ArrayList<String> names = getPlayersConfiguration();
 
-        if (names.isEmpty()) return;
+        if (names.isEmpty()) {
+            startGameButton.setDisable(true);
+            return;
+        }
 
         Iterator<String> iterator = names.iterator();
         while (iterator.hasNext()) {
@@ -111,7 +115,7 @@ public class PlayerCreationController {
 
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
-
+        startGameButton.setDisable(false);
     }
 
     public void backToTitle(ActionEvent actionEvent) {
@@ -132,6 +136,7 @@ public class PlayerCreationController {
 
 
     private ArrayList<String> getPlayersConfiguration() {
+        removeAllWarnings();
         ArrayList<String> names = new ArrayList<>();
         boolean areAllNamesOk = true;
         for (Node node : gridPane.getChildren()) {
@@ -149,7 +154,20 @@ public class PlayerCreationController {
         return (areAllNamesOk) ? names : new ArrayList<>();
     }
 
-    private void markWrongNameInUI(HBox hBox) { //TODO
+    private void markWrongNameInUI(HBox hBox) {
+        errorMessage.getStyleClass().clear();
+        hBox.getChildren().get(1).getStyleClass().add("wrongTextFieldInput");
+    }
+
+    private void removeAllWarnings() {
+        errorMessage.getStyleClass().add("hidden");
+
+        for (Node node : gridPane.getChildren()) {
+            if (node instanceof HBox) {
+                HBox hBox = (HBox) node;
+                hBox.getChildren().get(1).getStyleClass().remove("wrongTextFieldInput");
+            }
+        }
     }
 
     private boolean checkNameIsOk(String name) {

@@ -301,4 +301,19 @@ public class PlayerManager {
         if (player instanceof Human) return (Human) player;
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "PlayerManager{" +
+                "\nINITIAL_BANKROLL=" + INITIAL_BANKROLL +
+                ",\n MIN_BET=" + MIN_BET +
+                ",\n MAX_BET=" + MAX_BET +
+                ",\n MIN_HUMANS=" + MIN_HUMANS +
+                ",\n MIN_BOTS=" + MIN_BOTS +
+                ",\n MIN_PLAYERS=" + MIN_PLAYERS +
+                ",\n MAX_PLAYERS=" + MAX_PLAYERS +
+                ",\n pot=" + pot +
+                ",\n players=" + players +
+                '}';
+    }
 }

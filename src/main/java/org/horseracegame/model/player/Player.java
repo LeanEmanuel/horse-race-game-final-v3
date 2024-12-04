@@ -78,4 +78,13 @@ public abstract class Player implements Comparable<Player> {
             return false;
         }
     }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                "userName='" + userName + '\'' +
+                ", bankroll=" + bankroll +
+                ", bet=" + bet +
+                '}';
+    }
 }
