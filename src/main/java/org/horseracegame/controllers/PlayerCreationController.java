@@ -23,41 +23,20 @@ public class PlayerCreationController {
     private final String PLAYER_IS_BOT = "player is a bot";
     private final String NAME_REGEXP = "[0-9A-Za-z._]{4,15}";
     private PlayerManager playerManager;
-
-    @FXML private Button confirmChoices;
-    @FXML private Button startGameButton;
     @FXML private GridPane gridPane;
     @FXML private Label errorMessage;
 
     /**
-     * Special method called by JavaFX automatically when the linked FXML is loaded.
-     */
-    public void initialize() {
-        if (gridPane != null) {
-            System.out.println("GridPane is initialized!");
-        } else {
-            System.out.println("GridPane is not initialized!");
-        }
-    }
-
-    /**
-     * Method to pass down model info before going to the view.
-     * @param playerManager PlayerManager: The players model info
+     * Sets the player model data for use in the view.
+     * @param playerManager The PlayerManager instance containing the model data.
      */
     public void initData(PlayerManager playerManager) {
         this.playerManager = playerManager;
     }
 
     /**
-     * Updates the UI based on the checkbox selection, enabling or disabling associated UI elements.
-     * Expects the HBox to contain:
-     * - A CheckBox as the first child.
-     * - A TextField as the second child.
-     * - A VBox as the third child, containing:
-     *   - A "Human" RadioButton as the first child.
-     *   - A "Bot" RadioButton as the second child.
-     *
-     * @param event the ActionEvent triggered by the CheckBox
+     * Handles changes to the CheckBox, enabling or disabling associated UI elements.
+     * @param event The ActionEvent triggered by the CheckBox.
      */
     public void handleCheckboxChange(ActionEvent event) {
         CheckBox checkBox = (CheckBox) event.getSource();
@@ -81,9 +60,8 @@ public class PlayerCreationController {
     }
 
     /**
-     * Handles the selection of a RadioButton and updates the associated TextField's state.
-     * Disables the TextField if the "Bot" RadioButton is selected, otherwise enables it.
-     * @param event the ActionEvent triggered by the CheckBox
+     * Handles RadioButton selection, enabling or disabling the TextField based on selection.
+     * @param event The ActionEvent triggered by the RadioButton.
      */
     public void handleRadiobuttonSelection(ActionEvent event) {
         RadioButton radioButton = (RadioButton) event.getSource();
@@ -95,14 +73,16 @@ public class PlayerCreationController {
 
     }
 
+    /**
+     * Validates player configuration, separates bots from human players,
+     * and transitions to the next view if validation succeeds.
+     * @param event The ActionEvent triggered by the confirmation button.
+     */
     public void confirmChoices(ActionEvent event) {
         int bots = 0;
         ArrayList<String> names = getPlayersConfiguration();
 
-        if (names.isEmpty()) {
-            startGameButton.setDisable(true);
-            return;
-        }
+        if (names.isEmpty()) return;
 
         Iterator<String> iterator = names.iterator();
         while (iterator.hasNext()) {
@@ -115,10 +95,15 @@ public class PlayerCreationController {
 
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
-        startGameButton.setDisable(false);
+
+        backToTitleWithNewData(event);
     }
 
-    public void backToTitle(ActionEvent actionEvent) {
+    /**
+     * Transitions to the title screen, passing the updated PlayerManager instance to the new controller.
+     * @param event The ActionEvent triggered by the back button.
+     */
+    public void backToTitleWithNewData(ActionEvent event) {
         FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
         BorderPane welcomeViewRoot;
         try {
@@ -127,14 +112,21 @@ public class PlayerCreationController {
             throw new RuntimeException(e); //TODO decidir que hacer con esto
         }
         WelcomeController welcomeController = welcomeViewLoader.getController();
-        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        welcomeController.initData(playerManager);
+
+        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         Scene welcomeViewScene = new Scene(welcomeViewRoot);
         welcomeViewScene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
         stage.setScene(welcomeViewScene);
         stage.show();
     }
 
-
+    /**
+     * Retrieves the configuration of players from the UI, including humans and bots.
+     * If any name is invalid, it marks the error in the UI and returns an empty list.
+     * @return An ArrayList of valid player names, or an empty list if any name is invalid.
+     * @throws RuntimeException If the FXML file for the Welcome View cannot be loaded.
+     */
     private ArrayList<String> getPlayersConfiguration() {
         removeAllWarnings();
         ArrayList<String> names = new ArrayList<>();
@@ -154,11 +146,18 @@ public class PlayerCreationController {
         return (areAllNamesOk) ? names : new ArrayList<>();
     }
 
+    /**
+     * Marks the given HBox as containing an invalid name, highlighting the TextField in the UI.
+     * @param hBox The HBox containing the invalid name.
+     */
     private void markWrongNameInUI(HBox hBox) {
         errorMessage.getStyleClass().clear();
         hBox.getChildren().get(1).getStyleClass().add("wrongTextFieldInput");
     }
 
+    /**
+     * Removes all validation warnings from the UI, resetting any error highlights.
+     */
     private void removeAllWarnings() {
         errorMessage.getStyleClass().add("hidden");
 
@@ -170,6 +169,11 @@ public class PlayerCreationController {
         }
     }
 
+    /**
+     * Checks if a given name matches the allowed criteria, including valid formats, bots, and disabled players.
+     * @param name The name to validate.
+     * @return True if the name is valid; false otherwise.
+     */
     private boolean checkNameIsOk(String name) {
         return (
                 name.matches(NAME_REGEXP) ||
@@ -178,6 +182,11 @@ public class PlayerCreationController {
             );
     }
 
+    /**
+     * Extracts the player configuration (enabled, bot, or name) from an HBox.
+     * @param hBox The HBox containing the player's UI controls.
+     * @return A string representing the player's configuration: PLAYER_DISABLED, PLAYER_IS_BOT, or the entered name.
+     */
     private String getPlayer(HBox hBox) {
 
         // Access the three children inside the HBox

@@ -222,23 +222,14 @@
    <bottom>
        <VBox alignment="CENTER">
            <children>
-               <Label fx:id="errorMessage" styleClass="hidden"
-                       prefHeight="40.0" prefWidth="600.0" style="-fx-wrap-text: true;" text="Nickname must be between 4 and 15 characters long and can contain letters (A-Z, a-z), digits (0-9), and the symbols dot (.) and underscore (_)." textAlignment="CENTER" textFill="RED">
+               <Label fx:id="errorMessage" prefHeight="40.0" prefWidth="600.0" style="-fx-wrap-text: true;" styleClass="hidden" text="Nickname must be between 4 and 15 characters long and can contain letters (A-Z, a-z), digits (0-9), and the symbols dot (.) and underscore (_)." textAlignment="CENTER" textFill="RED">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font></Label>
-              <HBox alignment="CENTER" prefHeight="77.0" prefWidth="600.0" BorderPane.alignment="CENTER">
-                 <children>
-                    <Button fx:id="confirmChoices" mnemonicParsing="false" onAction="#confirmChoices" prefHeight="40.0" prefWidth="125.0" text="Confirm Choices">
-                       <HBox.margin>
-                          <Insets left="50.0" right="50.0" />
-                       </HBox.margin></Button>
-                    <Button fx:id="startGameButton" disable="true" onAction="#backToTitle"
-                            mnemonicParsing="false" prefHeight="40.0" prefWidth="125.0" text="Start Game">
-                       <HBox.margin>
-                          <Insets left="50.0" right="50.0" />
-                       </HBox.margin></Button>
-                 </children></HBox>
+                <Button fx:id="confirmChoices" mnemonicParsing="false" onAction="#confirmChoices" prefHeight="40.0" prefWidth="125.0" text="Start new game">
+               <VBox.margin>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </VBox.margin></Button>
            </children>
            </VBox>
    </bottom>
