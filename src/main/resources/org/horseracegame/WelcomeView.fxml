@@ -4,12 +4,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane
-            fx:controller="org.horseracegame.controllers.WelcomeController"
-            maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.WelcomeController">
     <styleClass>background</styleClass>
     <top>
-        <Label alignment="CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Horse Race Game" BorderPane.alignment="CENTER" textFill="white">
+        <Label alignment="CENTER" prefHeight="119.0" prefWidth="166.0" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Horse Race Game" textFill="white" BorderPane.alignment="CENTER">
             <BorderPane.margin>
                 <Insets bottom="10.0" />
             </BorderPane.margin>
@@ -18,13 +16,11 @@
     <left>
         <VBox alignment="CENTER" prefHeight="400.0" prefWidth="150.0">
             <children>
-                <Button fx:id="newGameButton" onAction="#goToPlayerCreation"
-                        mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="New Game">
+                <Button fx:id="newGameButton" mnemonicParsing="false" onAction="#goToPlayerCreation" prefHeight="30.0" prefWidth="100.0" text="New Game">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
-                <Button fx:id="nextRaceButton" onAction="#goToBettingView" disable="true"
-                        mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Next Race">
+                <Button fx:id="nextRaceButton" disable="true" mnemonicParsing="false" onAction="#goToBettingView" prefHeight="30.0" prefWidth="100.0" text="Next Race">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
@@ -32,21 +28,20 @@
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
-                <Button fx:id="exitButton" onAction="#exitApp" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Exit">
+                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitApp" prefHeight="30.0" prefWidth="100.0" text="Exit">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
             </children></VBox>
     </left>
     <center>
-        <VBox alignment="TOP_CENTER" prefHeight="346.0" prefWidth="650.0" spacing="10.0" BorderPane.alignment="CENTER">
-            <children>
-                <Label fx:id="dynamicText" style="-fx-font-size: 14px;" text="Dynamic Content Here" wrapText="true" />
-            </children>
-        </VBox>
+        <VBox fx:id="dynamicContentVBox" alignment="TOP_CENTER" prefWidth="650.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="20.0" right="50.0" />
+         </BorderPane.margin></VBox>
     </center>
     <bottom>
-        <Label alignment="CENTER" style="-fx-font-size: 12px;" text="© 2024 Horse Race Game. All rights reserved." BorderPane.alignment="BOTTOM_RIGHT" textFill="white">
+        <Label alignment="CENTER" style="-fx-font-size: 12px;" text="© 2024 Horse Race Game. All rights reserved." textFill="white" BorderPane.alignment="BOTTOM_RIGHT">
             <BorderPane.margin>
                 <Insets top="10.0" />
             </BorderPane.margin>

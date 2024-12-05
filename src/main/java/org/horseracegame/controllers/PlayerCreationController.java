@@ -30,7 +30,7 @@ public class PlayerCreationController {
      * Sets the player model data for use in the view.
      * @param playerManager The PlayerManager instance containing the model data.
      */
-    public void initData(PlayerManager playerManager) {
+    public void initView(PlayerManager playerManager) {
         this.playerManager = playerManager;
     }
 
@@ -103,7 +103,7 @@ public class PlayerCreationController {
      * Transitions to the title screen, passing the updated PlayerManager instance to the new controller.
      * @param event The ActionEvent triggered by the back button.
      */
-    public void backToTitleWithNewData(ActionEvent event) {
+    private void backToTitleWithNewData(ActionEvent event) {
         FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
         BorderPane welcomeViewRoot;
         try {
@@ -112,7 +112,7 @@ public class PlayerCreationController {
             throw new RuntimeException(e); //TODO decidir que hacer con esto
         }
         WelcomeController welcomeController = welcomeViewLoader.getController();
-        welcomeController.initData(playerManager);
+        welcomeController.initView(playerManager);
 
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         Scene welcomeViewScene = new Scene(welcomeViewRoot);

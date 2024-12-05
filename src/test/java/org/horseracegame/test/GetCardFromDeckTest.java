@@ -1,3 +1,4 @@
+package org.horseracegame.test;
 
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardsDeck;

@@ -1,5 +1,6 @@
+
 .background {
-    -fx-background-image: url('images/horseRaceMain.png');
+    -fx-background-image: url('images/mesa.jpg');
     -fx-background-size: cover;
     -fx-background-position: center center;
 }
@@ -12,4 +13,83 @@
 
 .hidden {
     -fx-opacity: 0;
+}
+
+/* Style for the Dynamic Content VBox */
+#dynamicContentVBox {
+    -fx-background-color: #260000;
+    -fx-opacity: 0.9;
+    -fx-padding: 10;
+    -fx-background-radius: 10px; /* Radius must be set on both background and border to work with a background */
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 0, 0);
+}
+
+/* Style for the ranking title label */
+.rankingTitle {
+    -fx-font-size: 20px;
+    -fx-font-family: 'Arial', sans-serif;
+    -fx-text-fill: #F0F2F4;
+    -fx-padding: 15px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-background-color: #725919;
+    -fx-background-radius: 8px;
+    -fx-border-color: #F0F2F4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-wrap-text: true;
+}
+
+/* Style for the ranking row */
+.rankingRow {
+    -fx-background-color: #725919;
+    -fx-padding: 8px;
+    -fx-spacing: 15px;
+    -fx-alignment: CENTER_LEFT;
+     -fx-background-radius: 5px; /* Radius must be set on both background and border to work with a background */
+     -fx-border-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.2), 10, 0.5, 0, 0);
+    -fx-transition: background-color 0.3s;
+    -fx-max-width: 300px;
+}
+
+/* Label styling */
+.rankingPosition, .rankingNickname, .rankingBankroll {
+    -fx-font-size: 16px;
+    -fx-font-family: 'Arial', sans-serif;
+    -fx-text-fill: #EFBA34;
+}
+
+/* Style for the position label */
+.rankingPosition {
+    -fx-font-weight: bold;
+    -fx-text-fill: #EFBA34;
+    -fx-min-width: 30px;
+}
+
+/* Style for the nickname label */
+.rankingNickname {
+    -fx-font-style: italic;
+    -fx-text-fill: #EFBA34;
+    -fx-min-width: 240px;
+}
+
+/* Style for the bankroll label */
+.rankingBankroll {
+    -fx-font-weight: bold;
+    -fx-text-fill: #F0F2F4;
+    -fx-min-width: 30px;
+}
+
+/* Hover effect for rows and their content */
+.rankingRow:hover {
+    -fx-background-color: #EFBA34;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+.rankingRow:hover .rankingPosition,
+.rankingRow:hover .rankingNickname,
+.rankingRow:hover .rankingBankroll {
+    -fx-text-fill: #000027;
 }
