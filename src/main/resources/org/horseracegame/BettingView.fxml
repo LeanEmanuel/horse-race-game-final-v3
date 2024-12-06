@@ -241,7 +241,7 @@
                <children>
                   <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
                   <Label alignment="CENTER" prefWidth="200.0" text="Pot: XXX" />
-                  <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Start race" />
+                  <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#goToRace" prefHeight="50.0" prefWidth="150.0" text="Start race" />
                </children></HBox>
          </children>
       </VBox>
