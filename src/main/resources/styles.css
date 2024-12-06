@@ -117,7 +117,7 @@
 
 /*Image reverso carta*/
 .image-reverse-card {
-    -fx-background-image: url('images/cards/reverso_carta.png'); /* Ruta a tu imagen */
+    -fx-background-image: url('images/cards/clubs/knight_clubs.png'); /* Ruta a tu imagen */
     -fx-background-size: 45px 72px;/* Escala a dimensiones específicas *//**/
     -fx-background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor *//**/
     -fx-background-repeat: no-repeat;/* Evita que la imagen se repita *//**/

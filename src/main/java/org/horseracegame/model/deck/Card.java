@@ -8,6 +8,7 @@ package org.horseracegame.model.deck;
 public abstract class Card {
     protected CardSuit suit;
     protected float value; // El valor de la carta, se asignará al llamar al constructor en la subclase
+    protected String imagePath;
 
     /**
      * Getter to get atribute value of the object Card
