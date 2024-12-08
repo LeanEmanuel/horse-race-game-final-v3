@@ -16,6 +16,11 @@ import java.util.HashSet;
 public class RaceController {
 
     @FXML
+    private ImageView currentCardImage;
+
+    @FXML
+    private GridPane gridPane;
+    @FXML
     private Pane pane_0_0;
     @FXML
     private Pane pane_0_1;
@@ -96,8 +101,7 @@ public class RaceController {
     private GameHorsesRace gameHorsesRace;
     private Board board;
 
-    @FXML
-    private GridPane gridPane;
+
 
     /**
      * Sets the player model data for use in the view.
@@ -118,6 +122,12 @@ public class RaceController {
 
     }
 
+
+    /**
+     * Initializes the board view by placing horse cards in their starting positions.
+     * This method iterates over the 2D board array and assigns images of the cards
+     * to the corresponding panes in the GridPane.
+     */
     private void initializeBoardView() {
         // Ejemplo: Configurar las cartas iniciales en los Pane
         Card[][] boardArray = board.getBoard();
@@ -147,7 +157,17 @@ public class RaceController {
         }
     }
 
-    // Método auxiliar para obtener el Pane por id
+    /**
+     * Retrieves the Pane object corresponding to a specific row and column
+     * in the GridPane using its fx:id.
+     *
+     * <p>This method constructs the fx:id based on the row and column indices,
+     * and uses reflection to access the corresponding field in the controller.
+     *
+     * @param row The row index of the Pane.
+     * @param col The column index of the Pane.
+     * @return The Pane object if found, or null if no Pane matches the given indices.
+     */
     private Pane getPaneById(int row, int col) {
         try {
             String paneId = "pane_" + row + "_" + col;
@@ -159,5 +179,4 @@ public class RaceController {
             return null;
         }
     }
-
 }
