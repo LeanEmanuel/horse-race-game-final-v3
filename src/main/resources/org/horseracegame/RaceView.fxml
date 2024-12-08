@@ -8,7 +8,7 @@
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.RaceController">
     <styleClass>background</styleClass>
     <center>
-        <GridPane fx:id="gridPane" prefHeight="401.0" prefWidth="750.0" styleClass="grid-pane" BorderPane.alignment="CENTER">
+        <GridPane fx:id="gridPane" maxHeight="-Infinity" prefHeight="400.0" prefWidth="750.0" styleClass="grid-pane" BorderPane.alignment="CENTER">
             <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -77,9 +77,13 @@
         </GridPane>
     </center>
     <top>
-        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="51.0" prefWidth="171.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="46.0" prefWidth="768.0" BorderPane.alignment="CENTER">
             <children>
-            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="51.0" prefWidth="200.0" styleClass="label-box" HBox.hgrow="ALWAYS">
+            <Pane prefHeight="62.0" prefWidth="250.0" styleClass="label-background-logo">
+               <HBox.margin>
+                  <Insets right="16.0" />
+               </HBox.margin></Pane>
+            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="60.0" prefWidth="200.0" styleClass="label-box" HBox.hgrow="ALWAYS">
                <children>
                   <ImageView fx:id="animationBackward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
                   <Label fx:id="turnLabel" alignment="CENTER" contentDisplay="TOP" maxWidth="-Infinity" prefHeight="50.0" prefWidth="120.0" styleClass="turn-label" text="Turn: 1">
@@ -90,6 +94,10 @@
                   <ImageView fx:id="animationForward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </HBox>
+            <Pane prefHeight="62.0" prefWidth="250.0" styleClass="label-background-logo">
+               <HBox.margin>
+                  <Insets left="16.0" />
+               </HBox.margin></Pane>
             </children>
             <BorderPane.margin>
                 <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />

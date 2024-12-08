@@ -8,9 +8,20 @@
 
 /* Style RaceViews */
 /* Style label*/
+/* Style label left and right, bacground*/
+.label-background-logo {
+    -fx-background-color: black;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-border-color: lightgray;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
 
+/* Style cell grid (board)*/
 .grid-cell {
-    -fx-border-color: white; /* Color del borde */
+    -fx-border-color: lightgray; /* Color del borde */
     -fx-border-width: 1;     /* Grosor del borde */
     -fx-border-style: solid; /* Estilo del borde: solid, dashed, dotted */
     -fx-border-radius: 5;    /* Ajusta si quieres esquinas redondeadas */
@@ -24,6 +35,7 @@
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 }
+
 /*Label turn*/
 .turn-label {
     -fx-text-fill: white;      /* Color del texto */
