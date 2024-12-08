@@ -1,17 +1,21 @@
 package org.horseracegame.controllers;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.util.Duration;
+import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.Board;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
 
 import java.lang.reflect.Field;
-import java.util.HashSet;
+
 
 public class RaceController {
 
@@ -96,11 +100,11 @@ public class RaceController {
     @FXML
     private Pane pane_3_8;
 
-
+    private Timeline timeline;
     private PlayerManager playerManager;
     private GameHorsesRace gameHorsesRace;
     private Board board;
-
+    private boolean movesForward;
 
 
     /**
@@ -116,10 +120,8 @@ public class RaceController {
         gameHorsesRace.getReady();
 
         board = gameHorsesRace.getBoard();
-        //TODO
-        System.out.println("GridPane: " + gridPane);
         initializeBoardView();
-
+        playRace();
     }
 
 
@@ -129,12 +131,11 @@ public class RaceController {
      * to the corresponding panes in the GridPane.
      */
     private void initializeBoardView() {
-        // Ejemplo: Configurar las cartas iniciales en los Pane
         Card[][] boardArray = board.getBoard();
 
         for (int row = 0; row < boardArray.length; row++) {
             for (int col = 0; col < boardArray[row].length; col++) {
-                // Obtén el Pane usando su fx:id
+
                 Pane pane = getPaneById(row, col);
 
                 if (pane != null) {
@@ -148,14 +149,70 @@ public class RaceController {
                         // Vincula la posición X y Y para centrar la imagen
                         cardImage.layoutXProperty().bind(pane.widthProperty().subtract(cardImage.fitWidthProperty()).divide(2));
                         cardImage.layoutYProperty().bind(pane.heightProperty().subtract(cardImage.fitHeightProperty()).divide(2));
-
-
                         pane.getChildren().add(cardImage);
                     }
                 }
             }
         }
     }
+
+
+    /**
+     * Starts the horse race by initializing a timeline that calls the {@code playTurn()} method
+     * every 2 seconds, simulating the progression of the game.
+     */
+    public void playRace() {
+        timeline = new Timeline(new KeyFrame(Duration.seconds(2), event -> playTurn()));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+
+
+    /**
+     * Simulates a single turn of the horse race. This method updates the game state by:
+     * <ul>
+     *     <li>Executing the turn logic from the game controller.</li>
+     *     <li>Updating the currently displayed card on the view.</li>
+     *     <li>Refreshing the board to reflect the updated positions of the horses.</li>
+     *     <li>Checking for a winner and stopping the race if one is found.</li>
+     * </ul>
+     *
+     * If the deck is empty, it stops the timeline and logs an error message.
+     */
+    private void playTurn() {
+        try {
+            //Turn logic
+            movesForward = gameHorsesRace.takeTurn();
+            Card drawnCard = gameHorsesRace.getLastDrawnCard();
+
+            //Update displayed card
+            currentCardImage.setImage(new Image(getClass().getResource(drawnCard.getImagePath()).toExternalForm()));
+
+            //Refresh the board
+            initializeBoardView();
+
+            //Check for a winner
+            Card winner = gameHorsesRace.getWinner();
+            if (winner != null) {
+                timeline.stop();
+                showWinner(winner);
+            }
+        } catch (GameExceptions.DeckEmptyException e) {
+            System.err.println("Error: " + e.getMessage()); //TODO manejar excepcion
+            timeline.stop();
+        }
+    }
+
+
+    /**
+     * Displays the winner of the horse race.
+     *
+     * @param winnerCard the {@code Card} representing the winning horse.
+     */
+    private void showWinner(Card winnerCard) {
+        System.out.println("The winning horse is: " + winnerCard.getSuit() + "!");
+    }
+
 
     /**
      * Retrieves the Pane object corresponding to a specific row and column
@@ -175,7 +232,7 @@ public class RaceController {
             field.setAccessible(true);
             return (Pane) field.get(this);
         } catch (Exception e) {
-            System.err.println("Error al obtener el Pane con id: pane_" + row + "_" + col);
+            System.err.println("Error al obtener el Pane con id: pane_" + row + "_" + col); //TODO manejar la exepcion
             return null;
         }
     }
