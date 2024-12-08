@@ -4,7 +4,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.RaceController">
     <styleClass>background</styleClass>
@@ -78,27 +77,19 @@
         </GridPane>
     </center>
     <top>
-        <HBox alignment="CENTER" prefHeight="51.0" prefWidth="768.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="51.0" prefWidth="171.0" BorderPane.alignment="CENTER">
             <children>
-            <Pane prefHeight="45.0" prefWidth="200.0">
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="51.0" prefWidth="180.0" styleClass="label-box" HBox.hgrow="ALWAYS">
                <children>
-                  <ImageView fx:id="animationBackward" fitHeight="45.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                     <viewport>
-                        <Rectangle2D />
-                     </viewport>
-                  </ImageView>
+                  <ImageView fx:id="animationBackward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label alignment="CENTER" prefHeight="50.0" prefWidth="87.0" text="Turn">
+                     <HBox.margin>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ImageView fx:id="animationForward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
                </children>
-            </Pane>
-                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="label-box" text="Turn" HBox.hgrow="ALWAYS">
-                    <font>
-                        <Font size="15.0" />
-                    </font>
-                </Label>
-            <Pane prefHeight="45.0" prefWidth="200.0">
-               <children>
-                  <ImageView fx:id="animationForward" fitHeight="45.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
-            </Pane>
+            </HBox>
             </children>
             <BorderPane.margin>
                 <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -122,11 +113,28 @@
                         </ImageView>
                     </children>
                 </HBox>
-                <Label maxWidth="1.7976931348623157E308" prefHeight="131.0" prefWidth="581.0" styleClass="label-box" text="Announcer comments" HBox.hgrow="ALWAYS">
+                <Label maxWidth="-Infinity" prefHeight="66.0" prefWidth="502.0" styleClass="label-box" text="Announcer comments" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                     </HBox.margin>
                 </Label>
+            <VBox alignment="CENTER" prefHeight="98.0" prefWidth="101.0" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </HBox.margin>
+               <children>
+                  <Button fx:id="skipButton" alignment="CENTER" mnemonicParsing="false" onAction="#onSkipButtonPressed" text="Skip">
+                     <VBox.margin>
+                        <Insets left="4.0" right="4.0" top="4.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="playPauseButton" mnemonicParsing="false" onAction="#onPlayPauseButtonPressed" text="Play" textAlignment="CENTER">
+                     <VBox.margin>
+                        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
             </children>
         </HBox>
     </bottom>

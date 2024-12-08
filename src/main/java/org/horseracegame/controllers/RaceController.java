@@ -3,6 +3,7 @@ package org.horseracegame.controllers;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -16,11 +17,16 @@ import org.horseracegame.model.deck.Card;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
 public class RaceController {
 
+    @FXML
+    private Button playPauseButton;
+    @FXML
+    private Button skipButton;
     @FXML
     private ImageView animationForward;
     @FXML
@@ -111,6 +117,7 @@ public class RaceController {
     private GameHorsesRace gameHorsesRace;
     private Board board;
     private boolean movesForward;
+    private boolean isPlaying = true; //Estado del botón Play/Pause
 
 
     /**
@@ -127,6 +134,7 @@ public class RaceController {
 
         board = gameHorsesRace.getBoard();
         initializeBoardView();
+        enableControlButtons();
         playRace();
     }
 
@@ -168,9 +176,11 @@ public class RaceController {
      * every 2 seconds, simulating the progression of the game.
      */
     public void playRace() {
-        timeline = new Timeline(new KeyFrame(Duration.seconds(2), event -> playTurn()));
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> playTurn()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
+        playPauseButton.setText("Pause");
+        isPlaying = true;
     }
 
 
@@ -202,6 +212,7 @@ public class RaceController {
             Card winner = gameHorsesRace.getWinner();
             if (winner != null) {
                 timeline.stop();
+                disableControlButtons();
                 showWinner(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
@@ -211,32 +222,58 @@ public class RaceController {
     }
 
 
+    private void disableControlButtons() {
+        skipButton.setDisable(true);
+        playPauseButton.setDisable(true);
+    }
+
+    private void enableControlButtons() {
+        skipButton.setDisable(false);
+        playPauseButton.setDisable(false);
+    }
+
+
+    /**
+     * Plays an animation for a directional arrow (forward or backward).
+     * <p>
+     * The animation consists of sequentially displaying a series of images (frames) to simulate motion.
+     * The animation direction is determined by the {@code isForward} parameter.
+     * If the animation is backward, the order of frames is reversed.
+     * </p>
+     *
+     * @param isForward {@code true} for forward animation, {@code false} for backward animation.
+     */
     private void playAnimation(boolean isForward) {
-        // Ruta base para las imágenes
+        //Define the base path for the animation frames based on the direction
         String basePath = isForward ? "/images/arrows/forward_frame_" : "/images/arrows/backward_frame_";
         int totalFrames = 8; //Número de frames
 
-        // Lista de imágenes
+        //Load the images into a list
         List<Image> frames = new ArrayList<>();
         for (int i = 1; i <= totalFrames; i++) {
             String imagePath = basePath + i + ".png";
             frames.add(new Image(getClass().getResource(imagePath).toExternalForm()));
         }
 
-        // Selección del ImageView
+        //If the animation is backward, reverse the order of the frames
+        if (!isForward) {
+            Collections.reverse(frames);
+        }
+
+        //Select the appropriate ImageView for the animation
         ImageView targetImageView = isForward ? animationForward : animationBackward;
 
-        // Timeline para cambiar las imágenes
+        // Create a Timeline to manage the animation sequence
         Timeline animationTimeline = new Timeline();
         for (int i = 0; i < frames.size(); i++) {
             int frameIndex = i;
             animationTimeline.getKeyFrames().add(new KeyFrame(
-                    Duration.millis(100 * i), // Cambiar cada 100 ms
+                    Duration.millis(100 * i), //Cambiar delay animación de las flechas
                     event -> targetImageView.setImage(frames.get(frameIndex))
             ));
         }
 
-        // Configurar el ciclo de la animación
+        //Configure the animation settings
         animationTimeline.setCycleCount(1); // Ejecutar una vez
         animationTimeline.setOnFinished(event -> targetImageView.setImage(null)); // Limpiar al finalizar
         animationTimeline.play();
@@ -252,6 +289,26 @@ public class RaceController {
         System.out.println("The winning horse is: " + winnerCard.getSuit() + "!");
     }
 
+    @FXML
+    private void onSkipButtonPressed() {
+        if (timeline != null && timeline.getStatus() == Timeline.Status.RUNNING) {
+            timeline.pause(); //Pausar la animación automática
+        }
+        playPauseButton.setText("Play");
+        playTurn();
+    }
+
+    @FXML
+    private void onPlayPauseButtonPressed() {
+        if (isPlaying) {
+            timeline.pause(); // Pausa el Timeline
+            playPauseButton.setText("Play"); // Cambia el texto del botón
+        } else {
+            timeline.play(); // Reanuda el Timeline
+            playPauseButton.setText("Pause"); // Cambia el texto del botón
+        }
+        isPlaying = !isPlaying; // Cambia el estado
+    }
 
     /**
      * Retrieves the Pane object corresponding to a specific row and column
