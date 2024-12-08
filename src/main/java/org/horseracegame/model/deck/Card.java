@@ -45,4 +45,14 @@ public abstract class Card {
      */
     public abstract String getDescription();
 
+
+    /**
+     * Retrieves the file path of the image associated with this object.
+     *
+     * @return the file path of the image as a {@code String}.
+     */
+    public String getImagePath() {
+        return imagePath;
+    }
+
 }

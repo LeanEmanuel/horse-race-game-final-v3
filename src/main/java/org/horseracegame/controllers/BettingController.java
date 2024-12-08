@@ -45,7 +45,7 @@ public class BettingController {
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene raceScene = new Scene(raceRoot);
-        raceScene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+        raceScene.getStylesheets().add(getClass().getResource("/raceView-style.css").toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(raceScene);
         stage.show();

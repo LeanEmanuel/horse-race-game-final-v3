@@ -9,7 +9,7 @@
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.RaceController">
     <styleClass>background</styleClass>
     <center>
-        <GridPane prefHeight="401.0" prefWidth="750.0" styleClass="grid-pane" BorderPane.alignment="CENTER">
+        <GridPane fx:id="gridPane" prefHeight="401.0" prefWidth="750.0" styleClass="grid-pane" BorderPane.alignment="CENTER">
             <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -30,44 +30,51 @@
             <BorderPane.margin>
                 <Insets left="25.0" right="25.0" />
             </BorderPane.margin>
-         <children>
-            <Pane prefHeight="200.0" prefWidth="200.0" styleClass="grid-cell"/>
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1" styleClass="grid-cell"/>
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="7" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="7" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="7" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="7" GridPane.rowIndex="3" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="8" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="8" GridPane.rowIndex="1" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="8" GridPane.rowIndex="2" styleClass="grid-cell" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="8" GridPane.rowIndex="3" styleClass="grid-cell" />
-         </children>
+            <children>
+                <!-- Fila 0 -->
+                <Pane fx:id="pane_0_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_4" styleClass="grid-cell" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_5" styleClass="grid-cell" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_6" styleClass="grid-cell" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_7" styleClass="grid-cell" GridPane.columnIndex="7" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="0" />
+
+                <!-- Fila 1 -->
+                <Pane fx:id="pane_1_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_4" styleClass="grid-cell" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_5" styleClass="grid-cell" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_6" styleClass="grid-cell" GridPane.columnIndex="6" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_7" styleClass="grid-cell" GridPane.columnIndex="7" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="1" />
+
+                <!-- Fila 2 -->
+                <Pane fx:id="pane_2_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_4" styleClass="grid-cell" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_5" styleClass="grid-cell" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_6" styleClass="grid-cell" GridPane.columnIndex="6" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_7" styleClass="grid-cell" GridPane.columnIndex="7" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="2" />
+
+                <!-- Fila 3 -->
+                <Pane fx:id="pane_3_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_4" styleClass="grid-cell" GridPane.columnIndex="4" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_5" styleClass="grid-cell" GridPane.columnIndex="5" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_6" styleClass="grid-cell" GridPane.columnIndex="6" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_7" styleClass="grid-cell" GridPane.columnIndex="7" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="3" />
+            </children>
         </GridPane>
     </center>
     <top>
@@ -104,7 +111,7 @@
                         <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                      </HBox.margin>
                   </Pane>
-                        <ImageView fitHeight="90.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="currentCardImage" fitHeight="90.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <HBox.margin>
                         <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                      </HBox.margin>
