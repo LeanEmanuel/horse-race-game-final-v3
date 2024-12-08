@@ -79,12 +79,12 @@
     <top>
         <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="51.0" prefWidth="171.0" BorderPane.alignment="CENTER">
             <children>
-            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="51.0" prefWidth="180.0" styleClass="label-box" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="51.0" prefWidth="200.0" styleClass="label-box" HBox.hgrow="ALWAYS">
                <children>
                   <ImageView fx:id="animationBackward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label alignment="CENTER" prefHeight="50.0" prefWidth="87.0" text="Turn">
+                  <Label fx:id="turnLabel" alignment="CENTER" contentDisplay="TOP" maxWidth="-Infinity" prefHeight="50.0" prefWidth="120.0" styleClass="turn-label" text="Turn: 1">
                      <HBox.margin>
-                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                      </HBox.margin>
                   </Label>
                   <ImageView fx:id="animationForward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
@@ -113,7 +113,7 @@
                         </ImageView>
                     </children>
                 </HBox>
-                <Label maxWidth="-Infinity" prefHeight="66.0" prefWidth="502.0" styleClass="label-box" text="Announcer comments" HBox.hgrow="ALWAYS">
+                <Label fx:id="announcerCommentsLabel" maxWidth="-Infinity" prefHeight="66.0" prefWidth="502.0" styleClass="comments-label" text="Welcome to the race!" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                     </HBox.margin>

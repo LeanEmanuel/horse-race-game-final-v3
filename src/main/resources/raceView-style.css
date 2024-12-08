@@ -6,8 +6,6 @@
 }
 
 
-
-
 /* Style RaceViews */
 /* Style label*/
 
@@ -18,12 +16,31 @@
     -fx-border-radius: 5;    /* Ajusta si quieres esquinas redondeadas */
 }
 
-
 .label-box {
     -fx-background-color: black;
     -fx-text-fill: white;
     -fx-padding: 10px;
-    -fx-border-color: gray;
+    -fx-border-color: lightgray;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+/*Label turn*/
+.turn-label {
+    -fx-text-fill: white;      /* Color del texto */
+    -fx-font-size: 18px;       /* Tamaño del texto */
+    -fx-font-weight: bold;     /* Negrita */
+    -fx-background-color: black; /* Fondo negro */
+    -fx-padding: 5px;          /* Espaciado interno */
+}
+
+/*label comments*/
+.comments-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-background-color: black;
+    -fx-padding: 10px;
+    -fx-border-color: lightgray;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 }

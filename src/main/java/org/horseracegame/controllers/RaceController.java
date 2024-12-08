@@ -2,27 +2,40 @@ package org.horseracegame.controllers;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.Board;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
+import org.horseracegame.model.deck.CardSuit;
 
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 
 public class RaceController {
 
+    @FXML
+    private Label announcerCommentsLabel;
+    @FXML
+    private Label turnLabel;
     @FXML
     private Button playPauseButton;
     @FXML
@@ -205,6 +218,14 @@ public class RaceController {
             //Update displayed card
             currentCardImage.setImage(new Image(getClass().getResource(drawnCard.getImagePath()).toExternalForm()));
 
+            //Actualizar info de turno
+            turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
+
+            // Generate and update announcer comments
+            boolean isInFirstPosition = isHorseInFirstPosition(drawnCard, board);
+            String announcerComment = narrateTurnResult(movesForward, isInFirstPosition).toString();
+            announcerCommentsLabel.setText(announcerComment);
+
             //Refresh the board
             initializeBoardView();
 
@@ -214,6 +235,7 @@ public class RaceController {
                 timeline.stop();
                 disableControlButtons();
                 showWinner(winner);
+                goToFinishRace(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
             System.err.println("Error: " + e.getMessage()); //TODO manejar excepcion
@@ -331,5 +353,101 @@ public class RaceController {
             System.err.println("Error al obtener el Pane con id: pane_" + row + "_" + col); //TODO manejar la exepcion
             return null;
         }
+    }
+
+
+    private boolean isHorseInFirstPosition(Card drawnCard, Board board) {
+        CardSuit suit = drawnCard.getSuit();
+        Card[][] boardArray = board.getBoard();
+
+        // checks if there is a card with the same suit in the first column
+        for (Card[] cards : boardArray) {
+            if (cards[0] != null && cards[0].getSuit() == suit) {
+                return true;  // the horse of the same suit as the last drawn card is in the first position
+            }
+        }
+        return false;  // the horse is not in the first position
+    }
+
+
+    private StringBuilder narrateTurnResult(boolean movesForward, boolean isInFirstPosition) {
+        StringBuilder narration = new StringBuilder();
+
+        if (movesForward) {
+            narration.append(forwardNormal());
+        } else {
+            if (isInFirstPosition) {
+                narration.append(backwardsFromFirstPosition());
+            } else {
+                narration.append(backwardsNormal());
+            }
+        }
+        return narration;
+    }
+
+
+    private StringBuilder forwardNormal() {
+        String[] phrases = {
+                "The horse moves steadily forward.",
+                "With determination, the horse advances.",
+                "The horse continues its journey, moving forward.",
+                "A smooth stride forward for the horse.",
+                "The horse picks up speed as it moves ahead."
+        };
+        Random random = new Random();
+        int index = random.nextInt(phrases.length);
+        return new StringBuilder(phrases[index]);
+    }
+
+    private StringBuilder backwardsFromFirstPosition() {
+        String[] phrases = {
+                "The horse is at the starting line and cannot move backward.",
+                "The horse tries to move backward but remains at the first position.",
+                "The horse cannot retreat from the first position; it stays put.",
+                "The horse attempts to go backward, but it's already at the beginning of the track.",
+                "The horse realizes it can't move backward from the first position."
+        };
+        Random random = new Random();
+        int index = random.nextInt(phrases.length);
+        return new StringBuilder(phrases[index]);
+    }
+
+
+    private StringBuilder backwardsNormal() {
+        String[] phrases = {
+                "The horse gallops backward, making strategic moves.",
+                "The horse takes a step back, reassessing its position.",
+                "With a swift retreat, the horse moves back on the track.",
+                "The horse gracefully backs away, looking for a better angle.",
+                "In a tactical maneuver, the horse retreats to gain an advantage."
+        };
+        Random random = new Random();
+        int index = random.nextInt(phrases.length);
+        return new StringBuilder(phrases[index]);
+    }
+
+
+    public void goToFinishRace(Card winnerCard) {
+        // Load Player Creation view
+        FXMLLoader finishRaceLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/FinishRaceView.fxml"));
+
+        BorderPane finishRaceRoot;
+        try {
+            finishRaceRoot = finishRaceLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e); //TODO decidir que hacer con esto
+        }
+        // set the controller
+        FinishRaceController finishRaceController = finishRaceLoader.getController();
+        // pass the data the controller will use
+        finishRaceController.initView(playerManager, winnerCard);
+        // get the current stage
+        Stage stage = (Stage) turnLabel.getScene().getWindow();
+        // Create the Player Creation scene and adds CSS
+        Scene finishRaceScene = new Scene(finishRaceRoot);
+        finishRaceScene.getStylesheets().add(getClass().getResource("/raceView-style.css").toExternalForm());
+        // put the Player Creation scene in the stage
+        stage.setScene(finishRaceScene);
+        stage.show();
     }
 }
