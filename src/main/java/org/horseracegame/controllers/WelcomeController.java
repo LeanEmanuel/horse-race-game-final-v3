@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.player.Player;
+import org.horseracegame.utils.StringManagement;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -88,7 +89,7 @@ public class WelcomeController {
 
             // Prepare the info that will be displayed in the row in labels
             Label position = new Label(String.valueOf(i+1));
-            Label nickname = new Label(player.getUserName());
+            Label nickname = new Label(StringManagement.capitalizeFirstLetter(player.getUserName()));
             Label bankroll = new Label(String.valueOf(player.getBankroll()));
 
             // Declare style classes for the labels
@@ -158,9 +159,10 @@ public class WelcomeController {
             throw new RuntimeException(e); //TODO decidir que hacer con esto
         }
         BettingController bettingController = bettingViewLoader.getController();
-        bettingController.initData(playerManager);
+        bettingController.initView(playerManager);
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         Scene bettingViewScene = new Scene(bettingViewRoot);
+        bettingViewScene.getStylesheets().add(getClass().getResource("/bettingView-style.css").toExternalForm());
         stage.setScene(bettingViewScene);
         stage.show();
     }
