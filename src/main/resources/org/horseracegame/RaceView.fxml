@@ -80,21 +80,25 @@
     <top>
         <HBox alignment="CENTER" prefHeight="51.0" prefWidth="768.0" BorderPane.alignment="CENTER">
             <children>
-                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="label-box" text="Backward" HBox.hgrow="ALWAYS">
-                    <font>
-                        <Font size="15.0" />
-                    </font>
-                </Label>
+            <Pane prefHeight="45.0" prefWidth="200.0">
+               <children>
+                  <ImageView fx:id="animationBackward" fitHeight="45.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <viewport>
+                        <Rectangle2D />
+                     </viewport>
+                  </ImageView>
+               </children>
+            </Pane>
                 <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="label-box" text="Turn" HBox.hgrow="ALWAYS">
                     <font>
                         <Font size="15.0" />
                     </font>
                 </Label>
-                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="label-box" text="Forward" HBox.hgrow="ALWAYS">
-                    <font>
-                        <Font size="15.0" />
-                    </font>
-                </Label>
+            <Pane prefHeight="45.0" prefWidth="200.0">
+               <children>
+                  <ImageView fx:id="animationForward" fitHeight="45.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </Pane>
             </children>
             <BorderPane.margin>
                 <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />

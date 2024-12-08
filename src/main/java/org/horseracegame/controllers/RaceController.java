@@ -15,10 +15,16 @@ import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class RaceController {
 
+    @FXML
+    private ImageView animationForward;
+    @FXML
+    private ImageView animationBackward;
     @FXML
     private ImageView currentCardImage;
 
@@ -176,7 +182,7 @@ public class RaceController {
      *     <li>Refreshing the board to reflect the updated positions of the horses.</li>
      *     <li>Checking for a winner and stopping the race if one is found.</li>
      * </ul>
-     *
+     * <p>
      * If the deck is empty, it stops the timeline and logs an error message.
      */
     private void playTurn() {
@@ -184,6 +190,7 @@ public class RaceController {
             //Turn logic
             movesForward = gameHorsesRace.takeTurn();
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
+            playAnimation(movesForward);
 
             //Update displayed card
             currentCardImage.setImage(new Image(getClass().getResource(drawnCard.getImagePath()).toExternalForm()));
@@ -201,6 +208,38 @@ public class RaceController {
             System.err.println("Error: " + e.getMessage()); //TODO manejar excepcion
             timeline.stop();
         }
+    }
+
+
+    private void playAnimation(boolean isForward) {
+        // Ruta base para las imágenes
+        String basePath = isForward ? "/images/arrows/forward_frame_" : "/images/arrows/backward_frame_";
+        int totalFrames = 8; //Número de frames
+
+        // Lista de imágenes
+        List<Image> frames = new ArrayList<>();
+        for (int i = 1; i <= totalFrames; i++) {
+            String imagePath = basePath + i + ".png";
+            frames.add(new Image(getClass().getResource(imagePath).toExternalForm()));
+        }
+
+        // Selección del ImageView
+        ImageView targetImageView = isForward ? animationForward : animationBackward;
+
+        // Timeline para cambiar las imágenes
+        Timeline animationTimeline = new Timeline();
+        for (int i = 0; i < frames.size(); i++) {
+            int frameIndex = i;
+            animationTimeline.getKeyFrames().add(new KeyFrame(
+                    Duration.millis(100 * i), // Cambiar cada 100 ms
+                    event -> targetImageView.setImage(frames.get(frameIndex))
+            ));
+        }
+
+        // Configurar el ciclo de la animación
+        animationTimeline.setCycleCount(1); // Ejecutar una vez
+        animationTimeline.setOnFinished(event -> targetImageView.setImage(null)); // Limpiar al finalizar
+        animationTimeline.play();
     }
 
 
