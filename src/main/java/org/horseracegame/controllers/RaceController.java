@@ -2,6 +2,7 @@ package org.horseracegame.controllers;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -125,6 +126,7 @@ public class RaceController {
     @FXML
     private Pane pane_3_8;
 
+
     private Timeline timeline;
     private PlayerManager playerManager;
     private GameHorsesRace gameHorsesRace;
@@ -198,15 +200,24 @@ public class RaceController {
 
 
     /**
-     * Simulates a single turn of the horse race. This method updates the game state by:
+     * Simulates a single turn of the horse race. This method updates the game state and the user interface by:
      * <ul>
-     *     <li>Executing the turn logic from the game controller.</li>
-     *     <li>Updating the currently displayed card on the view.</li>
-     *     <li>Refreshing the board to reflect the updated positions of the horses.</li>
-     *     <li>Checking for a winner and stopping the race if one is found.</li>
+     *     <li>Executing the turn logic provided by the game controller.</li>
+     *     <li>Displaying the card drawn for the turn in the UI.</li>
+     *     <li>Animating the directional arrow to indicate the movement direction (forward or backward).</li>
+     *     <li>Refreshing the board to reflect updated positions of the horses.</li>
+     *     <li>Updating the turn label and announcer comments with the latest information.</li>
+     *     <li>Checking if a horse has won and transitioning to the next view if the race is over.</li>
      * </ul>
      * <p>
-     * If the deck is empty, it stops the timeline and logs an error message.
+     * If the deck is empty during the turn, the method stops the timeline and logs an error message.
+     * Additionally, animations and UI updates are synchronized with the game logic to ensure smooth transitions.
+     * </p>
+     * <p>
+     * This method also disables control buttons and transitions to the winner screen when a winner is found.
+     * </p>
+     *
+     * @throws GameExceptions.DeckEmptyException if the deck runs out of cards during the turn logic.
      */
     private void playTurn() {
         try {
@@ -244,11 +255,26 @@ public class RaceController {
     }
 
 
+    /**
+     * Disables the control buttons, including the Skip and Play/Pause buttons, to prevent user interaction.
+     * <p>
+     * This method is typically used during critical transitions, such as when a winner is determined
+     * or when animations are running that should not be interrupted.
+     * </p>
+     */
     private void disableControlButtons() {
         skipButton.setDisable(true);
         playPauseButton.setDisable(true);
     }
 
+
+    /**
+     * Enables the control buttons, including the Skip and Play/Pause buttons, to allow user interaction.
+     * <p>
+     * This method is used to re-enable user control after transitions or animations are complete,
+     * ensuring the user can continue interacting with the game.
+     * </p>
+     */
     private void enableControlButtons() {
         skipButton.setDisable(false);
         playPauseButton.setDisable(false);
@@ -311,6 +337,19 @@ public class RaceController {
         System.out.println("The winning horse is: " + winnerCard.getSuit() + "!");
     }
 
+
+    /**
+     * Handles the Skip button press event.
+     * <p>
+     * This method allows the user to skip the current turn and immediately play the next turn.
+     * If the timeline (automatic progression) is running, it pauses the timeline to ensure the skip action
+     * executes immediately without delay. The Play/Pause button's label is updated to "Play" to reflect the
+     * paused state.
+     * </p>
+     * <p>
+     * After handling the skip logic, it triggers {@code playTurn()} to simulate the next turn of the race.
+     * </p>
+     */
     @FXML
     private void onSkipButtonPressed() {
         if (timeline != null && timeline.getStatus() == Timeline.Status.RUNNING) {
@@ -320,6 +359,18 @@ public class RaceController {
         playTurn();
     }
 
+
+    /**
+     * Handles the Play/Pause button press event.
+     * <p>
+     * Toggles the state of the automatic timeline (auto-play functionality) based on the current state:
+     * <ul>
+     *     <li>If the game is playing, the timeline is paused, and the button label is updated to "Play".</li>
+     *     <li>If the game is paused, the timeline resumes, and the button label is updated to "Pause".</li>
+     * </ul>
+     * This allows the user to switch between automatic and manual progression of the game.
+     * </p>
+     */
     @FXML
     private void onPlayPauseButtonPressed() {
         if (isPlaying) {
@@ -356,6 +407,19 @@ public class RaceController {
     }
 
 
+    /**
+     * Checks if the horse corresponding to the given card is in the first position of the board.
+     * <p>
+     * This method verifies whether the card with the same suit as the drawn card is positioned
+     * in the first column of the board. It iterates through the rows of the board and checks if
+     * any card in the first column matches the suit of the drawn card.
+     * </p>
+     *
+     * @param drawnCard The {@code Card} representing the horse whose position is being checked.
+     * @param board     The {@code Board} containing the current state of the game.
+     * @return {@code true} if the horse with the same suit as the drawn card is in the first column;
+     *         {@code false} otherwise.
+     */
     private boolean isHorseInFirstPosition(Card drawnCard, Board board) {
         CardSuit suit = drawnCard.getSuit();
         Card[][] boardArray = board.getBoard();
@@ -370,6 +434,19 @@ public class RaceController {
     }
 
 
+    /**
+     * Generates the narration for the horse's movement during a turn based on its direction
+     * and position on the board.
+     * <p>
+     * This method decides the appropriate narration depending on whether the horse moves forward
+     * or backward. If the horse moves backward, it further checks if the horse is in the first position
+     * to provide a specific message. The narration is built using helper methods for each scenario.
+     * </p>
+     *
+     * @param movesForward      {@code true} if the horse is moving forward; {@code false} if moving backward.
+     * @param isInFirstPosition {@code true} if the horse is in the first position when moving backward.
+     * @return A {@code StringBuilder} containing the narration of the horse's movement.
+     */
     private StringBuilder narrateTurnResult(boolean movesForward, boolean isInFirstPosition) {
         StringBuilder narration = new StringBuilder();
 
@@ -386,6 +463,15 @@ public class RaceController {
     }
 
 
+    /**
+     * Generates a random narration for a horse's forward movement.
+     * <p>
+     * This method selects a random phrase from a predefined list of possible narrations
+     * to describe the horse advancing forward on the board.
+     * </p>
+     *
+     * @return A {@code StringBuilder} containing a randomly selected narration about the horse's forward movement.
+     */
     private StringBuilder forwardNormal() {
         String[] phrases = {
                 "The horse moves steadily forward.",
@@ -398,6 +484,7 @@ public class RaceController {
         int index = random.nextInt(phrases.length);
         return new StringBuilder(phrases[index]);
     }
+
 
     private StringBuilder backwardsFromFirstPosition() {
         String[] phrases = {
@@ -413,6 +500,15 @@ public class RaceController {
     }
 
 
+    /**
+     * Generates a random narration for a horse's attempt to move backward from the first position.
+     * <p>
+     * This method selects a random phrase from a predefined list to describe the situation
+     * where a horse tries to retreat but is already at the starting line, unable to move further back.
+     * </p>
+     *
+     * @return A {@code StringBuilder} containing a randomly selected narration about the horse's inability to move backward.
+     */
     private StringBuilder backwardsNormal() {
         String[] phrases = {
                 "The horse gallops backward, making strategic moves.",
@@ -427,6 +523,16 @@ public class RaceController {
     }
 
 
+    /**
+     * Navigates to the "Finish Race" view, displaying the results of the horse race.
+     * <p>
+     * This method transitions the application to the FinishRaceView.fxml view, which
+     * displays the race results, including the winner card and other relevant details.
+     * The method sets up the new controller with the necessary data (e.g., player manager and winner card).
+     * </p>
+     *
+     * @param winnerCard The {@code Card} representing the winning horse.
+     */
     public void goToFinishRace(Card winnerCard) {
         // Load Player Creation view
         FXMLLoader finishRaceLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/FinishRaceView.fxml"));
@@ -445,7 +551,7 @@ public class RaceController {
         Stage stage = (Stage) turnLabel.getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene finishRaceScene = new Scene(finishRaceRoot);
-        finishRaceScene.getStylesheets().add(getClass().getResource("/raceView-style.css").toExternalForm());
+        finishRaceScene.getStylesheets().add(getClass().getResource("/finishRaceView-style.css").toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(finishRaceScene);
         stage.show();
