@@ -1,0 +1,38 @@
+
+/* Choice Box */
+.choice-box-disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #d6d6d6;
+    -fx-text-fill: #666666;
+}
+
+/* Text Field */
+.text-field-disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #d6d6d6;
+    -fx-text-fill: #666666;
+}
+
+/* Choice Box & Text Field invalid */
+.choice-box-invalid,
+.text-field-invalid {
+    -fx-border-color: red;
+    -fx-border-width: 2;
+}
+
+/* Error message */
+.error-message {
+    -fx-padding: 0 0 10 0;
+    -fx-text-fill: red;
+    -fx-font-size: 10px;
+}
+
+/* Hidden Message */
+.hidden-message {
+    -fx-opacity: 0;
+}
+
+/* Margin bottom only */
+.margin-bottom-only {
+    -fx-padding: 0 0 10 0;
+}
