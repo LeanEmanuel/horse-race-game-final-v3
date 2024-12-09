@@ -86,7 +86,7 @@
             <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="60.0" prefWidth="200.0" styleClass="label-box" HBox.hgrow="ALWAYS">
                <children>
                   <ImageView fx:id="animationBackward" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label fx:id="turnLabel" alignment="CENTER" contentDisplay="TOP" maxWidth="-Infinity" prefHeight="50.0" prefWidth="120.0" styleClass="turn-label" text="Turn: 1">
+                  <Label fx:id="turnLabel" alignment="CENTER" contentDisplay="TOP" maxWidth="-Infinity" prefHeight="50.0" prefWidth="120.0" styleClass="turn-label" text="Turn: 0">
                      <HBox.margin>
                         <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                      </HBox.margin>
