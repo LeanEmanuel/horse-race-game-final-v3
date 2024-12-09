@@ -1,0 +1,67 @@
+
+.background {
+    -fx-background-image: url('images/mesa.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+
+/* Style RaceViews */
+/* Style label*/
+/* Style label left and right, bacground*/
+.label-background-logo {
+    -fx-background-color: black;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-border-color: lightgray;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Style cell grid (board)*/
+.grid-cell {
+    -fx-border-color: lightgray; /* Color del borde */
+    -fx-border-width: 1;     /* Grosor del borde */
+    -fx-border-style: solid; /* Estilo del borde: solid, dashed, dotted */
+    -fx-border-radius: 5;    /* Ajusta si quieres esquinas redondeadas */
+}
+
+.label-box {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+    -fx-padding: 10px;
+    -fx-border-color: lightgray;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/*Label turn*/
+.turn-label {
+    -fx-text-fill: white;      /* Color del texto */
+    -fx-font-size: 18px;       /* Tamaño del texto */
+    -fx-font-weight: bold;     /* Negrita */
+    -fx-background-color: black; /* Fondo negro */
+    -fx-padding: 5px;          /* Espaciado interno */
+}
+
+/*label comments*/
+.comments-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-background-color: black;
+    -fx-padding: 10px;
+    -fx-border-color: lightgray;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/*Image reverso carta*/
+.image-reverse-card {
+    -fx-background-image: url('images/cards/reverso_carta.png'); /* Ruta a tu imagen */
+    -fx-background-size: 45px 72px;/* Escala a dimensiones específicas *//**/
+    -fx-background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor *//**/
+    -fx-background-repeat: no-repeat;/* Evita que la imagen se repita *//**/
+    -fx-background-position: center;/* Centra la imagen */
+}

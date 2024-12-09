@@ -16,6 +16,7 @@ public class NumeredCard extends Card {
         this.num = num;
         super.suit = cardSuit;
         super.value = num;
+        this.imagePath = "/images/cards/" + this.getCardCode() + ".png";
     }
 
     public String getDescription() {

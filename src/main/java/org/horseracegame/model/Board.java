@@ -91,6 +91,31 @@ public class Board {
         return null;
     }
 
+
+    public int[] getCardPosition(Card card) {
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[row].length; col++) {
+                if (board[row][col] != null && board[row][col].equals(card)) {
+                    return new int[]{row, col};
+                }
+            }
+        }
+        return null; // Card not found
+    }
+
+
+    public int[] calculateNewPosition(Card card, boolean movesForward) {
+        int[] currentPosition = getCardPosition(card);
+        if (currentPosition != null) {
+            int row = currentPosition[0];
+            int col = currentPosition[1];
+            col = movesForward ? col + 1 : col - 1; // Advance or retreat
+            col = Math.max(0, Math.min(col, board[row].length - 1)); // Clamp within bounds
+            return new int[]{row, col};
+        }
+        return null; // Invalid calculation
+    }
+
     /**
      * Gets the current state of the board
      *

@@ -95,31 +95,3 @@
 }
 
 
-/* Style RaceViews */
-/* Style label*/
-
-.grid-cell {
-    -fx-border-color: white; /* Color del borde */
-    -fx-border-width: 1;     /* Grosor del borde */
-    -fx-border-style: solid; /* Estilo del borde: solid, dashed, dotted */
-    -fx-border-radius: 5;    /* Ajusta si quieres esquinas redondeadas */
-}
-
-
-.label-box {
-    -fx-background-color: black;
-    -fx-text-fill: white;
-    -fx-padding: 10px;
-    -fx-border-color: gray;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-}
-
-/*Image reverso carta*/
-.image-reverse-card {
-    -fx-background-image: url('images/cards/clubs/knight_clubs.png'); /* Ruta a tu imagen */
-    -fx-background-size: 45px 72px;/* Escala a dimensiones específicas *//**/
-    -fx-background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor *//**/
-    -fx-background-repeat: no-repeat;/* Evita que la imagen se repita *//**/
-    -fx-background-position: center;/* Centra la imagen */
-}

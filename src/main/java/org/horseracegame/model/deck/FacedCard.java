@@ -17,6 +17,7 @@ public class FacedCard extends Card {
         super.value = 0.5f;
         super.suit = pal;
         this.face = cardFace;
+        this.imagePath = "/images/cards/" + this.getCardCode() + ".png";
     }
 
     public CardFace getFace() {
