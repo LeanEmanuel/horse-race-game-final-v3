@@ -6,7 +6,8 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.PlayerCreationController">
-   <center>
+    <styleClass>background</styleClass>
+    <center>
       <GridPane fx:id="gridPane" BorderPane.alignment="CENTER">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -222,11 +223,11 @@
    <bottom>
        <VBox alignment="CENTER">
            <children>
-               <Label fx:id="errorMessage" prefHeight="40.0" prefWidth="600.0" style="-fx-wrap-text: true;" styleClass="hidden" text="Nickname must be between 4 and 15 characters long and can contain letters (A-Z, a-z), digits (0-9), and the symbols dot (.) and underscore (_)." textAlignment="CENTER" textFill="RED">
+               <Label fx:id="errorMessage" prefHeight="40.0" prefWidth="600.0" styleClass="hidden" text="Nickname must be between 4 and 15 characters long and can contain letters (A-Z, a-z), digits (0-9), and the symbols dot (.) and underscore (_)." textAlignment="CENTER">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font></Label>
-                <Button fx:id="confirmChoices" mnemonicParsing="false" onAction="#confirmChoices" prefHeight="40.0" prefWidth="125.0" text="Start new game">
+                <Button fx:id="confirmChoices" mnemonicParsing="false" onAction="#confirmChoices" text="Start new game">
                <VBox.margin>
                   <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
                </VBox.margin></Button>

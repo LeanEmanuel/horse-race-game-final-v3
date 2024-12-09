@@ -1,0 +1,120 @@
+.background {
+    -fx-background-image: url('images/mesa.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+/* Button styles */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-padding: 20 10;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-min-width: 125px;
+    -fx-min-height: 50px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #725919, #EFBA34);
+    -fx-text-fill: #260000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: #260000;
+    -fx-text-fill: #F0F2F4;
+}
+
+.button:disabled {
+    -fx-background-color: #000027;
+    -fx-text-fill: #F0F2F4;
+    -fx-opacity: 0.6;
+}
+
+/* Checkbox Styles */
+.check-box {
+    -fx-background-color: #6B4F25;
+    -fx-border-width: 2px;
+    -fx-border-color: #725919;
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial";
+}
+
+.check-box:selected {
+    -fx-background-color: #EFBA34;
+}
+
+.check-box:hover {
+    -fx-background-color: #EFBA34;
+}
+
+/* TextField Styles */
+.text-field {
+    -fx-background-color: #F0F2F4;
+    -fx-text-fill: #000027;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial";
+    -fx-border-color: #725919;
+    -fx-border-width: 2px;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 5px;
+}
+
+.text-field:focused {
+    -fx-border-color: #EFBA34;
+    -fx-background-color: #EFBA34;  /* Change background on focus */
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.6;  /* Reduce opacity when disabled */
+    -fx-background-color: #D3D3D3;  /* Grey background when disabled */
+}
+
+/* RadioButton Styles */
+.radio-button {
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial";
+    -fx-background-color: #725919;
+    -fx-border-color: #725919;
+    -fx-border-width: 2px;
+    -fx-padding: 5px 10px;
+    -fx-min-width: 100px;
+    -fx-alignment: center-left;
+}
+
+.radio-button .radio {
+    -fx-background-color: #260000;  /* Dark background for the button */
+}
+
+.radio-button:selected {
+    -fx-background-color: #EFBA34;  /* Highlight color when selected */
+}
+
+.radio-button:hover {
+    -fx-background-color: #EFBA34;  /* Slightly lighter background */
+}
+
+/* wrong inputs warnings styles */
+.wrongTextFieldInput {
+    -fx-border-color: red;
+    -fx-border-width: 3px;
+    -fx-background-color: #FFCCCB;
+}
+
+#errorMessage {
+    -fx-wrap-text: true;
+    -fx-text-fill: red;
+    -fx-background-color: rgb(255,204,203,0.8);
+}
+
+.hidden {
+    -fx-opacity: 0;
+}

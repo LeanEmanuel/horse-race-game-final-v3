@@ -199,7 +199,7 @@ public class WelcomeController {
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene playerCreationScene = new Scene(playerCreationRoot);
-        playerCreationScene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        playerCreationScene.getStylesheets().add(getClass().getResource("/playerCreationView-style.css").toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(playerCreationScene);
         stage.show();
