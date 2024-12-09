@@ -40,7 +40,7 @@
                           <TextField fx:id="betField1" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage1" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage1" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
               </children>
           </VBox>
 
@@ -54,7 +54,7 @@
                           <TextField fx:id="betField2" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage2" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage2" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
               </children>
           </VBox>
 
@@ -68,7 +68,7 @@
                           <TextField fx:id="betField3" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage3" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage3" text="Error" styleClass="error-message"  prefHeight="40" wrapText="true" />
               </children>
           </VBox>
 
@@ -82,7 +82,7 @@
                           <TextField fx:id="betField4" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage4" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage4" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
               </children>
           </VBox>
 
@@ -96,7 +96,7 @@
                           <TextField fx:id="betField5" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage5" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage5" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
               </children>
           </VBox>
 
@@ -110,7 +110,7 @@
                           <TextField fx:id="betField6" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage6" text="Error" styleClass="error-message" />
+                  <Label fx:id="statusMessage6" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
               </children>
           </VBox>
       </GridPane>
