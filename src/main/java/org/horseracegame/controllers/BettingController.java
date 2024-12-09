@@ -277,23 +277,45 @@ public class BettingController {
         int betAmount;
 
         if (betAmountStr == null || betAmountStr.isEmpty()) { // If the bet amount is null or empty
-            markFieldAsInvalid(betField);
-            labelMessages.get(i).setText("You must enter a bet amount");
-            labelMessages.get(i).setVisible(true);
-
-            return true;
+            return manageErrorMessage(betField, labelMessages, i, "You must enter a bet amount");
         } else {
-            betAmount = Integer.parseInt(betAmountStr);
+            int maxBet = Math.min(playerManager.getMAX_BET(), playerManager.getIndexPlayerBankroll(i));
 
-            if (betAmount < playerManager.getMIN_BET() || betAmount > player.getBankroll()) { // If the bet amount is less than minimum
-                markFieldAsInvalid(betField);                                                 // or more than the player's bankeroll
-                labelMessages.get(i).setText("You have insuficient chips");
-                labelMessages.get(i).setVisible(true);
+            // Checks if the input of the bet is a number
+            try {
+                betAmount = Integer.parseInt(betAmountStr);
+            } catch (NumberFormatException e) {
+                return manageErrorMessage(betField, labelMessages, i, "Bet must be a number");
+            }
 
-                return true;
+            // If the bet amount is less than minimum or more than the player's bankeroll
+            if (betAmount < playerManager.getMIN_BET()) {
+                return manageErrorMessage(betField, labelMessages, i, "2 CHIPS minimum for a bet");
+            } else if (betAmount > maxBet) {
+                return manageErrorMessage(betField, labelMessages, i, StringManagement.capitalizeFirstLetter(
+                        player.getUserName())+"'s bankroll: "+player.getBankroll()+" CHIPS" +
+                        "\nMaximum bet for this player: " + maxBet + " CHIPS");
+            } else if (betAmount > player.getBankroll()) {
+                return manageErrorMessage(betField, labelMessages, i, "You have insuficient chips");
             }
         }
         return false;
+    }
+
+    /**
+     * Displays an error message for a specific player and marks the bet field as invalid.
+     *
+     * @param betField the {@code TextField} to mark as invalid
+     * @param labelMessages the list of error message labels
+     * @param i the index of the player
+     * @param message the error message to display
+     * @return always returns {@code true} to indicate an error occurred
+     */
+    private boolean manageErrorMessage(TextField betField, List<Label> labelMessages, int i, String message) {
+        markFieldAsInvalid(betField);
+        labelMessages.get(i).setText(message);
+        labelMessages.get(i).setVisible(true);
+        return true;
     }
 
     /**
@@ -354,39 +376,73 @@ public class BettingController {
         }
     }
 
-    // TODO
+    /**
+     * Configures the choice box for a specific player.
+     * <p>
+     * Populates the choice box with all available card suits and sets its default value.
+     * </p>
+     *
+     * @param i the index of the player
+     * @param choiceBoxes the list of choice boxes to configure
+     */
     private void configureChoiceBox(int i, List<ChoiceBox<String>> choiceBoxes) {
         List<String> cardSuits = Arrays.stream(CardSuit.values())
                 .map(CardSuit::name)
-                .toList();
+                .toList();  // Creates a list of CardSuit available
 
-        ChoiceBox<String> choiceBox = choiceBoxes.get(i);
-        choiceBox.getItems().clear();
-        choiceBox.getItems().addAll(cardSuits);
-        choiceBox.setValue(DEFAULT_CHOICE);
+        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
+        choiceBox.getItems().clear(); // Clears it
+        choiceBox.getItems().addAll(cardSuits); // Add every Suit for each ChoiceBox
+        choiceBox.setValue(DEFAULT_CHOICE); // Sets the value to DEFAULT_CHOICE
     }
 
+    /**
+     * Configures the label for a specific player.
+     * <p>
+     * Sets the label's text to the player's username with the first letter capitalized.
+     * </p>
+     *
+     * @param i the index of the player
+     * @param labelNames the list of labels to configure
+     * @param player the player whose label is being configured
+     */
     private void configureLabels(int i, List<Label> labelNames, Player player) {
-        Label labelName = labelNames.get(i);
-        labelName.setText(StringManagement.capitalizeFirstLetter(player.getUserName()));
+        Label labelName = labelNames.get(i); // Takes the Label
+        labelName.setText(StringManagement.capitalizeFirstLetter(player.getUserName())); // Sets the Text to the player name
     }
 
+    /**
+     * Disables input fields for a bot player and sets their values based on the bot's bet.
+     * <p>
+     * Configures the choice box and bet field with the bot's selected suit and bet amount,
+     * disables both fields, and applies appropriate styles.
+     * </p>
+     *
+     * @param i the index of the bot player
+     */
     private void disableBotFields(int i) {
-        ChoiceBox<String> choiceBox = choiceBoxes.get(i);
-        TextField betField = betFields.get(i);
+        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
+        TextField betField = betFields.get(i); // Takes the TextField
 
-        Bot bot = (Bot) players.get(i);
-        Bet bet = bot.getBet();
+        Bot bot = (Bot) players.get(i); // Stores the bot
+        Bet bet = bot.getBet(); // Stores his bet
 
-        choiceBox.setValue(bet.getHorseBet().getSuit().name());
-        choiceBox.setDisable(true);
+        choiceBox.setValue(bet.getHorseBet().getSuit().name()); // Sets the ChoiceBox value to selected Suit
+        choiceBox.setDisable(true); // Disables it
         choiceBox.getStyleClass().add("choice-box-disabled");
 
-        betField.setText(String.valueOf(bet.getBetAmount()));
-        betField.setDisable(true);
+        betField.setText(String.valueOf(bet.getBetAmount())); // Sets the TextField value to slected amount bet
+        betField.setDisable(true); // Disables it
         betField.getStyleClass().add("text-field-disabled");
     }
 
+    /**
+     * Marks a UI field as invalid by adding an appropriate CSS style class.
+     *
+     * <p>Applies a specific "invalid" style class.</p>
+     *
+     * @param field the UI field to mark as invalid (must be a {@code ChoiceBox} or {@code TextField})
+     */
     private void markFieldAsInvalid(javafx.scene.Node field) {
         if (field instanceof ChoiceBox) {
             field.getStyleClass().add("choice-box-invalid");
@@ -395,6 +451,12 @@ public class BettingController {
         }
     }
 
+    /**
+     * Resets the styles of all input fields to their default state.
+     * <p>
+     * Removes the "invalid" style class from all choice boxes and text fields in the UI.
+     * </p>
+     */
     private void resetFieldStyles() {
         for (ChoiceBox<String> choiceBox : choiceBoxes) {
             choiceBox.getStyleClass().remove("choice-box-invalid");
@@ -404,6 +466,11 @@ public class BettingController {
         }
     }
 
+    /**
+     * Transitions to the Race View, passing the PlayerManager instance to the new controller.
+     * @param event The ActionEvent triggered by the UI element that calls this method.
+     * @throws RuntimeException If the FXML file for the Betting View cannot be loaded.
+     */
     public void goToRace(ActionEvent event) {
         // Load Player Creation view
         FXMLLoader raceLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/RaceView.fxml"));
@@ -422,7 +489,7 @@ public class BettingController {
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene raceScene = new Scene(raceRoot);
-        raceScene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+        raceScene.getStylesheets().add(getClass().getResource("/raceView-style.css").toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(raceScene);
         stage.show();
