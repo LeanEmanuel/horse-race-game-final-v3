@@ -222,6 +222,8 @@ public class RaceController {
     private void playTurn() {
         try {
             //Turn logic
+            //Actualizar info de turno
+            turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
             movesForward = gameHorsesRace.takeTurn();
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
@@ -229,8 +231,7 @@ public class RaceController {
             //Update displayed card
             currentCardImage.setImage(new Image(getClass().getResource(drawnCard.getImagePath()).toExternalForm()));
 
-            //Actualizar info de turno
-            turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
+
 
             // Generate and update announcer comments
             boolean isInFirstPosition = isHorseInFirstPosition(drawnCard, board);
