@@ -46,19 +46,17 @@ public class BettingController {
 
     // Elements in 'BettingView.fxml' file
     @FXML
+    private Button startRaceButton, confirmBetsButton; // Button to start the race
+    @FXML
     private VBox player1Row, player2Row, player3Row, player4Row, player5Row, player6Row; // VBox for each player
     @FXML
     private ChoiceBox<String> choiceBox1, choiceBox2, choiceBox3, choiceBox4, choiceBox5, choiceBox6; // ChoiceBox for each player
     @FXML
     private TextField betField1, betField2, betField3, betField4, betField5, betField6; // TextField for each player
     @FXML
-    private Label player1Label, player2Label, player3Label, player4Label, player5Label, player6Label; // Label for each player name
-    @FXML
-    private Button startRaceButton; // Button to start the race
-    @FXML
-    private Label generalMessage; // General message on the bottom window
-    @FXML
-    private Label statusMessage1, statusMessage2, statusMessage3, statusMessage4, statusMessage5, statusMessage6; // Error message for each player
+    private Label player1Label, player2Label, player3Label, player4Label, player5Label, player6Label,       // Labels for player name and
+            statusMessage1, statusMessage2, statusMessage3, statusMessage4, statusMessage5, statusMessage6, // messages
+            potMessage, generalMessage;
 
     /**
      * Initializes the lists containing UI elements for each group of players.
@@ -98,7 +96,6 @@ public class BettingController {
     private void initData(PlayerManager playerManager) {
         this.playerManager = playerManager;
         this.players = playerManager.getPlayers();
-
     }
 
     /**
@@ -112,6 +109,7 @@ public class BettingController {
         startRaceButton.setDisable(true);
         setAllMessagesDisabled(players);
         generalMessage.setVisible(false);
+        potMessage.setVisible(false);
     }
 
     /**
@@ -122,13 +120,22 @@ public class BettingController {
     private void confirmBets() {
         boolean allBetsAreValid = configureHumanBetS(); // Validate the bets
 
+        // TODO MODULARIZAR ESAS 3 LLAMADAS POR CADA MENSAJE
         if (allBetsAreValid) {
             generalMessage.setTextFill(Color.GREEN);
             generalMessage.setText("Bets have been set. GOOD LUCK!"); // Message validated
+            generalMessage.setVisible(true);
+
+            potMessage.setTextFill(Color.BLACK);
+            potMessage.setText("POT ¡"+playerManager.getPot()+" CHIPS!");
+            potMessage.setVisible(true);
+
             startRaceButton.setDisable(false);
+            confirmBetsButton.setDisable((true));
         } else {
             generalMessage.setTextFill(Color.RED);
             generalMessage.setText("All bets must be placed correctly."); // Message invalidated
+            generalMessage.setVisible(true);
         }
     }
 
@@ -176,12 +183,12 @@ public class BettingController {
                     // Builds the bet parsing the TextField String into an int value,
                     // and creates a fictitious FacedCard in base of the Suit selected
                     Bet bet = new Bet(Integer.parseInt(betAmountStr), new FacedCard(CardFace.KNIGHT, suit));
-                    playerManager.getIndexPlayer(i).setBet(bet, bet.getBetAmount()); // Sets the bet into the player
-                    choiceBox.setDisable(true);                             // If the bet has no error, the inputs
-                    choiceBox.getStyleClass().add("choice-box-disabled");   // becomes disable preventing to make
-                    betField.setDisable(true);                              // another bet on the same player if
-                    betField.getStyleClass().add("text-field-disabled");    // it requires to confirm again
-                    labelMessages.get(i).setVisible(false);                 //
+                    playerManager.indexHumanPlayerMakeBet(i, bet.getBetAmount(), bet.getHorseBet()); // Sets the bet into the player
+                    choiceBox.setDisable(true);                                                      // If the bet has no error, the inputs
+                    choiceBox.getStyleClass().add("choice-box-disabled");                            // becomes disable preventing to make
+                    betField.setDisable(true);                                                       // another bet on the same player if
+                    betField.getStyleClass().add("text-field-disabled");                             // it requires to confirm again
+                    labelMessages.get(i).setVisible(false);
                 }
             }
         }
@@ -225,8 +232,7 @@ public class BettingController {
 
         // If the error comes from the both sides alert the user and shows a message
         if (suitHasError && amountHasError) {
-            labelMessages.get(i).setText("You must select a suit and an amount for bet");
-            labelMessages.get(i).setVisible(true);
+            manageMessage(labelMessages, i, "You must select a suit and an amount for bet");
             return false;
         } else if (suitHasError || amountHasError) {
             return false;
@@ -250,10 +256,7 @@ public class BettingController {
     private boolean selectedSuitHasError(String selectedSuit, ChoiceBox<String> choiceBox, int i) {
         if (selectedSuit.equals(DEFAULT_CHOICE)) { // If the choice is still the default
             markFieldAsInvalid(choiceBox);
-
-            labelMessages.get(i).setText("You must select a suit for the bet");
-            labelMessages.get(i).setVisible(true);
-
+            manageMessage(labelMessages, i, "You must select a suit for the bet");
             return true;
         }
         return false;
@@ -277,7 +280,9 @@ public class BettingController {
         int betAmount;
 
         if (betAmountStr == null || betAmountStr.isEmpty()) { // If the bet amount is null or empty
-            return manageErrorMessage(betField, labelMessages, i, "You must enter a bet amount");
+            markFieldAsInvalid(betField);
+            manageMessage(labelMessages, i, "You must enter a bet amount");
+            return true;
         } else {
             int maxBet = Math.min(playerManager.getMAX_BET(), playerManager.getIndexPlayerBankroll(i));
 
@@ -285,18 +290,26 @@ public class BettingController {
             try {
                 betAmount = Integer.parseInt(betAmountStr);
             } catch (NumberFormatException e) {
-                return manageErrorMessage(betField, labelMessages, i, "Bet must be a number");
+                markFieldAsInvalid(betField);
+                manageMessage(labelMessages, i, "Bet must be a number");
+                return true;
             }
 
             // If the bet amount is less than minimum or more than the player's bankeroll
             if (betAmount < playerManager.getMIN_BET()) {
-                return manageErrorMessage(betField, labelMessages, i, "2 CHIPS minimum for a bet");
+                markFieldAsInvalid(betField);
+                manageMessage(labelMessages, i, "2 CHIPS minimum for a bet");
+                return true;
             } else if (betAmount > maxBet) {
-                return manageErrorMessage(betField, labelMessages, i, StringManagement.capitalizeFirstLetter(
+                markFieldAsInvalid(betField);
+                manageMessage(labelMessages, i, StringManagement.capitalizeFirstLetter(
                         player.getUserName())+"'s bankroll: "+player.getBankroll()+" CHIPS" +
                         "\nMaximum bet for this player: " + maxBet + " CHIPS");
+                return true;
             } else if (betAmount > player.getBankroll()) {
-                return manageErrorMessage(betField, labelMessages, i, "You have insuficient chips");
+                markFieldAsInvalid(betField);
+                manageMessage(labelMessages, i, "You have insuficient chips");
+                return true;
             }
         }
         return false;
@@ -305,17 +318,14 @@ public class BettingController {
     /**
      * Displays an error message for a specific player and marks the bet field as invalid.
      *
-     * @param betField the {@code TextField} to mark as invalid
      * @param labelMessages the list of error message labels
-     * @param i the index of the player
-     * @param message the error message to display
+     * @param i             the index of the player
+     * @param message       the error message to display
      * @return always returns {@code true} to indicate an error occurred
      */
-    private boolean manageErrorMessage(TextField betField, List<Label> labelMessages, int i, String message) {
-        markFieldAsInvalid(betField);
+    private void manageMessage(List<Label> labelMessages, int i, String message) {
         labelMessages.get(i).setText(message);
         labelMessages.get(i).setVisible(true);
-        return true;
     }
 
     /**
@@ -326,15 +336,15 @@ public class BettingController {
      * its bet based on these options.
      * </p>
      *
-     * @param bot the bot player whose bet is to be configured
+     * @param i the bot player whose bet is to be configured
      */
-    private void configureBotBet(Bot bot) {
+    private void configureBotBet(int i) {
         List<FacedCard> betOptions = Arrays.stream(CardSuit.values())   // Create a list of KNIGHTs cards
                 .map(suit -> new FacedCard(CardFace.KNIGHT, suit))      // where the bot can randomly
                 .toList();                                              // select one
 
         // Sets the bet
-        bot.makeBet(new ArrayList<>(betOptions), playerManager.getMAX_BET(), playerManager.getMIN_BET());
+        playerManager.indexBotPlayerMakeBet(i, new ArrayList<>(betOptions));
     }
 
     /**
@@ -347,7 +357,7 @@ public class BettingController {
      *
      *
      * @see #configureLabels(int, List, Player)
-     * @see #configureBotBet(Bot)
+     * @see #configureBotBet(int)
      * @see #disableBotFields(int)
      * @see #configureChoiceBox(int, List)
      */
@@ -363,7 +373,7 @@ public class BettingController {
                 configureLabels(i, labelNames, player); // Configure his name label
 
                 if (player instanceof Bot bot) { // If the player is a bot
-                    configureBotBet(bot); // Make his random bet
+                    configureBotBet(i); // Make his random bet
                     disableBotFields(i); // Makes his fields disabled
                 } else {
                     configureChoiceBox(i, choiceBoxes); // Configure human ChoiceBox

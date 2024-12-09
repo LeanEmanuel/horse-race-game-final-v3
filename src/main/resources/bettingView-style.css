@@ -36,3 +36,8 @@
 .margin-bottom-only {
     -fx-padding: 0 0 10 0;
 }
+
+/* Bold text */
+.bold-text {
+    -fx-font-weight: bold;
+}

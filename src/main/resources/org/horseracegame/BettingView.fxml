@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -9,7 +7,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
    <top>
-      <Label text="Make your bets!" BorderPane.alignment="CENTER">
+      <Label text="MAKE YOUR BETS!" BorderPane.alignment="CENTER">
          <font>
             <Font size="18.0" />
          </font>
@@ -124,8 +122,8 @@
                </font></Label>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="600.0">
                <children>
-                  <Button onAction="#confirmBets" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
-                  <Label alignment="CENTER" prefWidth="200.0" text="Pot: XXX" />
+                  <Button fx:id="confirmBetsButton" onAction="#confirmBets" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
+                  <Label fx:id="potMessage" alignment="CENTER" prefWidth="200.0" text="POT" styleClass="bold-text"/>
                   <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#goToRace" prefHeight="50.0" prefWidth="150.0" text="Start race" />
                </children></HBox>
          </children>
