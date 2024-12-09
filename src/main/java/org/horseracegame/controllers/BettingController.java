@@ -1,5 +1,6 @@
 package org.horseracegame.controllers;
 
+import javafx.css.StyleClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
 import org.horseracegame.model.PlayerManager;
 import javafx.scene.control.ChoiceBox;
@@ -29,6 +31,13 @@ import java.util.List;
 import java.io.IOException;
 
 public class BettingController {
+
+    /*
+    * /////////////////////////////////////////////////////////////////
+    *            COMMON VARIABLES AND LISTS INITIALIZATION
+    * /////////////////////////////////////////////////////////////////
+    */
+
 
     // Global variables
     private PlayerManager playerManager; // Collected data from 'WelcomeController'
@@ -76,11 +85,17 @@ public class BettingController {
         labelMessages = List.of(statusMessage1, statusMessage2, statusMessage3, statusMessage4, statusMessage5, statusMessage6);
     }
 
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                   DATA AND UI INITIALIZATION
+     * /////////////////////////////////////////////////////////////////
+     */
+
     /**
-     * Initializes the view by setting up the data and configuring the UI components.
+     * Initializes the view by setting up data and configuring UI components.
      *
-     * <p>This method should be called to prepare the view for display,
-     * ensuring that both the data and UI components are fully initialized and ready for use.</p>
+     * <p>Prepares the view for display, ensuring that data and UI components
+     * are fully initialized and ready for use.</p>
      */
     public void initView(PlayerManager playerManager) {
         initData(playerManager);
@@ -88,10 +103,11 @@ public class BettingController {
     }
 
     /**
-     * Sets the player model data for use in the view.
+     * Initializes player data for the view.
      *
-     * <p>This method should be called before displaying the view
-     * to ensure that the player data is properly initialized.</p>
+     * <p>Ensures player data is properly loaded before displaying the view.</p>
+     *
+     * @param playerManager the manager responsible for handling player data.
      */
     private void initData(PlayerManager playerManager) {
         this.playerManager = playerManager;
@@ -99,10 +115,9 @@ public class BettingController {
     }
 
     /**
-     * Initializes the user interface components and sets their initial states.
+     * Configures the UI components and sets their initial states.
      *
-     * <p>This method should be called during the initialization phase of the
-     * controller to ensure the UI components are correctly configured and ready for interaction.</p>
+     * <p>Prepares the UI for interaction by initializing its elements.</p>
      */
     private void initUI() {
         configurePlayerRows();
@@ -112,32 +127,151 @@ public class BettingController {
         potMessage.setVisible(false);
     }
 
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                   UI ELEMENTS CONFIGURATION
+     * /////////////////////////////////////////////////////////////////
+     */
+
+    /**
+     * Configures player rows in the UI based on the number of players.
+     * <p>
+     * Makes rows visible and sets up labels, choice boxes, or bot fields depending
+     * on whether the player is human or a bot. Hides and unmanages rows exceeding
+     * the player count.
+     * </p>
+     *
+     *
+     * @see #configureLabels(int, List, Player)
+     * @see #configureBotBet(int)
+     * @see #disableBotFields(int)
+     * @see #configureChoiceBox(int, List)
+     */
+    private void configurePlayerRows() {
+        int playerCount = playerManager.getPlayers().size(); // Takes the players count
+
+        for (int i = 0; i < playerRows.size(); i++) { // Iterates each VBox player container
+            if (i < playerCount) { // If the player has been selected
+                Player player = players.get(i); // Takes the player
+                playerRows.get(i).setVisible(true); // Makes it visible
+                playerRows.get(i).setManaged(true); // Makes it manageable
+
+                configureLabels(i, labelNames, player); // Configure his name label
+
+                if (player instanceof Bot bot) { // If the player is a bot
+                    configureBotBet(i); // Make his random bet
+                    disableBotFields(i); // Makes his fields disabled
+                } else {
+                    configureChoiceBox(i, choiceBoxes); // Configure human ChoiceBox
+                    configureLabels(i, labelNames, player);  // Configure human TextField
+                }
+            } else {
+                playerRows.get(i).setVisible(false); // Makes it invisible
+                playerRows.get(i).setManaged(false); // Makes it invisible
+            }
+        }
+    }
+
+    /**
+     * Configures the choice box for a specific player.
+     * <p>
+     * Populates the choice box with all available card suits and sets its default value.
+     * </p>
+     *
+     * @param i the index of the player
+     * @param choiceBoxes the list of choice boxes to configure
+     */
+    private void configureChoiceBox(int i, List<ChoiceBox<String>> choiceBoxes) {
+        List<String> cardSuits = Arrays.stream(CardSuit.values())
+                .map(CardSuit::name)
+                .toList();  // Creates a list of CardSuit available
+
+        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
+        choiceBox.getItems().clear(); // Clears it
+        choiceBox.getItems().addAll(cardSuits); // Add every Suit for each ChoiceBox
+        choiceBox.setValue(DEFAULT_CHOICE); // Sets the value to DEFAULT_CHOICE
+    }
+
+    /**
+     * Configures the label for a specific player.
+     * <p>
+     * Sets the label's text to the player's username with the first letter capitalized.
+     * </p>
+     *
+     * @param i the index of the player
+     * @param labelNames the list of labels to configure
+     * @param player the player whose label is being configured
+     */
+    private void configureLabels(int i, List<Label> labelNames, Player player) {
+        Label labelName = labelNames.get(i); // Takes the Label
+        labelName.setText(StringManagement.capitalizeFirstLetter(player.getUserName())); // Sets the Text to the player name
+    }
+
+    /**
+     * Disables all status messages for the players.
+     * <p>
+     * Iterates through the list of players and hides their corresponding status labels
+     * by setting their visibility to {@code false}.
+     * </p>
+     *
+     * @param players the list of players whose status messages are to be disabled
+     */
+    private void setAllMessagesDisabled(List<Player> players) {
+        for (int i = 0; i < players.size(); i++) {
+            labelMessages.get(i).setVisible(false); // Error message for each player disabled
+        }
+    }
+
+    /**
+     * Disables input fields for a bot player and sets their values based on the bot's bet.
+     * <p>
+     * Configures the choice box and bet field with the bot's selected suit and bet amount,
+     * disables both fields, and applies appropriate styles.
+     * </p>
+     *
+     * @param i the index of the bot player
+     */
+    private void disableBotFields(int i) {
+        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
+        TextField betField = betFields.get(i); // Takes the TextField
+
+        Bot bot = (Bot) players.get(i); // Stores the bot
+        Bet bet = bot.getBet(); // Stores his bet
+
+        choiceBox.setValue(bet.getHorseBet().getSuit().name()); // Sets the ChoiceBox value to selected Suit
+        choiceBox.setDisable(true); // Disables it
+        choiceBox.getStyleClass().add("choice-box-disabled");
+
+        betField.setText(String.valueOf(bet.getBetAmount())); // Sets the TextField value to slected amount bet
+        betField.setDisable(true); // Disables it
+        betField.getStyleClass().add("text-field-disabled");
+    }
+
     /**
      * Handles the confirmation of bets placed by players.
      * This method validates the bets and provides feedback to the user.
      */
     @FXML
     private void confirmBets() {
+        generalMessage.getStyleClass().clear();
         boolean allBetsAreValid = configureHumanBetS(); // Validate the bets
 
-        // TODO MODULARIZAR ESAS 3 LLAMADAS POR CADA MENSAJE
         if (allBetsAreValid) {
-            generalMessage.setTextFill(Color.GREEN);
-            generalMessage.setText("Bets have been set. GOOD LUCK!"); // Message validated
-            generalMessage.setVisible(true);
-
-            potMessage.setTextFill(Color.BLACK);
-            potMessage.setText("POT ¡"+playerManager.getPot()+" CHIPS!");
-            potMessage.setVisible(true);
+            confirmBetMessage(generalMessage, Color.GREEN, "Bets have been set. GOOD LUCK!", "confirm-message");
+            confirmBetMessage(potMessage, Color.BLACK, "POT ¡"+playerManager.getPot()+" CHIPS!","pot-message");
 
             startRaceButton.setDisable(false);
             confirmBetsButton.setDisable((true));
         } else {
-            generalMessage.setTextFill(Color.RED);
-            generalMessage.setText("All bets must be placed correctly."); // Message invalidated
-            generalMessage.setVisible(true);
+            confirmBetMessage(generalMessage, Color.RED, "All bets must be placed correctly.","invalid-message");
         }
     }
+
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                           DATA MANAGER
+     * /////////////////////////////////////////////////////////////////
+     */
 
     /**
      * Validates and configures bets for human players.
@@ -196,19 +330,29 @@ public class BettingController {
     }
 
     /**
-     * Disables all status messages for the players.
+     * Configures and sets a bet for a bot player.
      * <p>
-     * Iterates through the list of players and hides their corresponding status labels
-     * by setting their visibility to {@code false}.
+     * Creates a list of possible betting options using all card suits with the {@code KNIGHT} face
+     * and provides it to the bot along with the maximum and minimum bet limits. The bot then decides
+     * its bet based on these options.
      * </p>
      *
-     * @param players the list of players whose status messages are to be disabled
+     * @param i the bot player whose bet is to be configured
      */
-    private void setAllMessagesDisabled(List<Player> players) {
-        for (int i = 0; i < players.size(); i++) {
-            labelMessages.get(i).setVisible(false); // Error message for each player disabled
-        }
+    private void configureBotBet(int i) {
+        List<FacedCard> betOptions = Arrays.stream(CardSuit.values())   // Create a list of KNIGHTs cards
+                .map(suit -> new FacedCard(CardFace.KNIGHT, suit))      // where the bot can randomly
+                .toList();                                              // select one
+
+        // Sets the bet
+        playerManager.indexBotPlayerMakeBet(i, new ArrayList<>(betOptions));
     }
+
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                      ERROR CONTROL MANAGER
+     * /////////////////////////////////////////////////////////////////
+     */
 
     /**
      * Validates the selected suit and bet amount for a player.
@@ -302,9 +446,7 @@ public class BettingController {
                 return true;
             } else if (betAmount > maxBet) {
                 markFieldAsInvalid(betField);
-                manageMessage(labelMessages, i, StringManagement.capitalizeFirstLetter(
-                        player.getUserName())+"'s bankroll: "+player.getBankroll()+" CHIPS" +
-                        "\nMaximum bet for this player: " + maxBet + " CHIPS");
+                manageMessage(labelMessages, i, "Maximum bet for this player: " + maxBet + " CHIPS");
                 return true;
             } else if (betAmount > player.getBankroll()) {
                 markFieldAsInvalid(betField);
@@ -314,6 +456,12 @@ public class BettingController {
         }
         return false;
     }
+
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                       AUXILIAR METHODS
+     * /////////////////////////////////////////////////////////////////
+     */
 
     /**
      * Displays an error message for a specific player and marks the bet field as invalid.
@@ -329,121 +477,17 @@ public class BettingController {
     }
 
     /**
-     * Configures and sets a bet for a bot player.
-     * <p>
-     * Creates a list of possible betting options using all card suits with the {@code KNIGHT} face
-     * and provides it to the bot along with the maximum and minimum bet limits. The bot then decides
-     * its bet based on these options.
-     * </p>
+     * Updates the text, color, and visibility of a label to display a confirmation message.
      *
-     * @param i the bot player whose bet is to be configured
+     * @param label   the Label to be updated.
+     * @param color   the Paint object specifying the color of the text.
+     * @param message the message to be displayed in the label.
      */
-    private void configureBotBet(int i) {
-        List<FacedCard> betOptions = Arrays.stream(CardSuit.values())   // Create a list of KNIGHTs cards
-                .map(suit -> new FacedCard(CardFace.KNIGHT, suit))      // where the bot can randomly
-                .toList();                                              // select one
-
-        // Sets the bet
-        playerManager.indexBotPlayerMakeBet(i, new ArrayList<>(betOptions));
-    }
-
-    /**
-     * Configures player rows in the UI based on the number of players.
-     * <p>
-     * Makes rows visible and sets up labels, choice boxes, or bot fields depending
-     * on whether the player is human or a bot. Hides and unmanages rows exceeding
-     * the player count.
-     * </p>
-     *
-     *
-     * @see #configureLabels(int, List, Player)
-     * @see #configureBotBet(int)
-     * @see #disableBotFields(int)
-     * @see #configureChoiceBox(int, List)
-     */
-    private void configurePlayerRows() {
-        int playerCount = playerManager.getPlayers().size(); // Takes the players count
-
-        for (int i = 0; i < playerRows.size(); i++) { // Iterates each VBox player container
-            if (i < playerCount) { // If the player has been selected
-                Player player = players.get(i); // Takes the player
-                playerRows.get(i).setVisible(true); // Makes it visible
-                playerRows.get(i).setManaged(true); // Makes it manageable
-
-                configureLabels(i, labelNames, player); // Configure his name label
-
-                if (player instanceof Bot bot) { // If the player is a bot
-                    configureBotBet(i); // Make his random bet
-                    disableBotFields(i); // Makes his fields disabled
-                } else {
-                    configureChoiceBox(i, choiceBoxes); // Configure human ChoiceBox
-                    configureLabels(i, labelNames, player);  // Configure human TextField
-                }
-            } else {
-                playerRows.get(i).setVisible(false); // Makes it invisible
-                playerRows.get(i).setManaged(false); // Makes it invisible
-            }
-        }
-    }
-
-    /**
-     * Configures the choice box for a specific player.
-     * <p>
-     * Populates the choice box with all available card suits and sets its default value.
-     * </p>
-     *
-     * @param i the index of the player
-     * @param choiceBoxes the list of choice boxes to configure
-     */
-    private void configureChoiceBox(int i, List<ChoiceBox<String>> choiceBoxes) {
-        List<String> cardSuits = Arrays.stream(CardSuit.values())
-                .map(CardSuit::name)
-                .toList();  // Creates a list of CardSuit available
-
-        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
-        choiceBox.getItems().clear(); // Clears it
-        choiceBox.getItems().addAll(cardSuits); // Add every Suit for each ChoiceBox
-        choiceBox.setValue(DEFAULT_CHOICE); // Sets the value to DEFAULT_CHOICE
-    }
-
-    /**
-     * Configures the label for a specific player.
-     * <p>
-     * Sets the label's text to the player's username with the first letter capitalized.
-     * </p>
-     *
-     * @param i the index of the player
-     * @param labelNames the list of labels to configure
-     * @param player the player whose label is being configured
-     */
-    private void configureLabels(int i, List<Label> labelNames, Player player) {
-        Label labelName = labelNames.get(i); // Takes the Label
-        labelName.setText(StringManagement.capitalizeFirstLetter(player.getUserName())); // Sets the Text to the player name
-    }
-
-    /**
-     * Disables input fields for a bot player and sets their values based on the bot's bet.
-     * <p>
-     * Configures the choice box and bet field with the bot's selected suit and bet amount,
-     * disables both fields, and applies appropriate styles.
-     * </p>
-     *
-     * @param i the index of the bot player
-     */
-    private void disableBotFields(int i) {
-        ChoiceBox<String> choiceBox = choiceBoxes.get(i); // Takes the ChoiceBox
-        TextField betField = betFields.get(i); // Takes the TextField
-
-        Bot bot = (Bot) players.get(i); // Stores the bot
-        Bet bet = bot.getBet(); // Stores his bet
-
-        choiceBox.setValue(bet.getHorseBet().getSuit().name()); // Sets the ChoiceBox value to selected Suit
-        choiceBox.setDisable(true); // Disables it
-        choiceBox.getStyleClass().add("choice-box-disabled");
-
-        betField.setText(String.valueOf(bet.getBetAmount())); // Sets the TextField value to slected amount bet
-        betField.setDisable(true); // Disables it
-        betField.getStyleClass().add("text-field-disabled");
+    private void confirmBetMessage(Label label, Paint color, String message, String styleClass) {
+        label.setTextFill(color);
+        label.setText(message);
+        label.setVisible(true);
+        label.getStyleClass().add(styleClass);
     }
 
     /**
@@ -475,6 +519,12 @@ public class BettingController {
             betField.getStyleClass().remove("text-field-invalid");
         }
     }
+
+    /*
+     * /////////////////////////////////////////////////////////////////
+     *                      VIEW ACTIONS METHODS
+     * /////////////////////////////////////////////////////////////////
+     */
 
     /**
      * Transitions to the Race View, passing the PlayerManager instance to the new controller.

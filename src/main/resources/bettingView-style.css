@@ -20,11 +20,38 @@
     -fx-border-width: 2;
 }
 
+/* Confirm message */
+.confirm-message {
+    -fx-font-weight: bold;
+    -fx-padding: 3px 15px 3px 15px;
+    -fx-background-color: rgba(204, 255, 203, 0.8);
+}
+
+/* Invalid general bet message */
+.invalid-message {
+    -fx-font-weight: bold;
+    -fx-padding: 3px 15px 3px 15px;
+    -fx-background-color: rgba(255, 204, 203, 0.8);
+}
+
+/* Pot message */
+.pot-message {
+    -fx-font-weight: bold;
+    -fx-background-color: white;
+    -fx-padding: 10px;
+}
+
+/* White message */
+.white-message {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
 /* Error message */
 .error-message {
-    -fx-padding: 0 0 10 0;
     -fx-text-fill: red;
-    -fx-font-size: 10px;
+    -fx-padding: 3px 15px 3px 15px;
+    -fx-background-color: rgba(255, 204, 203, 0.8);
 }
 
 /* Hidden Message */
@@ -35,9 +62,14 @@
 /* Margin bottom only */
 .margin-bottom-only {
     -fx-padding: 0 0 10 0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
 }
 
-/* Bold text */
-.bold-text {
-    -fx-font-weight: bold;
+/* Common background */
+.background {
+    -fx-background-image: url('images/mesa.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
 }

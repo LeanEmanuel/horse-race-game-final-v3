@@ -5,11 +5,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
    <top>
-      <Label text="MAKE YOUR BETS!" BorderPane.alignment="CENTER">
+      <Label styleClass="white-message" text="MAKE YOUR BETS!" BorderPane.alignment="CENTER">
          <font>
-            <Font size="18.0" />
+            <Font size="20.0" />
          </font>
       </Label>
    </top>
@@ -31,84 +31,84 @@
           <!-- Player 1 -->
           <VBox fx:id="player1Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
               <children>
-                  <Label fx:id="player1Label" text="Player 1" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player1Label" styleClass="margin-bottom-only" text="Player 1" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox1" prefWidth="150.0" />
                           <TextField fx:id="betField1" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage1" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage1" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
 
           <!-- Player 2 -->
           <VBox fx:id="player2Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
               <children>
-                  <Label fx:id="player2Label" text="Player 2" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player2Label" styleClass="margin-bottom-only" text="Player 2" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox2" prefWidth="150.0" />
                           <TextField fx:id="betField2" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage2" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage2" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
 
           <!-- Player 3 -->
           <VBox fx:id="player3Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
               <children>
-                  <Label fx:id="player3Label" text="Player 3" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player3Label" styleClass="margin-bottom-only" text="Player 3" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox3" prefWidth="150.0" />
                           <TextField fx:id="betField3" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage3" text="Error" styleClass="error-message"  prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage3" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
 
           <!-- Player 4 -->
           <VBox fx:id="player4Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
               <children>
-                  <Label fx:id="player4Label" text="Player 4" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player4Label" styleClass="margin-bottom-only" text="Player 4" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox4" prefWidth="150.0" />
                           <TextField fx:id="betField4" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage4" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage4" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
 
           <!-- Player 5 -->
           <VBox fx:id="player5Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
               <children>
-                  <Label fx:id="player5Label" text="Player 5" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player5Label" styleClass="margin-bottom-only" text="Player 5" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox5" prefWidth="150.0" />
                           <TextField fx:id="betField5" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage5" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage5" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
 
           <!-- Player 6 -->
           <VBox fx:id="player6Row" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
               <children>
-                  <Label fx:id="player6Label" text="Player 6" styleClass="margin-bottom-only"/>
+                  <Label fx:id="player6Label" styleClass="margin-bottom-only" text="Player 6" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
                           <ChoiceBox fx:id="choiceBox6" prefWidth="150.0" />
                           <TextField fx:id="betField6" promptText="Your bet" />
                       </children>
                   </HBox>
-                  <Label fx:id="statusMessage6" text="Error" styleClass="error-message" prefHeight="40" wrapText="true" />
+                  <Label fx:id="statusMessage6" styleClass="error-message" text="Error" wrapText="true" />
               </children>
           </VBox>
       </GridPane>
@@ -116,14 +116,14 @@
    <bottom>
       <VBox alignment="CENTER" prefHeight="117.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="generalMessage" text="Error messages display" textFill="RED">
+            <Label fx:id="generalMessage" text="Error messages display">
                <font>
                   <Font size="14.0" />
                </font></Label>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="600.0">
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="600.0" spacing="20.0">
                <children>
-                  <Button fx:id="confirmBetsButton" onAction="#confirmBets" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
-                  <Label fx:id="potMessage" alignment="CENTER" prefWidth="200.0" text="POT" styleClass="bold-text"/>
+                  <Button fx:id="confirmBetsButton" mnemonicParsing="false" onAction="#confirmBets" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
+                  <Label fx:id="potMessage" alignment="CENTER" minWidth="150.0" prefWidth="150.0" text="POT" />
                   <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#goToRace" prefHeight="50.0" prefWidth="150.0" text="Start race" />
                </children></HBox>
          </children>
