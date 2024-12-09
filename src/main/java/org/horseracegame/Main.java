@@ -4,24 +4,29 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.horseracegame.controllers.GameController;
-import org.horseracegame.model.GameHorsesRace;
+import org.horseracegame.controllers.WelcomeController;
 import org.horseracegame.model.PlayerManager;
-import org.horseracegame.view.ConsoleView;
 
-import java.util.Objects;
+import java.io.IOException;
 
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        BorderPane root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("WelcomeView.fxml")));
+    public void start(Stage primaryStage) {
+        FXMLLoader mainLoader = new FXMLLoader(getClass().getResource("WelcomeView.fxml"));
+        BorderPane root;
+        try {
+            root = mainLoader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         Scene scene = new Scene(root);
-        scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
-        primaryStage.setTitle("Game Horse Race");
+        scene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        WelcomeController welcomeController = mainLoader.getController();
+        welcomeController.initView(new PlayerManager());
+        primaryStage.setTitle("Horse Race Game");
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
         primaryStage.show();

@@ -25,6 +25,35 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 0, 0);
 }
 
+/* Style for the welcome Label and image */
+.welcomeLabel {
+    -fx-font-family: "Arial Rounded MT Bold", sans-serif;
+    -fx-font-size: 24px;
+    -fx-text-fill: #EFBA34;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 4, 0.3, 0, 2);
+    -fx-padding: 10px;
+    -fx-background-color: linear-gradient(to bottom, #725919, #000027);
+    -fx-background-radius: 10px;
+    -fx-border-color: #F0F2F4;
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+    -fx-max-width: 500px;
+}
+
+.welcomeImage {
+    -fx-alignment: center;
+    -fx-background-color: #EFBA34;
+    -fx-border-radius: 50px;
+    -fx-border-width: 5px;
+    -fx-border-color: #EFBA34;
+    -fx-padding: 30px;
+    -fx-background-radius: 50px;
+}
+
+
+
 /* Style for the ranking title label */
 .rankingTitle {
     -fx-font-size: 20px;
@@ -94,4 +123,56 @@
     -fx-text-fill: #000027;
 }
 
+/* Game rules window styles */
+.gameRulesLabel {
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-family: "Roboto";
+    -fx-padding: 10px;
+    -fx-wrap-text: true;
+}
 
+.gameRulesVBox {
+    -fx-spacing: 15px;
+    -fx-alignment: center;
+    -fx-background-color: rgba(38, 0, 0, 0.7);
+    -fx-background-radius: 10px;
+    -fx-background: 0.5;
+}
+
+.gameRulesVBoxBackground {
+    -fx-background-image: url('images/mesa.jpg');
+}
+
+/* Buttons styles */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-padding: 20 10;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-min-width: 125px;
+    -fx-min-height: 50px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #725919, #EFBA34);
+    -fx-text-fill: #260000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: #260000;
+    -fx-text-fill: #F0F2F4;
+}
+
+.button:disabled {
+    -fx-background-color: #000027;
+    -fx-text-fill: #F0F2F4;
+    -fx-opacity: 0.6;
+}

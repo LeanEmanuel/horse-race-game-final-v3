@@ -7,9 +7,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.player.Player;
@@ -20,8 +24,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class WelcomeController {
-    PlayerManager playerManager;
-    boolean isGameActive;
+
+    private PlayerManager playerManager;
+    private boolean isGameActive;
 
     @FXML
     private Button newGameButton;
@@ -38,6 +43,15 @@ public class WelcomeController {
         this.isGameActive = false;
     }
 
+    /**
+     * Constructor to pass down the data and game info to the controller
+     * @param playerManager PlayerManager: the state of the game
+     * @param isGameActive boolean: true if there is an active game, false otherwise
+     */
+    public WelcomeController(PlayerManager playerManager, boolean isGameActive) {
+        this.playerManager = playerManager;
+        this.isGameActive = isGameActive;
+    }
 
     /**
      * Sets up the view by preparing data and updating the UI based on this data.
@@ -68,9 +82,55 @@ public class WelcomeController {
 
         if (isGameActive) {
             displayRanking();
+        } else {
+            displayWelcomeMessage();
         }
     }
 
+    /**
+     * Displays a welcome message and an image on the user interface.
+     * This method creates a welcome message for the Horse Race Game, which includes:
+     * <ul>
+     *     <li>A label with a welcome message.</li>
+     *     <li>An image displaying an introductory picture.</li>
+     * </ul>
+     * Both the label and the image are added to a vertical box (VBox), which is then
+     * displayed on the screen. The image is resized and the label is styled through CSS.
+     * The welcome message invites the user to start a new game.
+     */
+    private void displayWelcomeMessage() {
+        String welcomeMessage = "Welcome to the Horse Race Game!\nTo start a new game please click on the 'New Game' button";
+        Label welcomeLabel = new Label(welcomeMessage);
+        welcomeLabel.getStyleClass().add("welcomeLabel");
+
+        Image image = new Image(getClass().getResourceAsStream("/images/welcomeImage.jpg"));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(350);
+        imageView.setPreserveRatio(true);
+        imageView.setSmooth(true);
+        VBox imageContainer = new VBox();
+        imageContainer.getChildren().add(imageView);
+        imageContainer.getStyleClass().add("welcomeImage");
+
+        dynamicContentVBox.getChildren().add(welcomeLabel);
+        dynamicContentVBox.getChildren().add(imageContainer);
+    }
+
+    /**
+     * Displays the current ranking of players in the game.
+     * <p>This method retrieves the list of players, sorts them in order of their ranking,
+     * and then creates a visual display of the ranking. The ranking is displayed in a
+     * vertical list where each player’s position, nickname, and bankroll are shown.</p>
+     * The ranking title and each player's information are added to a VBox container.
+     * The VBox will be displayed on the screen.
+     * Each player's row consists of:
+     * <ul>
+     *     <li>Position: The player's rank in the game (starting from 1).</li>
+     *     <li>Nickname: The player's username, with the first letter capitalized.</li>
+     *     <li>Bankroll: The amount of money the player has in the game.</li>
+     * </ul>
+     * The method uses CSS to style each part of the display.
+     */
     private void displayRanking() {
         ArrayList<Player> players = playerManager.getPlayers();
         Collections.sort(players);
@@ -139,7 +199,7 @@ public class WelcomeController {
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene playerCreationScene = new Scene(playerCreationRoot);
-        playerCreationScene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+        playerCreationScene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(playerCreationScene);
         stage.show();
@@ -165,5 +225,50 @@ public class WelcomeController {
         bettingViewScene.getStylesheets().add(getClass().getResource("/bettingView-style.css").toExternalForm());
         stage.setScene(bettingViewScene);
         stage.show();
+    }
+
+    public void openGameRulesWindow() {
+        final String GAME_RULES =
+                """
+                        \uD83D\uDC34 To start a new game, click on the 'New Game' button, where you'll set up the players.
+                        
+                        \uD83D\uDC34 Once the game has started, click on the 'Next Race' button to enter the betting phase.
+                        
+                        \uD83D\uDC34 In this phase, you will select your winning horse and decide the amount you want to bet on it, before the race begins.
+                        
+                        \uD83D\uDC34 The race will play automatically, but you will have controls to pause or advance the turns as needed.
+                        
+                        \uD83D\uDC34 In the final phase, chips will be rewarded to the winners based on their bets.
+                        
+                        \uD83D\uDC34 Afterward, you'll return to the main screen, where you can view the ranking and decide if you'd like to play another race.""";
+
+
+        Stage gameRulesStage = new Stage();
+        gameRulesStage.initModality(Modality.APPLICATION_MODAL); // Disable the origin view
+        gameRulesStage.setTitle("Game Rules");
+
+        // Label with the rules
+        Label rulesLabel = new Label(GAME_RULES);
+        rulesLabel.getStyleClass().add("gameRulesLabel");
+        // Close button with the event configured
+        Button closeButton = new Button("Close");
+        closeButton.setOnAction(e -> gameRulesStage.close());
+        closeButton.getStyleClass().add("gameRulesCloseButton");
+        // Container of the content itself
+        VBox gameRulesVBox = new VBox(10, rulesLabel, closeButton);
+        gameRulesVBox.getStyleClass().add("gameRulesVBox");
+        // Used to style the background
+        StackPane stackPane = new StackPane();
+        stackPane.getStyleClass().add("gameRulesVBoxBackground");
+        stackPane.getChildren().add(gameRulesVBox);
+
+
+
+        Scene scene = new Scene(stackPane, 600, 430);
+        scene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        gameRulesStage.setScene(scene);
+
+        gameRulesStage.setResizable(false);
+        gameRulesStage.showAndWait();
     }
 }

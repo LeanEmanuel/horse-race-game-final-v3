@@ -16,19 +16,19 @@
     <left>
         <VBox alignment="CENTER" prefHeight="400.0" prefWidth="150.0">
             <children>
-                <Button fx:id="newGameButton" mnemonicParsing="false" onAction="#goToPlayerCreation" prefHeight="30.0" prefWidth="100.0" text="New Game">
+                <Button fx:id="newGameButton" mnemonicParsing="false" onAction="#goToPlayerCreation" text="New Game">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
-                <Button fx:id="nextRaceButton" disable="true" mnemonicParsing="false" onAction="#goToBettingView" prefHeight="30.0" prefWidth="100.0" text="Next Race">
+                <Button fx:id="nextRaceButton" disable="true" mnemonicParsing="false" onAction="#goToBettingView" text="Next Race">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
-                <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Game Rules">
+                <Button mnemonicParsing="false" onAction="#openGameRulesWindow" text="Game Rules">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
-                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitApp" prefHeight="30.0" prefWidth="100.0" text="Exit">
+                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#exitApp" text="Exit">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
