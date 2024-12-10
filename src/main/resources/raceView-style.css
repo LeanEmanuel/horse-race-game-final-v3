@@ -64,4 +64,38 @@
     -fx-background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor *//**/
     -fx-background-repeat: no-repeat;/* Evita que la imagen se repita *//**/
     -fx-background-position: center;/* Centra la imagen */
+    -fx-padding: 0;
+}
+
+/* Button styles */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 12px;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-padding: 10 5;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-min-width: 80px;
+    -fx-min-height: 40px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #725919, #EFBA34);
+    -fx-text-fill: #260000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: #260000;
+    -fx-text-fill: #F0F2F4;
+}
+
+.button:disabled {
+    -fx-background-color: #000027;
+    -fx-text-fill: #F0F2F4;
+    -fx-opacity: 0.6;
 }

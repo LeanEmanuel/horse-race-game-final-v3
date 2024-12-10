@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.BettingController">
    <top>
       <Label styleClass="white-message" text="MAKE YOUR BETS!" BorderPane.alignment="CENTER">
          <font>
@@ -34,7 +34,7 @@
                   <Label fx:id="player1Label" styleClass="margin-bottom-only" text="Player 1" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox1" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox1" />
                           <TextField fx:id="betField1" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -48,7 +48,7 @@
                   <Label fx:id="player2Label" styleClass="margin-bottom-only" text="Player 2" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox2" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox2" />
                           <TextField fx:id="betField2" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -62,7 +62,7 @@
                   <Label fx:id="player3Label" styleClass="margin-bottom-only" text="Player 3" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox3" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox3" />
                           <TextField fx:id="betField3" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -76,7 +76,7 @@
                   <Label fx:id="player4Label" styleClass="margin-bottom-only" text="Player 4" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox4" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox4" />
                           <TextField fx:id="betField4" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -90,7 +90,7 @@
                   <Label fx:id="player5Label" styleClass="margin-bottom-only" text="Player 5" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox5" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox5" />
                           <TextField fx:id="betField5" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -104,7 +104,7 @@
                   <Label fx:id="player6Label" styleClass="margin-bottom-only" text="Player 6" />
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
                       <children>
-                          <ChoiceBox fx:id="choiceBox6" prefWidth="150.0" />
+                          <ChoiceBox fx:id="choiceBox6" />
                           <TextField fx:id="betField6" promptText="Your bet" />
                       </children>
                   </HBox>
@@ -122,9 +122,9 @@
                </font></Label>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="600.0" spacing="20.0">
                <children>
-                  <Button fx:id="confirmBetsButton" mnemonicParsing="false" onAction="#confirmBets" prefHeight="50.0" prefWidth="150.0" text="Confirm bets" />
+                  <Button fx:id="confirmBetsButton" mnemonicParsing="false" onAction="#confirmBets" text="Confirm bets" />
                   <Label fx:id="potMessage" alignment="CENTER" minWidth="150.0" prefWidth="150.0" text="POT" />
-                  <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#goToRace" prefHeight="50.0" prefWidth="150.0" text="Start race" />
+                  <Button fx:id="startRaceButton" mnemonicParsing="false" onAction="#goToRace" text="Start race" />
                </children></HBox>
          </children>
       </VBox>

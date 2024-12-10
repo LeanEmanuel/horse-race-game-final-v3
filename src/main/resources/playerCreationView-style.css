@@ -40,11 +40,13 @@
 /* Checkbox Styles */
 .check-box {
     -fx-background-color: #6B4F25;
-    -fx-border-width: 2px;
+    -fx-border-width: 3px;
     -fx-border-color: #725919;
     -fx-text-fill: #F0F2F4;
-    -fx-font-size: 14px;
+    -fx-font-size: 20px;
     -fx-font-family: "Arial";
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
 }
 
 .check-box:selected {
@@ -55,16 +57,18 @@
     -fx-background-color: #EFBA34;
 }
 
-/* TextField Styles */
+/* Text Field */
 .text-field {
     -fx-background-color: #F0F2F4;
     -fx-text-fill: #000027;
     -fx-font-size: 14px;
     -fx-font-family: "Arial";
     -fx-border-color: #725919;
-    -fx-border-width: 2px;
+    -fx-border-width: 3px;
     -fx-padding: 5px 10px;
     -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-min-height: 40;
 }
 
 .text-field:focused {
@@ -73,8 +77,9 @@
 }
 
 .text-field:disabled {
-    -fx-opacity: 0.6;  /* Reduce opacity when disabled */
-    -fx-background-color: #D3D3D3;  /* Grey background when disabled */
+    -fx-background-color: #EFBA34;
+    -fx-border-color: #EFBA34;
+    -fx-text-fill: #725919;
 }
 
 /* RadioButton Styles */
@@ -88,6 +93,18 @@
     -fx-padding: 5px 10px;
     -fx-min-width: 100px;
     -fx-alignment: center-left;
+}
+.upperRounded {
+    -fx-border-radius: 5 5 0 0;
+    -fx-background-radius: 5 5 0 0;
+}
+.downRounded {
+    -fx-border-radius: 0 0 5 5;
+    -fx-background-radius: 0 0 5 5;
+}
+.allRounded {
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
 }
 
 .radio-button .radio {
