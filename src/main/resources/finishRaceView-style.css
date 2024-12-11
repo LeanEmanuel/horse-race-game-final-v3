@@ -1,5 +1,5 @@
 .background {
-    -fx-background-image: url('images/closethedoor.png');
+    /*-fx-background-image: url('images/mesa.jpg');*/
     -fx-background-size: cover;
-    -fx-background-position: center center;
+    -fx-background-position: center;
 }

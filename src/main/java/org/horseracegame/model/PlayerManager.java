@@ -209,7 +209,8 @@ public class PlayerManager {
 
         // Calculates each earning depending on each bet
         for(Player player : players) {
-            if (player.getBet().getHorseBet().equals(winner)) {
+            Card playerCard = player.getBet().getHorseBet();
+            if (winner.getSuit().equals(playerCard.getSuit())) {
                 int playerBet = player.getBet().getBetAmount();
                 int winnings = (playerBet * pot) / totalWinningBetsAmount;
                 player.addToBankroll(winnings);
@@ -233,7 +234,8 @@ public class PlayerManager {
 
         // Calculates how many bets won
         for(Player player : players) {
-            if (player.getBet().getHorseBet().equals(winner)) {
+            Card playerCard = player.getBet().getHorseBet();
+            if (winner.getSuit().equals(playerCard.getSuit())) {
                 totalBetsAmount += player.getBet().getBetAmount();
             }
         }
