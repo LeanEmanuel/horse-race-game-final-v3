@@ -16,7 +16,7 @@
       <ImageView fx:id="winnerCardImage" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER" />
    </left>
    <bottom>
-      <Button fx:id="okButton" mnemonicParsing="false" text="Ok" BorderPane.alignment="CENTER" />
+      <Button fx:id="okButton" onAction="#returnToWelcomeView" mnemonicParsing="false" text="Ok" BorderPane.alignment="CENTER" />
    </bottom>
    <right>
       <VBox fx:id="earningsAndRankingVBox" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER" />

@@ -10,6 +10,7 @@ import org.horseracegame.model.player.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 /**
  * Manages the players involved in the game, including Humans and Bots, their bankrolls, bets,
@@ -175,23 +176,21 @@ public class PlayerManager {
     }
 
     /**
-     * Calculates the amount of 'Human' and 'Bot' objects of the players list.
+     * Checks if the game is over based on the number and type of players remaining.
      *
-     * @return bool If there are still more than one 'Human' or any 'Bot'.
+     * @return true if the game is over, false otherwise.
      */
     public boolean isGameOver() {
-        int humans=0;
-        int bots=0;
+        int humans = 0;
+        int totalPlayers = players.size();
 
-        // Calculates the amount of each type of players
         for (Player player : players) {
             if (player instanceof Human) humans++;
-            else if (player instanceof Bot) bots++;
+            if (humans > 1) return false; // More than one human, game continues
         }
 
-        if (humans > 1 || bots > 0) return false; // More than one 'Human' or at least one 'Bot'
-
-        return (humans==0)||(humans==1&&bots==0); // no 'Human' left or only one without 'Bot'
+        // If total players is 1, or no humans remain, the game is over
+        return totalPlayers <= 1 || humans == 0;
     }
 
     /**
@@ -243,29 +242,25 @@ public class PlayerManager {
     }
 
     /**
-     * Checks if any player's bankroll is out of range (MIN_BET), in that case it removes
-     * him from the 'players' list.
+     * Removes players whose bankroll is below the minimum bet (MIN_BET).
+     * This method uses an Iterator to efficiently remove elements while iterating.
      *
-     * @return boolean If the list has been modified or not.
+     * @return List<String> A list of names of the players removed.
      */
-    public boolean removeLosers() {
-        ArrayList<Player> losers = new ArrayList<>(); // Losers list
+    public ArrayList<String> removeLosers() {
+        ArrayList<String> removedPlayersNames = new ArrayList<>();
+        Iterator<Player> iterator = players.iterator();
 
-        // Takes the losers
-        for(Player player : players) {
-            if (player.getBankroll() < MIN_BET) { // Checks minimum bet
-                losers.add(player);
+        // Iterate through the players and remove those who are losers
+        while (iterator.hasNext()) {
+            Player player = iterator.next();
+            if (player.getBankroll() < MIN_BET) {
+                removedPlayersNames.add(player.getUserName());
+                iterator.remove();
             }
         }
 
-        return players.removeAll(losers); // Removes losers from original list
-
-        /*
-        Since we cant remove elements from an ArrayList during a for (it could cause a ConcurrentModificationException),
-        we will create a new list to get all the players (to remove) from the global player list and remove them afterward.
-        A more efficient solution could be to use an Iterator, but we still have to learn how to use it.
-        TODO: Learn to use Iterators
-        */
+        return removedPlayersNames; // Return the list of removed player names
     }
 
     /**

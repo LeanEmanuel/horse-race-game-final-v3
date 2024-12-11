@@ -146,7 +146,7 @@ public class GameController {
         if (playerEarnings.isEmpty()) consoleView.displayNoWinningBets(playerManager.getPot());
         consoleView.displayEarnings(playerEarnings);
         // removes players with not enough bankroll to keep playing and display remaining players.
-        if (playerManager.removeLosers()) consoleView.displaySomePlayersLostMessage();
+        if (!playerManager.removeLosers().isEmpty()) consoleView.displaySomePlayersLostMessage();
         if (playerManager.isGameOver()) concludeGame();
         consoleView.displayPlayersRanking(playerManager.getPlayers());
     }
