@@ -1,5 +1,154 @@
 .background {
-    /*-fx-background-image: url('images/mesa.jpg');*/
+    -fx-background-image: url('images/mesa.jpg');
     -fx-background-size: cover;
     -fx-background-position: center;
+}
+
+/* Buttons styles */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-padding: 20 10;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-min-width: 125px;
+    -fx-min-height: 50px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #725919, #EFBA34);
+    -fx-text-fill: #260000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: #260000;
+    -fx-text-fill: #F0F2F4;
+}
+
+.button:disabled {
+    -fx-background-color: #000027;
+    -fx-text-fill: #F0F2F4;
+    -fx-opacity: 0.6;
+}
+
+#title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0, 1, 2);
+    -fx-alignment: center;
+    -fx-padding: 10px;
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-background-radius: 15px;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+    -fx-border-radius: 15px;
+    -fx-min-width: 100%;
+}
+
+/* Race Consequences */
+
+#centralVBox {
+    -fx-alignment: center;
+    -fx-spacing: 10px;
+    -fx-padding: 20px;
+    -fx-background-color: rgba(0, 0, 39, 0.7);
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.guessingPlayersMessage,
+.removedPlayersMessage,
+.isGameOverMessage,
+.gameOverResultMessage {
+    -fx-alignment: center;
+    -fx-padding: 5px 15px;
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-max-width: 300px;
+    -fx-min-width: 200px;
+    -fx-wrap-text: true;
+}
+
+/* Earnings and Ranking VBox */
+#earningsAndRankingVBox {
+    -fx-spacing: 10px;
+    -fx-padding: 10px;
+    -fx-background-color: rgba(0, 0, 39, 0.7);
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-max-height: 500;
+}
+
+/* Earnings */
+.earningsTitle, .noEarningsTitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EFBA34;
+    -fx-alignment: center;
+    -fx-padding: 10px 0;
+}
+
+.playerEarningHBox {
+    -fx-spacing: 5px;
+    -fx-alignment: center-left;
+    -fx-padding: 5px;
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 8px;
+    -fx-effect: innershadow( gaussian , rgba(0,0,0,0.3) , 10, 0.0 , 0 , 2 );
+}
+
+.playerEarningName {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F0F2F4;
+}
+
+.playerEarningEarning {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EFBA34;
+}
+
+/* Ranking */
+.rankingTitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EFBA34;
+    -fx-alignment: center;
+    -fx-padding: 5;
+}
+
+/* Ranking Row */
+.rankingRow {
+    -fx-spacing: 5;
+    -fx-padding: 5;
+    -fx-background-color: #F0F2F4;
+    -fx-border-radius: 10px;
+    -fx-effect: innershadow( gaussian , rgba(0,0,0,0.2) , 8, 0.0 , 0 , 3 );
+}
+
+
+.rankingPosition, .rankingNickname, .rankingBankroll {
+    -fx-font-size: 12px;
+    -fx-text-fill: #000027;
+    -fx-font-weight: bold;
+}
+
+.rankingPosition {
+    -fx-text-fill: #725919;
+}
+.rankingNickname {
+    -fx-text-fill: #260000;
+}
+
+.rankingBankroll {
+    -fx-text-fill: #4CAF50;
 }
