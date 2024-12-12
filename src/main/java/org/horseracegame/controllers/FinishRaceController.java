@@ -63,8 +63,8 @@ public class FinishRaceController {
     private void initData(PlayerManager playerManager, Card winnerCard) {
         this.playerManager = playerManager;
         this.winnerCard = winnerCard;
-        this.lostPlayers = this.playerManager.removeLosers();
         this.playerEarnings = this.playerManager.distributeBetsAfterRace(this.winnerCard);
+        this.lostPlayers = this.playerManager.removeLosers();
     }
 
     /**
