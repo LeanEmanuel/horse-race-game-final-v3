@@ -1,9 +1,9 @@
 package org.horseracegame.controllers;
 
-import javafx.css.StyleClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -29,6 +29,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class BettingController {
 
@@ -469,7 +470,6 @@ public class BettingController {
      * @param labelMessages the list of error message labels
      * @param i             the index of the player
      * @param message       the error message to display
-     * @return always returns {@code true} to indicate an error occurred
      */
     private void manageMessage(List<Label> labelMessages, int i, String message) {
         labelMessages.get(i).setText(message);
@@ -497,7 +497,7 @@ public class BettingController {
      *
      * @param field the UI field to mark as invalid (must be a {@code ChoiceBox} or {@code TextField})
      */
-    private void markFieldAsInvalid(javafx.scene.Node field) {
+    private void markFieldAsInvalid(Node field) {
         if (field instanceof ChoiceBox) {
             field.getStyleClass().add("choice-box-invalid");
         } else if (field instanceof TextField) {
@@ -529,27 +529,26 @@ public class BettingController {
     /**
      * Transitions to the Race View, passing the PlayerManager instance to the new controller.
      * @param event The ActionEvent triggered by the UI element that calls this method.
-     * @throws RuntimeException If the FXML file for the Betting View cannot be loaded.
      */
     public void goToRace(ActionEvent event) {
         // Load Player Creation view
         FXMLLoader raceLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/RaceView.fxml"));
 
-        BorderPane raceRoot;
+        BorderPane raceRoot = null;
         try {
             raceRoot = raceLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e); //TODO decidir que hacer con esto
+            System.out.println("Error: "+e.getMessage());
         }
         // set the controller
         RaceController raceController = raceLoader.getController();
         // pass the data the controller will use
         raceController.initView(playerManager);
         // get the current stage
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene raceScene = new Scene(raceRoot);
-        raceScene.getStylesheets().add(getClass().getResource("/raceView-style.css").toExternalForm());
+        raceScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/raceView-style.css")).toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(raceScene);
         stage.show();

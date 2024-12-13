@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -22,6 +23,7 @@ import org.horseracegame.utils.StringManagement;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Objects;
 
 public class WelcomeController {
 
@@ -103,7 +105,7 @@ public class WelcomeController {
         Label welcomeLabel = new Label(welcomeMessage);
         welcomeLabel.getStyleClass().add("welcomeLabel");
 
-        Image image = new Image(getClass().getResourceAsStream("/images/welcomeImage.jpg"));
+        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/welcomeImage.jpg")));
         ImageView imageView = new ImageView(image);
         imageView.setFitWidth(350);
         imageView.setPreserveRatio(true);
@@ -185,21 +187,21 @@ public class WelcomeController {
         // Load Player Creation view
         FXMLLoader playerCreationLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/PlayerCreationView.fxml"));
 
-        BorderPane playerCreationRoot;
+        BorderPane playerCreationRoot = null;
         try {
             playerCreationRoot = playerCreationLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e); //TODO decidir que hacer con esto
+            System.out.println("Error: " + e.getMessage());
         }
         // set the controller
         PlayerCreationController playerCreationController = playerCreationLoader.getController();
         // pass the data the controller will use
         playerCreationController.initView(playerManager);
         // get the current stage
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene playerCreationScene = new Scene(playerCreationRoot);
-        playerCreationScene.getStylesheets().add(getClass().getResource("/playerCreationView-style.css").toExternalForm());
+        playerCreationScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/playerCreationView-style.css")).toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(playerCreationScene);
         stage.show();
@@ -212,17 +214,17 @@ public class WelcomeController {
      */
     public void goToBettingView(ActionEvent event) {
         FXMLLoader bettingViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/BettingView.fxml"));
-        BorderPane bettingViewRoot;
+        BorderPane bettingViewRoot = null;
         try {
             bettingViewRoot = bettingViewLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e); //TODO decidir que hacer con esto
+            System.out.println("Error: " + e.getMessage());
         }
         BettingController bettingController = bettingViewLoader.getController();
         bettingController.initView(playerManager);
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene bettingViewScene = new Scene(bettingViewRoot);
-        bettingViewScene.getStylesheets().add(getClass().getResource("/bettingView-style.css").toExternalForm());
+        bettingViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/bettingView-style.css")).toExternalForm());
         stage.setScene(bettingViewScene);
         stage.show();
     }
@@ -265,7 +267,7 @@ public class WelcomeController {
 
 
         Scene scene = new Scene(stackPane, 600, 430);
-        scene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());
         gameRulesStage.setScene(scene);
 
         gameRulesStage.setResizable(false);

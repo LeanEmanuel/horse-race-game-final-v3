@@ -1,9 +1,8 @@
 package org.horseracegame.controllers;
 
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.animation.TranslateTransition;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -25,10 +24,7 @@ import org.horseracegame.model.deck.CardSuit;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 
 public class RaceController {
@@ -171,7 +167,7 @@ public class RaceController {
                     pane.getChildren().clear();
                     Card card = boardArray[row][col];
                     if (card != null) {
-                        ImageView cardImage = new ImageView(getClass().getResource(card.getImagePath()).toExternalForm());
+                        ImageView cardImage = new ImageView(Objects.requireNonNull(getClass().getResource(card.getImagePath())).toExternalForm());
                         cardImage.setFitHeight(90.0);
                         cardImage.setFitWidth(56.0);
 
@@ -217,19 +213,17 @@ public class RaceController {
      * This method also disables control buttons and transitions to the winner screen when a winner is found.
      * </p>
      *
-     * @throws GameExceptions.DeckEmptyException if the deck runs out of cards during the turn logic.
      */
     private void playTurn() {
         try {
             //Turn logic
-            //Actualizar info de turno
             turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
             movesForward = gameHorsesRace.takeTurn();
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
             //Update displayed card
-            currentCardImage.setImage(new Image(getClass().getResource(drawnCard.getImagePath()).toExternalForm()));
+            currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));
 
 
 
@@ -250,7 +244,7 @@ public class RaceController {
                 goToFinishRace(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
-            System.err.println("Error: " + e.getMessage()); //TODO manejar excepcion
+            System.err.println("Error: " + e.getMessage());
             timeline.stop();
         }
     }
@@ -301,7 +295,7 @@ public class RaceController {
         List<Image> frames = new ArrayList<>();
         for (int i = 1; i <= totalFrames; i++) {
             String imagePath = basePath + i + ".png";
-            frames.add(new Image(getClass().getResource(imagePath).toExternalForm()));
+            frames.add(new Image(Objects.requireNonNull(getClass().getResource(imagePath)).toExternalForm()));
         }
 
         //If the animation is backward, reverse the order of the frames
@@ -538,11 +532,11 @@ public class RaceController {
         // Load Player Creation view
         FXMLLoader finishRaceLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/FinishRaceView.fxml"));
 
-        BorderPane finishRaceRoot;
+        BorderPane finishRaceRoot = null;
         try {
             finishRaceRoot = finishRaceLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e); //TODO decidir que hacer con esto
+            System.out.println("Error: " + e.getMessage());
         }
         // set the controller
         FinishRaceController finishRaceController = finishRaceLoader.getController();
@@ -552,7 +546,7 @@ public class RaceController {
         Stage stage = (Stage) turnLabel.getScene().getWindow();
         // Create the Player Creation scene and adds CSS
         Scene finishRaceScene = new Scene(finishRaceRoot);
-        finishRaceScene.getStylesheets().add(getClass().getResource("/finishRaceView-style.css").toExternalForm());
+        finishRaceScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/finishRaceView-style.css")).toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(finishRaceScene);
         stage.show();

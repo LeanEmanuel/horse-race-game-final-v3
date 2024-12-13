@@ -16,6 +16,7 @@ import org.horseracegame.model.PlayerManager;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Objects;
 
 public class PlayerCreationController {
 
@@ -105,18 +106,18 @@ public class PlayerCreationController {
      */
     private void backToTitleWithNewData(ActionEvent event) {
         FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
-        BorderPane welcomeViewRoot;
+        BorderPane welcomeViewRoot = null;
         try {
             welcomeViewRoot = welcomeViewLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e); //TODO decidir que hacer con esto
+            System.out.println("Error: " + e.getMessage());
         }
         WelcomeController welcomeController = welcomeViewLoader.getController();
         welcomeController.initView(playerManager);
 
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene welcomeViewScene = new Scene(welcomeViewRoot);
-        welcomeViewScene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        welcomeViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());
         stage.setScene(welcomeViewScene);
         stage.show();
     }
