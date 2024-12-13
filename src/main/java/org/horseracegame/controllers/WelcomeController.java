@@ -229,6 +229,19 @@ public class WelcomeController {
         stage.show();
     }
 
+    /**
+     * Opens a modal window displaying the game rules.
+     *
+     * <p>The rules guide players through the game's flow, including setup, betting, racing,
+     * and ranking phases. The window includes a "Close" button and uses predefined CSS
+     * classes for styling.</p>
+     *
+     * <p>The modal blocks interaction with the main application until closed.</p>
+     *
+     * @see Stage
+     * @see VBox
+     * @see StackPane
+     */
     public void openGameRulesWindow() {
         final String GAME_RULES =
                 """
