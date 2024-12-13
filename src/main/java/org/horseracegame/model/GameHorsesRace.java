@@ -68,24 +68,30 @@ public class GameHorsesRace {
      * and increments the turn counter.
      */
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
-        if (cardsDeck.isDeckEmpty()) {
+        if (currentTurn == 5) {
+            cardsDeck.clear();
+        }
+
+        try{
+            lastDrawnCard = drawCard();
+
+            //Guardar en JSON
+            drawnCards.add(lastDrawnCard);
+
+            try {
+                JsonUtils.saveCardsJson(drawnCards, "src/main/resources/json/drawnCards.json");
+            } catch (IOException e) {
+                consoleView.displayError(e.getMessage());
+            }
+            boolean directionMove = moveHorse(lastDrawnCard);
+            currentTurn++;
+            return directionMove;
+        }catch (GameExceptions.DeckEmptyException e){
             prepareDeck();
-
-        }
-        lastDrawnCard = drawCard();
-
-        //Guardar en JSON
-        drawnCards.add(lastDrawnCard);
-
-        try {
-            JsonUtils.saveCardsJson(drawnCards, "src/main/resources/json/drawnCards.json");
-        } catch (IOException e) {
-            consoleView.displayError(e.getMessage());
+            currentTurn++;
+            throw e;
         }
 
-        boolean directionMove = moveHorse(lastDrawnCard);
-        currentTurn++;
-        return directionMove;
     }
 
 

@@ -3,9 +3,11 @@ package org.horseracegame.controllers;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -212,19 +214,18 @@ public class RaceController {
      * <p>
      * This method also disables control buttons and transitions to the winner screen when a winner is found.
      * </p>
-     *
      */
     private void playTurn() {
         try {
             //Turn logic
             turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
+
             movesForward = gameHorsesRace.takeTurn();
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
             //Update displayed card
             currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));
-
 
 
             // Generate and update announcer comments
@@ -244,9 +245,33 @@ public class RaceController {
                 goToFinishRace(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
-            System.err.println("Error: " + e.getMessage());
+            showDeckEmptyAlert();
+            //System.err.println("Error: " + e.getMessage());
             timeline.stop();
         }
+    }
+
+
+    /**
+     * Displays an alert informing the user that the deck is empty and a new one is being prepared.
+     * <p>
+     * Pauses the game timeline while the alert is displayed and resumes it automatically
+     * when the alert is closed. Runs on the JavaFX Application Thread.
+     * </p>
+     */
+    public void showDeckEmptyAlert() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Deck Empty");
+            alert.setHeaderText("No more cards in the deck");
+            alert.setContentText("A new deck will be prepared to continue the race");
+
+            //Añadir evento para reanudar el juego al cerrar el alert
+            alert.setOnHidden(event -> {
+                timeline.play();
+            });
+            alert.showAndWait();
+        });
     }
 
 
@@ -368,14 +393,15 @@ public class RaceController {
      */
     @FXML
     private void onPlayPauseButtonPressed() {
-        if (isPlaying) {
-            timeline.pause(); // Pausa el Timeline
-            playPauseButton.setText("Play"); // Cambia el texto del botón
+        if (timeline.getStatus() == Timeline.Status.RUNNING) {
+            timeline.pause();
+            playPauseButton.setText("Play");
+            isPlaying = false;
         } else {
-            timeline.play(); // Reanuda el Timeline
-            playPauseButton.setText("Pause"); // Cambia el texto del botón
+            timeline.play();
+            playPauseButton.setText("Pause");
+            isPlaying = true;
         }
-        isPlaying = !isPlaying; // Cambia el estado
     }
 
     /**
@@ -413,7 +439,7 @@ public class RaceController {
      * @param drawnCard The {@code Card} representing the horse whose position is being checked.
      * @param board     The {@code Board} containing the current state of the game.
      * @return {@code true} if the horse with the same suit as the drawn card is in the first column;
-     *         {@code false} otherwise.
+     * {@code false} otherwise.
      */
     private boolean isHorseInFirstPosition(Card drawnCard, Board board) {
         CardSuit suit = drawnCard.getSuit();

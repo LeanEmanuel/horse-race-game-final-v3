@@ -99,6 +99,7 @@ public class CardsDeck {
      * @throws GameExceptions.DeckEmptyException if the deck is empty and no card can be drawn.
      */
     public Card getCardFromDeck() throws GameExceptions.DeckEmptyException {
+
         //Excepción personalizada
         if (cardsDeck.isEmpty()) {
             throw new GameExceptions.DeckEmptyException("The card deck is empty!");
