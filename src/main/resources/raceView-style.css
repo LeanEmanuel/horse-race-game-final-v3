@@ -1,4 +1,13 @@
 
+@font-face {
+    font-family: "PixelFont";
+    src: url("fonts/press_start_2p_regular.ttf");
+}
+.root {
+    -fx-font-family: "PixelFont";
+    -fx-font-size: 20px;
+}
+
 .background {
     -fx-background-image: url('images/mesa.jpg');
     -fx-background-size: cover;

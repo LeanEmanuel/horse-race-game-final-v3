@@ -68,9 +68,6 @@ public class GameHorsesRace {
      * and increments the turn counter.
      */
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
-        if (currentTurn == 5) {
-            cardsDeck.clear();
-        }
 
         try{
             lastDrawnCard = drawCard();
