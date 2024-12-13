@@ -22,8 +22,8 @@ import java.util.Iterator;
  * </p>
  */
 public class PlayerManager {
-    private final int INITIAL_BANKROLL = 3; // The initial bankroll when creating a player
-    private final int MIN_BET = 2; // Minimum bet a player can place
+    private final int INITIAL_BANKROLL = 30; // The initial bankroll when creating a player
+    private final int MIN_BET = 5; // Minimum bet a player can place
     private final int MAX_BET = 20; // Maximum bet a player can place
     private final int MIN_HUMANS = 1;
     private final int MIN_BOTS = 0;
