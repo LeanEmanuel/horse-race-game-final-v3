@@ -5,10 +5,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.horseracegame.controllers.GameController;
 import org.horseracegame.controllers.WelcomeController;
+import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
+import org.horseracegame.view.ConsoleView;
 
 import java.io.IOException;
+import java.util.Objects;
 
 
 public class Main extends Application {
@@ -16,14 +20,14 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         FXMLLoader mainLoader = new FXMLLoader(getClass().getResource("WelcomeView.fxml"));
-        BorderPane root;
+        BorderPane root = null;
         try {
             root = mainLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Error: "+ e.getMessage());;
         }
         Scene scene = new Scene(root);
-        scene.getStylesheets().add(getClass().getResource("/welcomeView-style.css").toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());
         WelcomeController welcomeController = mainLoader.getController();
         welcomeController.initView(new PlayerManager());
         primaryStage.setTitle("Horse Race Game");
@@ -42,18 +46,18 @@ public class Main extends Application {
      *
      * <p>This class initializes the main components of the game, including:
      * <ul>
-     *     <li>{@link org.horseracegame.model.PlayerManager} - Manages the players and their states.</li>
-     *     <li>{@link org.horseracegame.model.GameHorsesRace} - Core game logic and flow control for the race.</li>
-     *     <li>{@link org.horseracegame.view.ConsoleView} - Console-based user interface for interaction and display.</li>
+     *     <li>{@link PlayerManager} - Manages the players and their states.</li>
+     *     <li>{@link GameHorsesRace} - Core game logic and flow control for the race.</li>
+     *     <li>{@link ConsoleView} - Console-based user interface for interaction and display.</li>
      * </ul>
-     * <p>The main method creates an instance of the {@link org.horseracegame.controllers.GameController},
+     * <p>The main method creates an instance of the {@link GameController},
      * passing the initialized components to it, and starts the game by calling {@code gameController.init()}.
      * <hr>
      *
-     * @see org.horseracegame.controllers.GameController
-     * @see org.horseracegame.model.PlayerManager
-     * @see org.horseracegame.model.GameHorsesRace
-     * @see org.horseracegame.view.ConsoleView
+     * @see GameController
+     * @see PlayerManager
+     * @see GameHorsesRace
+     * @see ConsoleView
      *
      * @author Samuel Mateos
      * @author Leandro Struni
