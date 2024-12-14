@@ -227,7 +227,7 @@
       </GridPane>
    </center>
    <top>
-      <Label text="Game configuration" BorderPane.alignment="CENTER">
+      <Label styleClass="white-message" text="Game configuration" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets top="10.0" />
          </BorderPane.margin></Label>

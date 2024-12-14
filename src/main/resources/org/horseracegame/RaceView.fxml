@@ -31,7 +31,7 @@
             </BorderPane.margin>
             <children>
                 <!-- Fila 0 -->
-                <Pane fx:id="pane_0_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Pane fx:id="pane_0_0" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <Pane fx:id="pane_0_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                 <Pane fx:id="pane_0_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="0" />
                 <Pane fx:id="pane_0_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="0" />
@@ -42,7 +42,7 @@
                 <Pane fx:id="pane_0_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="0" />
 
                 <!-- Fila 1 -->
-                <Pane fx:id="pane_1_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Pane fx:id="pane_1_0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                 <Pane fx:id="pane_1_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Pane fx:id="pane_1_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                 <Pane fx:id="pane_1_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="1" />
@@ -53,7 +53,7 @@
                 <Pane fx:id="pane_1_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="1" />
 
                 <!-- Fila 2 -->
-                <Pane fx:id="pane_2_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Pane fx:id="pane_2_0" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                 <Pane fx:id="pane_2_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                 <Pane fx:id="pane_2_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                 <Pane fx:id="pane_2_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="2" />
@@ -64,7 +64,7 @@
                 <Pane fx:id="pane_2_8" styleClass="grid-cell" GridPane.columnIndex="8" GridPane.rowIndex="2" />
 
                 <!-- Fila 3 -->
-                <Pane fx:id="pane_3_0" styleClass="grid-cell" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Pane fx:id="pane_3_0" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                 <Pane fx:id="pane_3_1" styleClass="grid-cell" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                 <Pane fx:id="pane_3_2" styleClass="grid-cell" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                 <Pane fx:id="pane_3_3" styleClass="grid-cell" GridPane.columnIndex="3" GridPane.rowIndex="3" />

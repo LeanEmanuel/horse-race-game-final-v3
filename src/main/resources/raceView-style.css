@@ -47,6 +47,7 @@
 
 /*Label turn*/
 .turn-label {
+    -fx-font-family: "PixelFont";
     -fx-text-fill: white;      /* Color del texto */
     -fx-font-size: 18px;       /* Tamaño del texto */
     -fx-font-weight: bold;     /* Negrita */
@@ -56,6 +57,7 @@
 
 /*label comments*/
 .comments-label {
+    -fx-font-family: "PixelFont";
     -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-wrap-text: true;

@@ -4,6 +4,13 @@
     -fx-background-position: center center;
 }
 
+/* White message */
+.white-message {
+    -fx-font-size: 20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
 /* Button styles */
 .button {
     -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
