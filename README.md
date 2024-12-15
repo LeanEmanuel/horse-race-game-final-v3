@@ -99,7 +99,7 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 #### 🏁 Muestra de carrera 🏁
 
 <div align="center">
-  <img src="resources/Readme-Images/game_horse_race.gif" alt="Gif Game Horse Race" width="800">
+  <img src="" alt="Gif Game Horse Race" width="800">
 </div>
 
 </br>
@@ -123,7 +123,7 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 </br>
 
 #### PlayerManager
-![PlauerManager](resources/readme-image/PlayerManager.png)
+![PlauerManager](src/main/resources/readme-image/PlayerManager.png)
 
 </br>
 
