@@ -1,6 +1,5 @@
 package org.horseracegame.controllers;
 
-import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -142,7 +141,7 @@ public class RaceController {
         this.playerManager = playerManager;
 
         gameHorsesRace = new GameHorsesRace();
-        gameHorsesRace.prepareDeck();
+        gameHorsesRace.prepareInitialDeck();
         gameHorsesRace.getReady();
 
         board = gameHorsesRace.getBoard();

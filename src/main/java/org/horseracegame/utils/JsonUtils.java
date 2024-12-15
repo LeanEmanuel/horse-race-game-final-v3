@@ -8,6 +8,7 @@ import javax.json.JsonArrayBuilder;
 import javax.json.JsonWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Set;
 
 import org.horseracegame.model.deck.Card;
@@ -16,7 +17,7 @@ import java.util.HashSet;
 
 public class JsonUtils {
 
-    public static void saveCardsJson(HashSet<Card> cards, String filePath) throws IOException {
+    public static void saveCardsJson(ArrayList<Card> cards, String filePath) throws IOException {
         JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
 
         for (Card card : cards) {

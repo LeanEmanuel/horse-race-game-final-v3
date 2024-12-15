@@ -13,7 +13,7 @@ public class GameHorseRaceTest {
     @BeforeEach
     void setUp() {
         game = new GameHorsesRace();
-        game.prepareDeck(); // Inicializa el mazo
+        game.prepareInitialDeck(); // Inicializa el mazo
         game.getReady();
     }
 

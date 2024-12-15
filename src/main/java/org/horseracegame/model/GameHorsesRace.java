@@ -32,7 +32,7 @@ public class GameHorsesRace {
     private int currentTurn;
     private ArrayList<Card> cardsKnight;
     final int RACE_LENGTH = 9;
-    private HashSet<Card> drawnCards = new HashSet<>();
+    private ArrayList<Card> drawnCards = new ArrayList<>();
     ConsoleView consoleView;
 
 
@@ -50,7 +50,7 @@ public class GameHorsesRace {
     /**
      * This method initializes the card deck, modifies the deck according to the rules.
      */
-    public void prepareDeck() {
+    public void prepareInitialDeck() {
         cardsDeck = new CardsDeck();
         modifyDeck();
         //Reinicia el archivo json si se prepara un nuevo mazo
@@ -62,6 +62,14 @@ public class GameHorsesRace {
         }
     }
 
+
+    /**
+     * This method initializes the card deck, modifies the deck according to the rules.
+     */
+    public void prepareDeck() {
+        cardsDeck = new CardsDeck();
+        modifyDeck();
+    }
 
     /**
      * This method draws a card from the deck, moves the horse corresponding to the suit of the drawn card,
