@@ -7,7 +7,7 @@ import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
 import org.horseracegame.model.deck.FacedCard;
 import org.horseracegame.utils.JsonUtils;
-import org.horseracegame.view.ConsoleView;
+import org.horseracegame.utils.ConsoleView;
 
 import java.io.IOException;
 import java.util.ArrayList;
