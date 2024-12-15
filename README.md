@@ -113,17 +113,17 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 </br>
 
 #### Main + MVC
-![MVC](resources/class-diagrams/MVC.png)
+![MVC](resources/readme-image/MVC.png)
 
 </br>
 
 #### CardsDeck
-![CardsDeck](resources/class-diagrams/CardsDeck.png)
+![CardsDeck](resources/readme-image/CardsDeck.png)
 
 </br>
 
 #### PlayerManager
-![PlauerManager](resources/class-diagrams/PlayerManager.png)
+![PlauerManager](resources/readme-image/PlayerManager.png)
 
 </br>
 
