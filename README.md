@@ -96,11 +96,13 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 </p>
 <br>
 
-#### 🏁 Muestra de carrera 🏁
+### 🏁 Muestra de carrera 🏁
 
 <div align="center">
  
 </div>
+
+[![Ver en YouTube](https://img.youtube.com/vi/TkPmkwNKTX4/0.jpg)](https://www.youtube.com/watch?v=TkPmkwNKTX4)
 
 </br>
 
