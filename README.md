@@ -239,8 +239,13 @@ Además, los estilos personalizados se encuentran en archivos CSS dentro de `res
 
 </br>
 
-<img alt="java" src="https://user-images.githubusercontent.com/25181517/117201156-9a724800-adec-11eb-9a9d-3cd0f67da4bc.png" width="80"/>  
-<img alt="java" src="https://user-images.githubusercontent.com/25181517/192108890-200809d1-439c-4e23-90d3-b090cf9a4eea.png" width="80"/><br><br><br>
+<img alt="java" src="https://user-images.githubusercontent.com/25181517/117201156-9a724800-adec-11eb-9a9d-3cd0f67da4bc.png" width="80"/>
+<img alt="javafx" src="https://www.qftest.com/fileadmin/Webdata/logos-icons/JavaFX.png" width="80"/>
+<img alt="github" src="https://user-images.githubusercontent.com/25181517/192108374-8da61ba1-99ec-41d7-80b8-fb2f7c0a4948.png" width="80"/>
+<img alt="junit" src="https://user-images.githubusercontent.com/25181517/117533873-484d4480-afef-11eb-9fad-67c8605e3592.png" width="80"/>
+<img alt="javafx" src="https://www.qftest.com/fileadmin/Webdata/logos-icons/JavaFX.png" width="80"/>
+<img alt="ide" src="https://user-images.githubusercontent.com/25181517/192108890-200809d1-439c-4e23-90d3-b090cf9a4eea.png" width="80"/><br>
+<br><br>
 
 <p>
   Integrantes:
