@@ -68,12 +68,11 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 
 <p align="center">
     
-• ***[Inicio del juego]*** Ingresa la cantidad de jugadores totales, se ingresa el nombre de los jugadores humanos.<br><br>
-• ***[Apuestas]*** Se selecciona el caballo a apostar y el número de la apuesta en fichas.<br><br>
-• ***[Inicio de la carrera]*** Comienza el primer turno sacando la primera carta del mazo.<br><br>
+• ***[Inicio del juego]*** Crea tus jugadores (humanos y/o bots) desde la interfaz gráfica y asigna nombres o roles.<br><br>
+• ***[Apuestas]*** Selecciona el caballo por el que deseas apostar y define el número de chips.<br><br>
+• ***[Inicio de la carrera]*** Observa cómo los caballos avanzan o retroceden según las cartas.<br><br>
 • ***[Trascurso]*** Se sacan cartas hasta encontrar un caballo ganador.<br><br>
-• ***[Final de la carrera]*** Se redistribuyen las ganancias y finaliza la partida.<br><br>
-• ***[Jugar de nuevo (Opcional)]*** Se inicia una nueva carrera.<br><br>
+• ***[Final de la carrera]*** Descubre quién ganó, revisa las clasificaciones y decide si deseas jugar otra carrera.<br><br>
 </p>
   
 ### **📝 Reglas del juego:**<br>
@@ -92,7 +91,8 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 • ***Apuestas por carrera:*** Los jugadores eligen sus apuestas antes de iniciar la carrera.<br><br>
 • ***Clasificación de jugadores:*** Los jugadores se clasifican según el bankroll acumulado tras cada carrera.<br><br>
 • ***Narración de la carrera:*** La consola muestra mensajes narrativos, detallando movimientos y posiciones de los caballos en el tablero.<br><br>
- • ***Dinámica de eliminación:*** Los jugadores que pierden todas sus fichas quedan eliminados del juego.<br><br>
+• ***Dinámica de eliminación:*** Los jugadores que pierden todas sus fichas quedan eliminados del juego.<br><br>
+• ***Interfaz gráfica:*** Experiencia visual mejorada con animaciones en tiempo rea.<br><br>
 </p>
 <br>
 
@@ -135,36 +135,55 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 
 <p align="center">
   
-El proyecto está organizado en capas, donde cada módulo tiene una función clara para mantener el código ordenado y fácil de manejar. A continuación se detalla el papel de cada módulo y cómo interactúan entre sí:
+El proyecto está organizado en módulos para mantener el código ordenado, fácil de manejar y escalable. Cada módulo tiene una función clara dentro del juego de carreras de caballos,
+y a continuación se detalla su propósito y cómo interactúan entre sí:
 </p><br>
 
 <p align="center">
   
 **🕹 Módulo controller**<br><br>
-Este módulo alberga el controlador principal (*GameController.java*), que se encarga de gestionar el flujo del juego y de coordinar la comunicación entre los componentes principales. GameController actúa como el puente entre la interfaz de usuario y la lógica del juego, manejando la información y las decisiones durante cada turno para aplicar las reglas de la partida.
+`controllers`: Gestiona la lógica de interacción del usuario y la funcionalidad de cada vista en la interfaz gráfica. Contiene las siguientes clases principales:<br><br>
+`WelcomeController`: Gestiona la pantalla de bienvenida y configuración inicial del juego.<br><br>
+`PlayerCreationController`: Permite configurar los jugadores humanos y bots antes de la partida.<br><br>
+`BettingController`: Maneja la lógica de apuestas y la validación de entradas del usuario.<br><br>
+`RaceController`: Controla la carrera de caballos, incluyendo la lógica de movimiento y las animaciones.<br><br>
+`FinishRaceController`: Muestra los resultados de la carrera, el ranking de jugadores y las recompensas.
+
+</p><br>
+
+
 </p><br>
 
 <p align="center">
   
 **🗃 Módulo model**<br><br>
-• ***[Board]*** Lleva el control del tablero y de la posición de los caballos en la carrera.<br><br>
-• ***[GameHorsesRace]*** Contiene la lógica central del juego de carreras, gestionando el estado general, el avance por turnos y las reglas de movimiento.<br><br>
-• ***[model/deck]*** Este submódulo contiene las clases de las cartas:<br><br>
-• ***[Card, CardFace, CardSuit, y FacedCard]*** Definen los aspectos de las cartas del juego, como su valor, tipo y la relación con los caballos.<br><br>
-• ***[model/player]***  Incluye las clases relacionadas con los jugadores y sus apuestas, ya sean humanos (*Human.java*) o bots (*Bot.java*), que interactúan durante la carrera.
+El módulo `model` encapsula toda la lógica central del juego y sus componentes:<br><br>
+`Board`: Gestiona el tablero y las posiciones de los caballos.<br><br>
+`GameHorsesRace`: Controla el estado del juego y las reglas de movimiento.<br><br>
+`PlayerManager`:  Administra jugadores, apuestas y el estado general.<br><br>
+`model/deck`: Maneja las cartas del juego (Card, CardFace, CardSuit, FacedCard, NumeredCard).<br><br>
+`model/player`: Define jugadores (Player, Human, Bot) y sus apuestas (Bet).<br><br>
+
 </p><br>
 
 <p align="center">
   
 **🧰 Módulo utils:**<br><br>
-Este módulo agrupa utilidades que apoyan el funcionamiento general, como *ConsoleInOut* para gestionar la interacción en consola, *Colors* para aplicar colores, y Pause para controlar pausas y ritmos del juego.
+Proporciona herramientas auxiliares:<br><br>
+`JsonUtils`: Gestión de datos JSON.<br><br>
+`StringManagement`: Utilidades para manejar textos.<br><br>
+`ConsoleView`: Soporte auxiliar para pruebas en consola.<br><br>
 </p></br>
     
 <p align="center">
   
 **👀 Módulo view:**<br><br>
-ConsoleView proporciona una interfaz de usuario en consola para la visualización de la carrera, la información de los turnos y la dirección de movimiento de los caballos.<br><br>
-La vista interactúa principalmente con el GameController y permite visualizar el estado del juego, las apuestas y los resultados.<br>
+`WelcomeView.fxml`: Pantalla de bienvenida.<br><br>
+`PlayerCreationView.fxml`: Configuración de jugadores.<br><br>
+`BettingView.fxml`: Vista para realizar apuestas.<br><br>
+`RaceView.fxml`: Simulación visual de la carrera con animaciones.<br><br>
+`FinishRaceView.fxml`: Visualización de resultados y clasificación.<br><br>
+Además, los estilos personalizados se encuentran en archivos CSS dentro de `resources`, permitiendo una apariencia coherente y profesional.<br>
 </p></br>
 
 ### 📁 Estructura de Directorios 📁
