@@ -192,11 +192,17 @@ Además, los estilos personalizados se encuentran en archivos CSS dentro de `res
   <tr>
     <td>
       <pre>
-📦 Práctica UF4
+📦 CarreraCaballos-JavaFX
  ┣ 📂 src
    ┣ 📜 Main.java
-   ┣ 📂 controller
-   ┃ ┣ 📜 GameController.java
+   ┣ 📂 controllers
+   ┃ ┣ 📜 BettingController.java
+   ┃ ┣ 📜 FinishRaceController.java
+   ┃ ┣ 📜 PlayerCreationController.java
+   ┃ ┣ 📜 RaceController.java
+   ┃ ┗ 📜 WelcomeController.java
+   ┣ 📂 exceptions
+   ┃ ┗ 📜 GameExceptions.java
    ┣ 📂 model
    ┃ ┣ 📜 Board.java
    ┃ ┣ 📜 GameHorsesRace.java
@@ -208,17 +214,20 @@ Además, los estilos personalizados se encuentran en archivos CSS dentro de `res
    ┃ ┃ ┣ 📜 CardSuit.java
    ┃ ┃ ┣ 📜 FacedCard.java
    ┃ ┃ ┗ 📜 NumeredCard.java
-   ┃ ┣ 📂 player
-   ┃ ┃ ┣ 📜 Bet.java
-   ┃ ┃ ┣ 📜 Bot.java
-   ┃ ┃ ┣ 📜 Human.java
-   ┃ ┃ ┗ 📜 Player.java
-   ┣ 📂 utils
-   ┃ ┣ 📜 Colors.java
-   ┃ ┣ 📜 ConsoleInOut.java
-   ┃ ┗ 📜 Pause.java
-   ┗ 📂 view
-     ┗ 📜 ConsoleView.java
+   ┃ ┗ 📂 player
+   ┃   ┣ 📜 Bet.java
+   ┃   ┣ 📜 Bot.java
+   ┃   ┣ 📜 Human.java
+   ┃   ┗ 📜 Player.java
+   ┗ 📂 utils
+       ┣ 📜 ConsoleView.java
+       ┣ 📜 JsonUtils.java
+       ┗ 📜 StringManagement.java
+ ┗ 📂 resources
+     ┣ 📜 images/ (imágenes y animaciones)
+     ┣ 📜 json/ (archivos JSON)
+     ┣ 📜 fxml/ (archivos FXML)
+     ┗ 📜 css/ (archivos de estilos)
       </pre>
     </td>
   </tr>
