@@ -241,7 +241,6 @@ public class RaceController {
             if (winner != null) {
                 timeline.stop();
                 disableControlButtons();
-                showWinner(winner);
                 goToFinishRace(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
@@ -346,18 +345,6 @@ public class RaceController {
         animationTimeline.setOnFinished(event -> targetImageView.setImage(null)); // Limpiar al finalizar
         animationTimeline.play();
     }
-
-
-    /**
-     * Displays the winner of the horse race.
-     *
-     * @param winnerCard the {@code Card} representing the winning horse.
-     */
-    private void showWinner(Card winnerCard) {
-        System.out.println("The winning horse is: " + winnerCard.getSuit() + "!");
-    }
-
-
     /**
      * Handles the Skip button press event.
      * <p>
@@ -422,7 +409,7 @@ public class RaceController {
             field.setAccessible(true);
             return (Pane) field.get(this);
         } catch (Exception e) {
-            System.err.println("Error al obtener el Pane con id: pane_" + row + "_" + col); //TODO manejar la exepcion
+            System.out.println("Error al obtener el Pane con id: pane_" + row + "_" + col);
             return null;
         }
     }

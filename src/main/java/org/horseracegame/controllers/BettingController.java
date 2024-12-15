@@ -158,6 +158,7 @@ public class BettingController {
                 playerRows.get(i).setManaged(true); // Makes it manageable
 
                 configureLabels(i, labelNames, player); // Configure his name label
+                configurePlaceHolder(i, betFields, player); // Configure his text field placeholder with the maximum bet allowed
 
                 if (player instanceof Bot bot) { // If the player is a bot
                     configureBotBet(i); // Make his random bet
@@ -206,6 +207,20 @@ public class BettingController {
     private void configureLabels(int i, List<Label> labelNames, Player player) {
         Label labelName = labelNames.get(i); // Takes the Label
         labelName.setText(StringManagement.capitalizeFirstLetter(player.getUserName())); // Sets the Text to the player name
+
+    }
+
+    /**
+     * Configures the placeholder (prompt text) for a specified TextField in the list of bet fields.
+     * The placeholder displays the maximum bet allowed, which is the minimum value between
+     * the player's bankroll and the predefined maximum bet.
+     * @param i the index of the TextField in the list to configure.
+     * @param listBetFields the list of TextField objects representing the betting fields.
+     * @param player the Player object associated with the TextField, whose bankroll is used to calculate the maximum bet.
+     */
+    private void configurePlaceHolder(int i, List<TextField> listBetFields, Player player) {
+        TextField betField = listBetFields.get(i); // Takes the Label
+        betField.setPromptText("Max "+ Math.min(playerManager.getMAX_BET(), player.getBankroll()));
     }
 
     /**
@@ -443,7 +458,7 @@ public class BettingController {
             // If the bet amount is less than minimum or more than the player's bankeroll
             if (betAmount < playerManager.getMIN_BET()) {
                 markFieldAsInvalid(betField);
-                manageMessage(labelMessages, i, "2 CHIPS minimum for a bet");
+                manageMessage(labelMessages, i, playerManager.getMIN_BET() + " CHIPS minimum for a bet");
                 return true;
             } else if (betAmount > maxBet) {
                 markFieldAsInvalid(betField);
