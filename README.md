@@ -99,7 +99,7 @@ En esta versión de "Carrera de Caballos", los jugadores podrán disfrutar de un
 #### 🏁 Muestra de carrera 🏁
 
 <div align="center">
-  <img src="" alt="Gif Game Horse Race" width="800">
+ 
 </div>
 
 </br>
