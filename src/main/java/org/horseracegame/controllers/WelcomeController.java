@@ -31,6 +31,8 @@ public class WelcomeController {
     private boolean isGameActive;
 
     @FXML
+    public Button loadGameButton;
+    @FXML
     private Button newGameButton;
     @FXML
     private Button nextRaceButton;
@@ -226,6 +228,23 @@ public class WelcomeController {
         Scene bettingViewScene = new Scene(bettingViewRoot);
         bettingViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/bettingView-style.css")).toExternalForm());
         stage.setScene(bettingViewScene);
+        stage.show();
+    }
+
+    public void goToLoadGame(ActionEvent event) {
+        FXMLLoader loadGameViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/LoadGameView.fxml"));
+        BorderPane loadGameViewRoot = null;
+        try {
+            loadGameViewRoot = loadGameViewLoader.load();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        LoadGameController loadGameController = loadGameViewLoader.getController();
+        loadGameController.initView();
+        Stage stage =(Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene loadGameViewScene = new Scene(loadGameViewRoot);
+        loadGameViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/loadGameView-style.css")).toExternalForm());
+        stage.setScene(loadGameViewScene);
         stage.show();
     }
 
