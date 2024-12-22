@@ -2,6 +2,7 @@ module org.horseracegame {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.json;
+    requires javax.json;
 
     opens org.horseracegame.controllers to javafx.fxml;
     exports org.horseracegame;
