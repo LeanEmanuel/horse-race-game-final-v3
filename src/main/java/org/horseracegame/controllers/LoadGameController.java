@@ -49,7 +49,7 @@ public class LoadGameController {
     private void initUI() {
         Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/loadGameCut.jpg")));
         loadGameImage.setImage(image);
-        loadGameImage.setFitWidth(400);
+        loadGameImage.setFitWidth(800);
         loadGameImage.setPreserveRatio(true);
         loadGameImage.setSmooth(true);
     }

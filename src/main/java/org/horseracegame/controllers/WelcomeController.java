@@ -16,11 +16,13 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import org.horseracegame.database.DBConnection;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.player.Player;
 import org.horseracegame.utils.StringManagement;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
@@ -29,6 +31,7 @@ public class WelcomeController {
 
     private PlayerManager playerManager;
     private boolean isGameActive;
+    DBConnection dbConnection = DBConnection.getInstance();
 
     @FXML
     public Button loadGameButton;
@@ -64,6 +67,8 @@ public class WelcomeController {
     public void initView(PlayerManager playerManager) {
         initData(playerManager);
         initUI();
+        dbConnection.openConnection();
+        dbConnection.closeConnection();
     }
 
     /**
