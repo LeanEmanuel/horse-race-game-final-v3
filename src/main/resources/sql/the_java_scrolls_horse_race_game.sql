@@ -2,14 +2,14 @@ CREATE DATABASE if NOT EXISTS the_java_scrolls_horse_race_game;
 
 USE the_java_scrolls_horse_race_game;
 
-CREATE TABLE Game (
+CREATE TABLE if NOT EXISTS Game (
    game_id INT AUTO_INCREMENT PRIMARY KEY,
    current_turn INT NOT NULL,
    is_race_active BOOLEAN NOT NULL,
    pot INT NOT NULL
 );
 
-CREATE TABLE GameBoard (
+CREATE TABLE if NOT EXISTS GameBoard (
    game_id INT,
    horse_index INT NOT NULL,
    position INT NOT NULL,
@@ -17,14 +17,14 @@ CREATE TABLE GameBoard (
    FOREIGN KEY (game_id) REFERENCES Game(game_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE TABLE DrawnCards (
+CREATE TABLE if NOT EXISTS DrawnCards (
 	game_id INT,
 	card_code VARCHAR(20) NOT NULL,
    PRIMARY KEY (game_id, card_code),
    FOREIGN KEY (game_id) REFERENCES Game(game_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE TABLE Player (
+CREATE TABLE if NOT EXISTS Player (
 	player_position INT NOT NULL,
 	game_id INT,
 	player_name VARCHAR(15) NOT NULL,

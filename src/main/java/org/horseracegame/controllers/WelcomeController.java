@@ -23,6 +23,7 @@ import org.horseracegame.utils.StringManagement;
 
 import java.io.IOException;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
@@ -31,7 +32,6 @@ public class WelcomeController {
 
     private PlayerManager playerManager;
     private boolean isGameActive;
-    DBConnection dbConnection = DBConnection.getInstance();
 
     @FXML
     public Button loadGameButton;
@@ -46,8 +46,7 @@ public class WelcomeController {
      * WelcomeController constructor to avoid having a null PlayerManager in the attributes.
      */
     public WelcomeController() {
-        this.playerManager = new PlayerManager();
-        this.isGameActive = false;
+        this(new PlayerManager(), false);
     }
 
     /**
@@ -58,6 +57,24 @@ public class WelcomeController {
     public WelcomeController(PlayerManager playerManager, boolean isGameActive) {
         this.playerManager = playerManager;
         this.isGameActive = isGameActive;
+
+        initializeDatabase();
+    }
+
+    /**
+     * Initializes the database by opening a connection through DBConnection.
+     * Prints status messages to the console and handles exceptions.
+     */
+    private void initializeDatabase() {
+        DBConnection dbConnection = DBConnection.getInstance();
+
+        try (Connection connection = dbConnection.openConnection()) {
+            System.out.println("Database initialized and ready.");
+        } catch (SQLException e) {
+            System.out.println("Error initializing database: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("An unexpected error occurred: " + e.getMessage());
+        }
     }
 
     /**
@@ -67,8 +84,6 @@ public class WelcomeController {
     public void initView(PlayerManager playerManager) {
         initData(playerManager);
         initUI();
-        dbConnection.openConnection();
-        dbConnection.closeConnection();
     }
 
     /**

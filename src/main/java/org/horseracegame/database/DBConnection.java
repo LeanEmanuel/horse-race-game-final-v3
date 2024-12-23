@@ -2,13 +2,9 @@ package org.horseracegame.database;
 
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 /**
  * This class manages a database connection using the Singleton pattern.
@@ -34,14 +30,80 @@ public class DBConnection {
     public Connection openConnection() {
         if (connection == null) {
             try {
+                // Tries to connect the database
                 connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
 
-                createDatabaseIfNotExists();
+                System.out.println("Connected to database.");
+
             } catch (SQLException e) {
-                System.out.println("Error opening connection: " + e.getMessage());
+                // Checks if database exists reading the error
+                if (e.getMessage().contains("Unknown database")) {
+                    // Creates the database
+                    createDatabase();
+                } else {
+                    System.out.println("Error opening connection: " + e.getMessage());
+                }
             }
         }
         return connection;
+    }
+
+    /**
+     * Attempts to create the database if it doesn't exist by executing an SQL file.
+     * Establishes a connection to a general URL, executes the SQL script,
+     * and connects to the newly created database.
+     */
+    private void createDatabase() {
+        // Creates a temporal connection with a general URL
+        try (Connection tempConnection = DriverManager.getConnection(DBInfo.URL_WITHOUT_DATABASE, DBInfo.USER, DBInfo.PASSWORD);
+            Statement statement = tempConnection.createStatement()) {
+
+            // Reads the file to set the query to create the database
+            executeSqlFile(tempConnection);
+
+            // Connects to the specific database URL
+            connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
+
+            System.out.println("Database has been created and connected.");
+        } catch (SQLException e) {
+            System.out.println("Error creating database: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Executes an SQL script from a file to initialize the database structure.
+     * Reads the file line by line and executes SQL statements ending with a semicolon.
+     *
+     * @param connection The connection used to execute the SQL script.
+     */
+    private void executeSqlFile(Connection connection) {
+        // SQL file route
+        String sqlFilePath = "src/main/resources/sql/the_java_scrolls_horse_race_game.sql";
+
+        // Reads the SQL file block by block (CREATE DATABASE; / USE DATABASE; / CREATE TABLES;)
+        try (BufferedReader br = new BufferedReader(new FileReader(sqlFilePath));
+            Statement statement = connection.createStatement()) {
+
+            // Prepares the string builder
+            StringBuilder sqlBuilder = new StringBuilder();
+            String line;
+
+            System.out.println("Reading SQL file..");
+
+            // While SQL files contains lines..
+            while ((line = br.readLine()) != null) {
+                sqlBuilder.append(line); // Add line to the string builder
+                // If the line ends with ";"..
+                if (line.trim().endsWith(";")) {
+                    // Executes the whole string builder (block of SQL code)
+                    statement.execute(sqlBuilder.toString());
+                    sqlBuilder.setLength(0);
+                }
+            }
+            System.out.println("Database structure has been set.");
+        } catch (IOException | SQLException e) {
+            System.out.println("Error reading the SQL file: " + e.getMessage());
+        }
     }
 
     /**
@@ -69,34 +131,6 @@ public class DBConnection {
             } catch (SQLException e) {
                 System.out.println("Error closing connection: " + e.getMessage());
             }
-        }
-    }
-
-    public void createDatabaseIfNotExists() {
-        try (Statement statement = connection.createStatement()) {
-            executeSqlFile(statement);
-        } catch (SQLException e) {
-            System.out.println("Error al crear la base de datos: " + e.getMessage());
-        }
-    }
-
-    private void executeSqlFile(Statement statement) {
-        String sqlFilePath = "src/main/resources/sql/the_java_scrolls_horse_race_game.sql";
-
-        try (BufferedReader br = new BufferedReader(new FileReader(sqlFilePath))) {
-            StringBuilder sqlBuilder = new StringBuilder();
-            String line;
-
-            while ((line = br.readLine()) != null) {
-                sqlBuilder.append(line);
-                if (line.trim().endsWith(";")) {
-                    statement.execute(sqlBuilder.toString());
-                    sqlBuilder.setLength(0);
-                }
-            }
-            System.out.println("Se ha creado la estructura de la base de datos correctamente");
-        } catch (IOException | SQLException e) {
-            System.out.println("Error al ejecutar el archivo SQL: " + e.getMessage());
         }
     }
 }
