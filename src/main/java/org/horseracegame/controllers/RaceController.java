@@ -237,6 +237,8 @@ public class RaceController {
             String announcerComment = narrateTurnResult(movesForward, isInFirstPosition).toString();
             announcerCommentsLabel.setText(announcerComment);
 
+            // TODO Guardar información del estado de la carrera (turno)
+
             //Refresh the board
             initializeBoardView();
 

@@ -260,6 +260,8 @@ public class PlayerManager {
             }
         }
 
+        // TODO Guardar información de los players vivos
+
         return removedPlayersNames; // Return the list of removed player names
     }
 

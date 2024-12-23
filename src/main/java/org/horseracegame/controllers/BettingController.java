@@ -276,6 +276,8 @@ public class BettingController {
             confirmBetMessage(generalMessage, Color.GREEN, "Bets have been set. GOOD LUCK!", "confirm-message");
             confirmBetMessage(potMessage, Color.BLACK, "POT ¡"+playerManager.getPot()+" CHIPS!","pot-message");
 
+            // TODO Guardar información de las apuestas y el bote
+
             startRaceButton.setDisable(false);
             confirmBetsButton.setDisable((true));
         } else {
