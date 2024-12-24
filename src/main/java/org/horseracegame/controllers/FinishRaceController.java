@@ -50,6 +50,9 @@ public class FinishRaceController {
      */
     public void initView(PlayerManager playerManager, Card winnerCard) {
         initData(playerManager, winnerCard);
+
+        // TODO Guardar la info de jugadores que se quedan fuera de la partida
+
         initUI();
     }
 

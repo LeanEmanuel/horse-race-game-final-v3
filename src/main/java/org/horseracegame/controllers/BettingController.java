@@ -263,28 +263,6 @@ public class BettingController {
         betField.getStyleClass().add("text-field-disabled");
     }
 
-    /**
-     * Handles the confirmation of bets placed by players.
-     * This method validates the bets and provides feedback to the user.
-     */
-    @FXML
-    private void confirmBets() {
-        generalMessage.getStyleClass().clear();
-        boolean allBetsAreValid = configureHumanBetS(); // Validate the bets
-
-        if (allBetsAreValid) {
-            confirmBetMessage(generalMessage, Color.GREEN, "Bets have been set. GOOD LUCK!", "confirm-message");
-            confirmBetMessage(potMessage, Color.BLACK, "POT ¡"+playerManager.getPot()+" CHIPS!","pot-message");
-
-            // TODO Guardar información de las apuestas y el bote
-
-            startRaceButton.setDisable(false);
-            confirmBetsButton.setDisable((true));
-        } else {
-            confirmBetMessage(generalMessage, Color.RED, "All bets must be placed correctly.","invalid-message");
-        }
-    }
-
     /*
      * /////////////////////////////////////////////////////////////////
      *                           DATA MANAGER
@@ -344,6 +322,7 @@ public class BettingController {
                 }
             }
         }
+
         return allBetsValid; // Returns 'true' if the bet was valid, 'false' otherwise
     }
 
@@ -364,6 +343,28 @@ public class BettingController {
 
         // Sets the bet
         playerManager.indexBotPlayerMakeBet(i, new ArrayList<>(betOptions));
+    }
+
+    /**
+     * Handles the confirmation of bets placed by players.
+     * This method validates the bets and provides feedback to the user.
+     */
+    @FXML
+    private void confirmBets() {
+        generalMessage.getStyleClass().clear();
+        boolean allBetsAreValid = configureHumanBetS(); // Validate the bets
+
+        if (allBetsAreValid) {
+            confirmBetMessage(generalMessage, Color.GREEN, "Bets have been set. GOOD LUCK!", "confirm-message");
+            confirmBetMessage(potMessage, Color.BLACK, "POT ¡"+playerManager.getPot()+" CHIPS!","pot-message");
+
+            // TODO Guardar apuestas de los jugadores
+
+            startRaceButton.setDisable(false);
+            confirmBetsButton.setDisable((true));
+        } else {
+            confirmBetMessage(generalMessage, Color.RED, "All bets must be placed correctly.","invalid-message");
+        }
     }
 
     /*

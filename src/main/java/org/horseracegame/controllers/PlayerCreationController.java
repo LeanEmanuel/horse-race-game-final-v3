@@ -97,6 +97,8 @@ public class PlayerCreationController {
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
 
+        // TODO Guardar datos de partida
+
         backToTitleWithNewData(event);
     }
 

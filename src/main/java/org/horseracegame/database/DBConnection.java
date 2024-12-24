@@ -1,6 +1,8 @@
 package org.horseracegame.database;
 
 
+import org.horseracegame.controllers.BettingController;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -30,14 +32,14 @@ public class DBConnection {
     public Connection openConnection() {
         if (connection == null) {
             try {
+                System.out.println("Connection has been opened.");
                 // Tries to connect the database
                 connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
 
-                System.out.println("Connected to database.");
-
             } catch (SQLException e) {
-                // Checks if database exists reading the error
+                // Corroborates that database doesn't exists checking the error
                 if (e.getMessage().contains("Unknown database")) {
+                    System.out.println("Database doesnt exists on this device.");
                     // Creates the database
                     createDatabase();
                 } else {
@@ -64,7 +66,7 @@ public class DBConnection {
             // Connects to the specific database URL
             connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
 
-            System.out.println("Database has been created and connected.");
+            System.out.println("Database has been created.");
         } catch (SQLException e) {
             System.out.println("Error creating database: " + e.getMessage());
         }
@@ -128,6 +130,7 @@ public class DBConnection {
             try {
                 connection.close();
                 connection = null;
+                System.out.println("Connection has been closed.");
             } catch (SQLException e) {
                 System.out.println("Error closing connection: " + e.getMessage());
             }

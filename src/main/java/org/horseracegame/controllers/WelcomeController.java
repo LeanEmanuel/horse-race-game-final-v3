@@ -32,6 +32,7 @@ public class WelcomeController {
 
     private PlayerManager playerManager;
     private boolean isGameActive;
+    private static boolean isDatabaseInitialized = false;
 
     @FXML
     public Button loadGameButton;
@@ -66,15 +67,20 @@ public class WelcomeController {
      * Prints status messages to the console and handles exceptions.
      */
     private void initializeDatabase() {
-        DBConnection dbConnection = DBConnection.getInstance();
+        if (!isDatabaseInitialized) {
+            DBConnection dbConnection = DBConnection.getInstance();
+            try (Connection connection = dbConnection.openConnection()) {
+                System.out.println("Database initialized and ready.");
+            } catch (SQLException e) {
+                System.out.println("Error initializing database: " + e.getMessage());
+            } catch (Exception e) {
+                System.out.println("An unexpected error occurred: " + e.getMessage());
+            }
 
-        try (Connection connection = dbConnection.openConnection()) {
-            System.out.println("Database initialized and ready.");
-        } catch (SQLException e) {
-            System.out.println("Error initializing database: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("An unexpected error occurred: " + e.getMessage());
+            dbConnection.closeConnection();
         }
+
+        isDatabaseInitialized = true;
     }
 
     /**

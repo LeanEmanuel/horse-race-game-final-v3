@@ -228,16 +228,15 @@ public class RaceController {
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
+            // TODO Guardar información del estado de la carrera (turno)
+
             //Update displayed card
             currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));
-
 
             // Generate and update announcer comments
             boolean isInFirstPosition = isHorseInFirstPosition(drawnCard, board);
             String announcerComment = narrateTurnResult(movesForward, isInFirstPosition).toString();
             announcerCommentsLabel.setText(announcerComment);
-
-            // TODO Guardar información del estado de la carrera (turno)
 
             //Refresh the board
             initializeBoardView();
