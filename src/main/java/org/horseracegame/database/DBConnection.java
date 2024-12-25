@@ -30,21 +30,14 @@ public class DBConnection {
      * If the connection is already open, it will return the existing connection.
      */
     public Connection openConnection() {
-        if (connection == null) {
-            try {
-                System.out.println("Connection has been opened.");
-                // Tries to connect the database
+        try {
+            if (connection == null || connection.isClosed()) {
                 connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
-
-            } catch (SQLException e) {
-                // Corroborates that database doesn't exists checking the error
-                if (e.getMessage().contains("Unknown database")) {
-                    System.out.println("Database doesnt exists on this device.");
-                    // Creates the database
-                    createDatabase();
-                } else {
-                    System.out.println("Error opening connection: " + e.getMessage());
-                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error opening connection: " + e.getMessage());
+            if (e.getMessage().contains("Unknown database")) {
+                createDatabase();
             }
         }
         return connection;

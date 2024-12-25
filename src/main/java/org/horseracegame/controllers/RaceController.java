@@ -18,6 +18,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.horseracegame.database.DBSaveData;
 import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.Board;
 import org.horseracegame.model.GameHorsesRace;
@@ -132,6 +133,7 @@ public class RaceController {
     private Board board;
     private boolean movesForward;
     private boolean isPlaying = true; //Estado del botón Play/Pause
+    private DBSaveData dbSaveData = DBSaveData.getInstance();
 
 
     /**
@@ -193,6 +195,11 @@ public class RaceController {
      * every 2 seconds, simulating the progression of the game.
      */
     public void playRace() {
+        gameHorsesRace.setActive(true);
+
+        dbSaveData.saveGameBetsAndPot(playerManager);
+        dbSaveData.updateGameActive(gameHorsesRace.getActive(), playerManager.getPot());
+
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> playTurn()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();

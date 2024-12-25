@@ -30,6 +30,7 @@ public class GameHorsesRace {
     private Card lastDrawnCard;
     private CardsDeck cardsDeck;
     private int currentTurn;
+    private Boolean isActive;
     private ArrayList<Card> cardsKnight;
     final int RACE_LENGTH = 9;
     private ArrayList<Card> drawnCards = new ArrayList<>();
@@ -46,6 +47,13 @@ public class GameHorsesRace {
         currentTurn = 1;
     }
 
+    public Boolean getActive() {
+        return isActive;
+    }
+
+    public void setActive(Boolean active) {
+        isActive = active;
+    }
 
     /**
      * This method initializes the card deck, modifies the deck according to the rules.

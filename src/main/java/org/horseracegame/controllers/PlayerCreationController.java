@@ -11,6 +11,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.horseracegame.database.DBSaveData;
+import org.horseracegame.model.GameDefaults;
 import org.horseracegame.model.PlayerManager;
 
 import java.io.IOException;
@@ -24,6 +26,7 @@ public class PlayerCreationController {
     private final String PLAYER_IS_BOT = "player is a bot";
     private final String NAME_REGEXP = "[0-9A-Za-z._]{4,15}";
     private PlayerManager playerManager;
+    private DBSaveData dbSaveData = DBSaveData.getInstance();
     @FXML private GridPane gridPane;
     @FXML private Label errorMessage;
 
@@ -97,7 +100,7 @@ public class PlayerCreationController {
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
 
-        // TODO Guardar datos de partida
+        dbSaveData.saveNewGame();
 
         backToTitleWithNewData(event);
     }

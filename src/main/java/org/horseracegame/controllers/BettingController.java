@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
+import org.horseracegame.database.DBSaveData;
 import org.horseracegame.model.PlayerManager;
 import javafx.scene.control.ChoiceBox;
 import org.horseracegame.model.deck.CardFace;
@@ -357,8 +358,6 @@ public class BettingController {
         if (allBetsAreValid) {
             confirmBetMessage(generalMessage, Color.GREEN, "Bets have been set. GOOD LUCK!", "confirm-message");
             confirmBetMessage(potMessage, Color.BLACK, "POT ¡"+playerManager.getPot()+" CHIPS!","pot-message");
-
-            // TODO Guardar apuestas de los jugadores
 
             startRaceButton.setDisable(false);
             confirmBetsButton.setDisable((true));

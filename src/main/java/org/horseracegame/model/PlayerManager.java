@@ -7,6 +7,7 @@ import org.horseracegame.model.player.Bet;
 import org.horseracegame.model.player.Bot;
 import org.horseracegame.model.player.Human;
 import org.horseracegame.model.player.Player;
+import org.horseracegame.utils.StringManagement;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -167,7 +168,7 @@ public class PlayerManager {
         for (int i=0; i<totalPlayers; i++) {
             if (i<numberOfHumans) { // if there are still Human Players to create:
                 String humanName = humanNames[i];
-                players.add(new Human(humanName, INITIAL_BANKROLL));
+                players.add(new Human(StringManagement.capitalizeFirstLetter(humanName), INITIAL_BANKROLL));
             } else { // Otherwise create a Bot
                 players.add(new Bot("Bot "+bots, INITIAL_BANKROLL));
                 bots++;
@@ -257,6 +258,7 @@ public class PlayerManager {
             if (player.getBankroll() < MIN_BET) {
                 removedPlayersNames.add(player.getUserName());
                 iterator.remove();
+                player.setActive(false);
             }
         }
 

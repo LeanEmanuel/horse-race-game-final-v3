@@ -69,18 +69,11 @@ public class WelcomeController {
     private void initializeDatabase() {
         if (!isDatabaseInitialized) {
             DBConnection dbConnection = DBConnection.getInstance();
-            try (Connection connection = dbConnection.openConnection()) {
-                System.out.println("Database initialized and ready.");
-            } catch (SQLException e) {
-                System.out.println("Error initializing database: " + e.getMessage());
-            } catch (Exception e) {
-                System.out.println("An unexpected error occurred: " + e.getMessage());
-            }
-
+            dbConnection.openConnection();
+            System.out.println("Database initialized and ready.");
             dbConnection.closeConnection();
+            isDatabaseInitialized = true;
         }
-
-        isDatabaseInitialized = true;
     }
 
     /**

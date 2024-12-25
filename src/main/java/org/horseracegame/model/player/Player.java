@@ -1,31 +1,18 @@
 package org.horseracegame.model.player;
 
+import java.util.List;
+
 public abstract class Player implements Comparable<Player> {
     private String userName;
     private int bankroll;
     private Bet bet;
+    private Boolean active;
 
     public Player(String userName, int bankroll) {
         this.userName = userName;
         this.bankroll = bankroll;
         this.bet = null;
-    }
-
-    /**
-     * Compares this Player with argumentPlayer for order.
-     * First it compares them for their bankroll in ascending order, and if equals, compares them by alphabetical order.
-     *
-     * @param argumentPlayer the Player to be compared to.
-     * @return int: positive value if this Player goes first, negative the other way around, and 0 if equals
-     */
-    @Override
-    public int compareTo(Player argumentPlayer) {
-        if (this.bankroll != argumentPlayer.getBankroll()) {
-            // Whoever has more chips in the bankroll goes first
-            return Integer.compare(argumentPlayer.getBankroll(), this.bankroll);
-        } else {
-            return this.userName.compareTo(argumentPlayer.getUserName());
-        }
+        this.active = true;
     }
 
     public String getUserName() {
@@ -34,6 +21,22 @@ public abstract class Player implements Comparable<Player> {
 
     public Bet getBet() {
         return bet;
+    }
+
+    public Boolean isHuman() {
+        return this instanceof Human;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public int getBankroll() {
+        return bankroll;
     }
 
     /**
@@ -46,10 +49,6 @@ public abstract class Player implements Comparable<Player> {
         if (subtractFromBankroll(amount)) {
             this.bet = bet;
         }
-    }
-
-    public int getBankroll() {
-        return bankroll;
     }
 
     /**
@@ -76,6 +75,23 @@ public abstract class Player implements Comparable<Player> {
             return true;
         } else {
             return false;
+        }
+    }
+
+    /**
+     * Compares this Player with argumentPlayer for order.
+     * First it compares them for their bankroll in ascending order, and if equals, compares them by alphabetical order.
+     *
+     * @param argumentPlayer the Player to be compared to.
+     * @return int: positive value if this Player goes first, negative the other way around, and 0 if equals
+     */
+    @Override
+    public int compareTo(Player argumentPlayer) {
+        if (this.bankroll != argumentPlayer.getBankroll()) {
+            // Whoever has more chips in the bankroll goes first
+            return Integer.compare(argumentPlayer.getBankroll(), this.bankroll);
+        } else {
+            return this.userName.compareTo(argumentPlayer.getUserName());
         }
     }
 
