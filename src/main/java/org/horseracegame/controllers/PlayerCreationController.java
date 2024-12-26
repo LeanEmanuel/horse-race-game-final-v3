@@ -12,7 +12,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.horseracegame.database.DBSaveData;
-import org.horseracegame.model.GameDefaults;
 import org.horseracegame.model.PlayerManager;
 
 import java.io.IOException;
@@ -100,7 +99,8 @@ public class PlayerCreationController {
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
 
-        dbSaveData.saveNewGame();
+        // TODO Guardar info básica de la partida y de sus jugadores
+        dbSaveData.saveGameAndPlayers(playerManager);
 
         backToTitleWithNewData(event);
     }

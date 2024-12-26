@@ -63,7 +63,7 @@ public class Board {
     }
 
     /**
-     * Advances the horse in the specified row by moving it ine position forward.
+     * Advances the horse in the specified row by moving it one position forward.
      *
      * @param row The row of the horse to be advanced.
      */
@@ -91,6 +91,14 @@ public class Board {
         return null;
     }
 
+    public int getHorsePosition(int i) {
+        for (int j = 0; j < board[i].length; j++) {
+            if (board[i][j] != null) {
+                return j;
+            }
+        }
+        return 0;
+    }
 
     public int[] getCardPosition(Card card) {
         for (int row = 0; row < board.length; row++) {
@@ -102,7 +110,6 @@ public class Board {
         }
         return null; // Card not found
     }
-
 
     public int[] calculateNewPosition(Card card, boolean movesForward) {
         int[] currentPosition = getCardPosition(card);

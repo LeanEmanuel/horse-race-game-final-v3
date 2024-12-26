@@ -44,7 +44,8 @@ public class GameHorsesRace {
      */
     public void getReady() {
         board = new Board(cardsKnight, RACE_LENGTH);
-        currentTurn = 1;
+        currentTurn = 0;
+        isActive = true;
     }
 
     public Boolean getActive() {
@@ -100,8 +101,11 @@ public class GameHorsesRace {
             currentTurn++;
             return directionMove;
         }catch (GameExceptions.DeckEmptyException e){
+            // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
+
             prepareDeck();
             currentTurn++;
+
             throw e;
         }
 
@@ -233,7 +237,7 @@ public class GameHorsesRace {
      * @return boolean True if it is the fifth turn, false otherwise.
      */
     private boolean isRetreating() {
-        return (currentTurn % 5 == 0);
+        return (currentTurn != 0 && currentTurn % 5 == 0);
     }
 
 

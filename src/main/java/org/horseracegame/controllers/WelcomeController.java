@@ -59,6 +59,7 @@ public class WelcomeController {
         this.playerManager = playerManager;
         this.isGameActive = isGameActive;
 
+        // TODO Inicializar base de datos y dejarla lista para la aplicación
         initializeDatabase();
     }
 

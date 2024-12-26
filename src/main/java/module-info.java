@@ -11,4 +11,5 @@ module org.horseracegame {
     exports org.horseracegame.exceptions;
     exports org.horseracegame.model.deck;
     exports org.horseracegame.model;
+    exports org.horseracegame.model.sessionmanager;
 }

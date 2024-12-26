@@ -123,7 +123,6 @@ public class DBConnection {
             try {
                 connection.close();
                 connection = null;
-                System.out.println("Connection has been closed.");
             } catch (SQLException e) {
                 System.out.println("Error closing connection: " + e.getMessage());
             }

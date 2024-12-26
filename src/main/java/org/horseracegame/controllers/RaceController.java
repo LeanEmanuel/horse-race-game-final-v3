@@ -51,81 +51,10 @@ public class RaceController {
     @FXML
     private GridPane gridPane;
     @FXML
-    private Pane pane_0_0;
-    @FXML
-    private Pane pane_0_1;
-    @FXML
-    private Pane pane_0_2;
-    @FXML
-    private Pane pane_0_3;
-    @FXML
-    private Pane pane_0_4;
-    @FXML
-    private Pane pane_0_5;
-    @FXML
-    private Pane pane_0_6;
-    @FXML
-    private Pane pane_0_7;
-    @FXML
-    private Pane pane_0_8;
-
-    @FXML
-    private Pane pane_1_0;
-    @FXML
-    private Pane pane_1_1;
-    @FXML
-    private Pane pane_1_2;
-    @FXML
-    private Pane pane_1_3;
-    @FXML
-    private Pane pane_1_4;
-    @FXML
-    private Pane pane_1_5;
-    @FXML
-    private Pane pane_1_6;
-    @FXML
-    private Pane pane_1_7;
-    @FXML
-    private Pane pane_1_8;
-
-    @FXML
-    private Pane pane_2_0;
-    @FXML
-    private Pane pane_2_1;
-    @FXML
-    private Pane pane_2_2;
-    @FXML
-    private Pane pane_2_3;
-    @FXML
-    private Pane pane_2_4;
-    @FXML
-    private Pane pane_2_5;
-    @FXML
-    private Pane pane_2_6;
-    @FXML
-    private Pane pane_2_7;
-    @FXML
-    private Pane pane_2_8;
-
-    @FXML
-    private Pane pane_3_0;
-    @FXML
-    private Pane pane_3_1;
-    @FXML
-    private Pane pane_3_2;
-    @FXML
-    private Pane pane_3_3;
-    @FXML
-    private Pane pane_3_4;
-    @FXML
-    private Pane pane_3_5;
-    @FXML
-    private Pane pane_3_6;
-    @FXML
-    private Pane pane_3_7;
-    @FXML
-    private Pane pane_3_8;
-
+    private Pane pane_0_0, pane_0_1, pane_0_2, pane_0_3, pane_0_4, pane_0_5, pane_0_6, pane_0_7, pane_0_8,
+                pane_1_0, pane_1_1, pane_1_2, pane_1_3, pane_1_4, pane_1_5, pane_1_6, pane_1_7, pane_1_8,
+                pane_2_0, pane_2_1, pane_2_2, pane_2_3, pane_2_4, pane_2_5, pane_2_6, pane_2_7, pane_2_8,
+                pane_3_0, pane_3_1, pane_3_2, pane_3_3, pane_3_4, pane_3_5, pane_3_6, pane_3_7, pane_3_8;
 
     private Timeline timeline;
     private PlayerManager playerManager;
@@ -151,6 +80,10 @@ public class RaceController {
         board = gameHorsesRace.getBoard();
         initializeBoardView();
         enableControlButtons();
+
+        // TODO Guardar estado de la partida y las apuestas
+        dbSaveData.saveGameStateAndBets(gameHorsesRace.getActive(), playerManager);
+
         playRace();
     }
 
@@ -197,9 +130,6 @@ public class RaceController {
     public void playRace() {
         gameHorsesRace.setActive(true);
 
-        dbSaveData.saveGameBetsAndPot(playerManager);
-        dbSaveData.updateGameActive(gameHorsesRace.getActive(), playerManager.getPot());
-
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> playTurn()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
@@ -229,13 +159,13 @@ public class RaceController {
     private void playTurn() {
         try {
             //Turn logic
-            turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
-
             movesForward = gameHorsesRace.takeTurn();
+            turnLabel.setText("Turn: " + gameHorsesRace.getCurrentTurn());
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
-            // TODO Guardar información del estado de la carrera (turno)
+            // TODO Guardar la carta sacada y estado tablero
+            dbSaveData.saveCardAndBoardState(gameHorsesRace);
 
             //Update displayed card
             currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));

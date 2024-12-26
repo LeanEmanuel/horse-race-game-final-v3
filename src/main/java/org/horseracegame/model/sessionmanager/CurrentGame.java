@@ -1,14 +1,14 @@
-package org.horseracegame.model;
+package org.horseracegame.model.sessionmanager;
 
-public class GameSessionManager {
-    private static GameSessionManager instance;
+public class CurrentGame {
+    private static CurrentGame instance;
     private int currentGameId;
 
-    private GameSessionManager() {}
+    private CurrentGame() {}
 
-    public static GameSessionManager getInstance() {
+    public static CurrentGame getInstance() {
         if (instance == null) {
-            instance = new GameSessionManager();
+            instance = new CurrentGame();
         }
         return instance;
     }

@@ -1,14 +1,12 @@
 package org.horseracegame.database;
 
-import org.horseracegame.model.GameDefaults;
-import org.horseracegame.model.GameSessionManager;
+import org.horseracegame.model.sessionmanager.GameDefaults;
+import org.horseracegame.model.GameHorsesRace;
+import org.horseracegame.model.sessionmanager.CurrentGame;
 import org.horseracegame.model.PlayerManager;
-import org.horseracegame.model.player.Human;
 import org.horseracegame.model.player.Player;
-
 import java.sql.*;
 
-//TODO Métodos para guardar la información
 public class DBSaveData {
 
     private static DBSaveData instance;
@@ -24,75 +22,180 @@ public class DBSaveData {
         return instance;
     }
 
-    public void saveNewGame() {
-        int gameId;
+    public void saveGameAndPlayers(PlayerManager playerManager) {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
 
-        try (Connection connection = dbInstance.openConnection();
-             PreparedStatement insertGame = connection.prepareStatement(
-                     "INSERT INTO game (is_race_active, pot) VALUES (?,?)",
-                     Statement.RETURN_GENERATED_KEYS)) {
+            int gameId;
 
-            insertGame.setBoolean(1, GameDefaults.DEFAULT_IS_RACE_ACTIVE);
-            insertGame.setInt(2, GameDefaults.DEFAULT_POT);
-            insertGame.executeUpdate();
+            try (PreparedStatement insertGame = connection.prepareStatement(
+                    "INSERT INTO game (is_race_active, current_turn, pot) VALUES (?, ?, ?)",
+                    Statement.RETURN_GENERATED_KEYS)) {
 
+                insertGame.setBoolean(1, GameDefaults.DEFAULT_IS_RACE_ACTIVE);
+                insertGame.setInt(2, GameDefaults.DEFAULT_CURRENT_TURN);
+                insertGame.setInt(3, GameDefaults.DEFAULT_POT);
 
-            try (ResultSet generatedKeys = insertGame.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    gameId = generatedKeys.getInt(1);
+                insertGame.executeUpdate();
 
-                    GameSessionManager.getInstance().setCurrentGameId(gameId);
+                try (ResultSet generatedKeys = insertGame.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        gameId = generatedKeys.getInt(1);
+                        CurrentGame.getInstance().setCurrentGameId(gameId);
+                    } else {
+                        throw new SQLException("Failed to retrieve game ID.");
+                    }
                 }
             }
 
-        } catch (SQLException e) {
-            handleSQLException(e);
-        }
-    }
+            try (PreparedStatement insertPlayer = connection.prepareStatement(
+                    "INSERT INTO player (game_id, player_position, player_name, bankroll, is_human, active) VALUES (?, ?, ?, ?, ?, ?)")) {
 
-    public void saveGameBetsAndPot(PlayerManager playerManager) {
-        try (Connection connection = dbInstance.openConnection();
-             PreparedStatement insertPlayer = connection.prepareStatement(
-                     "INSERT INTO player (game_id, player_position, player_name, is_human, bankroll, card_code_bet, amount_bet, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?) " +
-                             "ON DUPLICATE KEY UPDATE bankroll = VALUES(bankroll), card_code_bet = VALUES(card_code_bet), amount_bet = VALUES(amount_bet)")) {
+                for (int i = 0; i < playerManager.getPlayers().size(); i++) {
+                    Player player = playerManager.getIndexPlayer(i);
 
-            for (int i = 0; i < playerManager.getPlayers().size(); i++) {
-                Player player = playerManager.getIndexPlayer(i);
+                    insertPlayer.setInt(1, gameId);
+                    insertPlayer.setInt(2, i + 1);
+                    insertPlayer.setString(3, player.getUserName());
+                    insertPlayer.setInt(4, player.getBankroll());
+                    insertPlayer.setBoolean(5, player.isHuman());
+                    insertPlayer.setBoolean(6, player.getActive());
 
-                insertPlayer.setInt(1, GameSessionManager.getInstance().getCurrentGameId());
-                insertPlayer.setInt(2, i +1);
-                insertPlayer.setString(3, player.getUserName());
-                insertPlayer.setBoolean(4, player.isHuman());
-                insertPlayer.setInt(5, player.getBankroll());
-                insertPlayer.setString(6, player.getBet().getHorseBet().getSuit().name());
-                insertPlayer.setInt(7, player.getBet().getBetAmount());
-                insertPlayer.setBoolean(8, player.getActive());
-
-                insertPlayer.addBatch();
+                    insertPlayer.addBatch();
+                }
+                insertPlayer.executeBatch();
             }
-            insertPlayer.executeBatch();
+
+            connection.commit();
         } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
             handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
         }
     }
 
-    public void updateGameActive(Boolean isActive, int pot) {
-        try (Connection connection = dbInstance.openConnection();
-            PreparedStatement updateGameState = connection.prepareStatement(
+    public void saveGameStateAndBets(Boolean isActive, PlayerManager playerManager) {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement updateGameState = connection.prepareStatement(
                     "UPDATE game SET is_race_active = ?, pot = ? WHERE game_id = ?")) {
 
-            updateGameState.setBoolean(1, isActive);
-            updateGameState.setInt(2, pot);
-            updateGameState.setInt(3, GameSessionManager.getInstance().getCurrentGameId());
+                updateGameState.setBoolean(1, isActive);
+                updateGameState.setInt(2, playerManager.getPot());
 
-            updateGameState.executeUpdate();
+                updateGameState.setInt(3, CurrentGame.getInstance().getCurrentGameId());
 
+                updateGameState.executeUpdate();
+            }
+
+            try (PreparedStatement updatePlayer = connection.prepareStatement(
+                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND player_position = ?")) {
+
+                for (int i = 0; i < playerManager.getPlayers().size(); i++) {
+                    Player player = playerManager.getIndexPlayer(i);
+
+                    updatePlayer.setInt(1, player.getBet().getBetAmount());
+                    updatePlayer.setString(2, player.getBet().getHorseBet().getSuit().name());
+                    updatePlayer.setInt(3, player.getBankroll());
+
+                    updatePlayer.setInt(4, CurrentGame.getInstance().getCurrentGameId());
+                    updatePlayer.setInt(5, i + 1);
+
+                    updatePlayer.addBatch();
+                }
+                updatePlayer.executeBatch();
+            }
+
+            connection.commit();
         } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
             handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
         }
     }
 
-    // TODO Dar una vuelta al código, se necesita guardar la info básica de los players en cuanto se crean.
+    public void saveCardAndBoardState(GameHorsesRace gameHorsesRace) {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
+
+            // Save current turn
+            try (PreparedStatement updateTurn = connection.prepareStatement(
+                    "UPDATE game SET current_turn = ? WHERE game_id = ?")) {
+
+                updateTurn.setInt(1, gameHorsesRace.getCurrentTurn());
+
+                updateTurn.setInt(2, CurrentGame.getInstance().getCurrentGameId());
+
+                updateTurn.executeUpdate();
+            }
+
+            // Save last drawn card
+            try (PreparedStatement addCard = connection.prepareStatement(
+                    "INSERT INTO drawncards (game_id, card_code) VALUES (?, ?)")) {
+
+                addCard.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+                addCard.setString(2, gameHorsesRace.getLastDrawnCard().getCardCode());
+
+                addCard.executeUpdate();
+            }
+
+            // Save board state
+            try (PreparedStatement boardState = connection.prepareStatement(
+                    "INSERT INTO gameboard (game_id, horse_index, position) VALUES (?, ?, ?) " +
+                            "ON DUPLICATE KEY UPDATE horse_index = VALUES(horse_index), position = VALUES(position)")) {
+
+                boardState.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+
+                for (int i = 0; i < gameHorsesRace.getHorses().size(); i++) {
+                    boardState.setInt(2, i);
+                    boardState.setInt(3, gameHorsesRace.getBoard().getHorsePosition(i));
+
+                    boardState.addBatch();
+                }
+                boardState.executeBatch();
+            }
+
+            connection.commit();
+        } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
+            handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
+        }
+    }
 
     private void handleSQLException(SQLException e) {
         System.out.println("Database error: " + e.getMessage());

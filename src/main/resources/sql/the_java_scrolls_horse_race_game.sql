@@ -4,22 +4,22 @@ USE the_java_scrolls_horse_race_game;
 
 CREATE TABLE if NOT EXISTS Game (
    game_id INT AUTO_INCREMENT PRIMARY KEY,
-   pot INT NOT NULL,
-   is_race_active BOOLEAN NOT NULL
+   is_race_active BOOLEAN NOT NULL,
+   current_turn INT NOT NULL,
+   pot INT NOT NULL
 );
 
 CREATE TABLE if NOT EXISTS GameBoard (
    game_id INT,
    horse_index INT NOT NULL,
    position INT NOT NULL,
-   current_turn INT NOT NULL,
    PRIMARY KEY (game_id, horse_index),
    FOREIGN KEY (game_id) REFERENCES Game(game_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE if NOT EXISTS DrawnCards (
-	game_id INT,
-	card_code VARCHAR(20) NOT NULL,
+   game_id INT,
+   card_code VARCHAR(20) NOT NULL,
    PRIMARY KEY (game_id, card_code),
    FOREIGN KEY (game_id) REFERENCES Game(game_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
