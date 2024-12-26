@@ -197,6 +197,34 @@ public class DBSaveData {
         }
     }
 
+    public void resetDrawnDeck() {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement deleteDeck = connection.prepareStatement(
+                    "DELETE FROM drawncards WHERE id = ?")) {
+
+                deleteDeck.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+            }
+
+        } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
+            handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
+        }
+    }
+
     private void handleSQLException(SQLException e) {
         System.out.println("Database error: " + e.getMessage());
         e.printStackTrace();

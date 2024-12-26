@@ -1,6 +1,7 @@
 package org.horseracegame.model;
 
 
+import org.horseracegame.database.DBSaveData;
 import org.horseracegame.exceptions.GameExceptions;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
@@ -35,6 +36,7 @@ public class GameHorsesRace {
     final int RACE_LENGTH = 9;
     private ArrayList<Card> drawnCards = new ArrayList<>();
     ConsoleView consoleView;
+    private DBSaveData dbSaveData = DBSaveData.getInstance();
 
 
     /**
@@ -102,6 +104,7 @@ public class GameHorsesRace {
             return directionMove;
         }catch (GameExceptions.DeckEmptyException e){
             // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
+            dbSaveData.resetDrawnDeck();
 
             prepareDeck();
             currentTurn++;
