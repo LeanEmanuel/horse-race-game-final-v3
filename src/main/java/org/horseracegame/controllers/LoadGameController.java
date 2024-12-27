@@ -11,17 +11,22 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.horseracegame.database.DBLoadData;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
+import org.horseracegame.model.deck.Card;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 
 public class LoadGameController {
 
-    PlayerManager playerManager;
-    GameHorsesRace gameHorsesRace;
+    private PlayerManager playerManager;
+    private GameHorsesRace gameHorsesRace;
 
     @FXML
     public ImageView loadGameImage;
@@ -35,6 +40,7 @@ public class LoadGameController {
         savedGamesComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             loadGameButton.setDisable(newValue == null || newValue.isEmpty());
         });
+        initData();
     }
 
     public void initView() {
@@ -43,7 +49,10 @@ public class LoadGameController {
     }
 
     private void initData() {
-        savedGamesComboBox.getItems().addAll("Game 1", "Game 2", "Game 3");
+        DBLoadData dbLoadData = new DBLoadData();
+        savedGamesComboBox.getItems().clear();
+        List<String> availableGames = dbLoadData.getAvailableGames();
+        savedGamesComboBox.getItems().addAll(availableGames);
     }
 
     private void initUI() {
@@ -64,12 +73,41 @@ public class LoadGameController {
     }
 
     private void getGameData() {
-        // TODO Lógica para sacar la información de la BBDD
-        boolean isRaceActive;
-        playerManager = new PlayerManager(); // TODO: Obtenemos información de PlayerManager de la BBDD
-        isRaceActive = true; // TODO comprobar si hay una carrera activa
-        if (isRaceActive) {
-            gameHorsesRace = new GameHorsesRace(); // TODO: Obtenemos información de GameHorsesRace de la BBDD
+        String selectedGame = savedGamesComboBox.getValue();
+        if(selectedGame==null || selectedGame.isEmpty()){
+            System.out.println("No se seleccionó ninguna partida");
+            return;
+        }
+
+        int gameId = Integer.parseInt(selectedGame.replace("Game ", ""));
+        DBLoadData dbLoadData = new DBLoadData();
+
+        try{
+            //cargar estado de la partida
+            gameHorsesRace = dbLoadData.loadGameState(gameId);
+            playerManager = dbLoadData.loadPlayers(gameId);
+
+            if (gameHorsesRace.getActive()) {
+                // Cargar el tablero y cartas extraídas para carreras activas
+                List<int[]> boardState = dbLoadData.loadGameBoard(gameId);
+                ArrayList<Card> drawnCards = dbLoadData.loadDrawnCards(gameId);
+
+                //Crear la lista de caballos
+                ArrayList<Card> horses = dbLoadData.loadHorses();
+
+                gameHorsesRace.restoreState(boardState, drawnCards, horses);
+
+                // Quitar las cartas extraídas del mazo
+                for (Card card : drawnCards) {
+                    gameHorsesRace.getCardsDeck().removeCard(card);
+                }
+
+                System.out.println("Carrera activa cargada correctamente.");
+            } else {
+                System.out.println("No hay carrera activa en esta partida.");
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al cargar los datos de la partida: " + e.getMessage());
         }
     }
 

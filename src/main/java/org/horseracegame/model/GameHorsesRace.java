@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 
 import static org.horseracegame.model.deck.CardFace.KING;
 import static org.horseracegame.model.deck.CardFace.KNIGHT;
@@ -37,6 +38,23 @@ public class GameHorsesRace {
     private ArrayList<Card> drawnCards = new ArrayList<>();
     ConsoleView consoleView;
     private DBSaveData dbSaveData = DBSaveData.getInstance();
+
+
+
+    public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
+        // Crear el tablero con los caballos iniciales
+        this.board = new Board(horses, RACE_LENGTH);
+
+        // Colocar los caballos en las posiciones guardadas
+        for (int[] state : boardState) {
+            int horseIndex = state[0]; // Índice del caballo
+            int position = state[1];  // Posición del caballo en el tablero
+            board.getBoard()[horseIndex][position] = horses.get(horseIndex); // Actualiza la posición en el tablero
+        }
+
+        // Restaurar las cartas extraídas
+        this.drawnCards = new ArrayList<>(drawnCards);
+    }
 
 
     /**
