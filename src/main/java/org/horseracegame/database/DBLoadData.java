@@ -49,7 +49,7 @@ public class DBLoadData {
 
                 if (amountBet > 0 && cardCodeBet != null) {
                     Card betCard = Card.fromSuitOnly(cardCodeBet);
-                    player.setBet(new Bet(amountBet, betCard), amountBet);
+                    player.setBet(new Bet(amountBet, betCard));
                 }
                 playerManager.addPlayer(player);
             }
