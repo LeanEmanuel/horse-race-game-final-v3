@@ -1,5 +1,7 @@
 package org.horseracegame.model.deck;
 
+import java.util.Objects;
+
 /**
  * Class abstract that represent a card in a card game.
  * <p> This class run like a base of the subclass NumberedCard y FacedCard, that extend his funcionality to represent
@@ -68,6 +70,24 @@ public abstract class Card {
         CardSuit suit = CardSuit.valueOf(suitString);
         return new FacedCard(CardFace.KNIGHT, suit);
     }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Card card = (Card) obj;
+        return Objects.equals(getCardCode(), card.getCardCode()) &&
+                suit == card.suit;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getCardCode(), suit);
+    }
+
+
+
 
     /**
      * Returns a String with a Card description.

@@ -115,10 +115,6 @@ public class LoadGameController {
                 gameHorsesRace.setCurrentTurn(dbLoadData.loadCurrentTurn(gameId));
                 gameHorsesRace.setLastDrawnCard(dbLoadData.loadLastDrawnCard(gameId));
 
-                // Quitar las cartas extraídas del mazo
-                for (Card card : drawnCards) {
-                    gameHorsesRace.getCardsDeck().removeCard(card);
-                }
             }
             return true;
         } catch (SQLException e) {

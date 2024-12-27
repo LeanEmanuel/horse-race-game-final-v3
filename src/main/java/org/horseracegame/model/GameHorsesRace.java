@@ -44,16 +44,21 @@ public class GameHorsesRace {
 
     public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
 
-        // Inicializar la lista de caballos
-        this.cardsKnight = horses;
 
         //Crear el tablero con los caballos iniciales
         this.board = new Board(horses, RACE_LENGTH, false);
 
         //Inicializar el mazo y quitar las cartas extraídas
         this.cardsDeck = new CardsDeck();
+        modifyDeck();
+
         for (Card card : drawnCards) {
-            this.cardsDeck.removeCard(card);
+            if (this.cardsDeck.contains(card)) {
+                this.cardsDeck.removeCard(card);
+                System.out.println("Removed card: " + card.getCardCode());
+            } else {
+                System.out.println("Card not found in deck: " + card.getCardCode());
+            }
         }
         //Restaurar las cartas extraídas
         this.drawnCards = new ArrayList<>(drawnCards);
@@ -64,7 +69,6 @@ public class GameHorsesRace {
             int position = state[1];
             board.getBoard()[horseIndex][position] = horses.get(horseIndex);
         }
-
 
     }
 

@@ -128,11 +128,9 @@ public class RaceController {
 
                 if (pane != null) {
                     pane.getChildren().clear();
-                    if (col == 0) {
-                        Card card = boardArray[row][col];
-                        if (card != null) {
-                            addCardToPane(card, pane);
-                        }
+                    Card card = boardArray[row][col];
+                    if (card != null) {
+                        addCardToPane(card, pane); // Coloca la carta en su posición actual
                     }
                 }
             }
@@ -227,8 +225,7 @@ public class RaceController {
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
-            // TODO Guardar la carta sacada y estado tablero
-            dbSaveData.saveCardAndBoardState(gameHorsesRace);
+
 
             //Update displayed card
             currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));
@@ -240,6 +237,9 @@ public class RaceController {
 
             //Refresh the board
             initializeBoardView();
+
+            // TODO Guardar la carta sacada y estado tablero
+            dbSaveData.saveCardAndBoardState(gameHorsesRace);
 
             //Check for a winner
             Card winner = gameHorsesRace.getWinner();
