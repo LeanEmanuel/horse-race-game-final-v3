@@ -12,6 +12,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.horseracegame.database.DBSaveData;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.player.Player;
@@ -50,9 +51,6 @@ public class FinishRaceController {
      */
     public void initView(PlayerManager playerManager, Card winnerCard) {
         initData(playerManager, winnerCard);
-
-        // TODO Guardar la info de jugadores que se quedan fuera de la partida y eliminar sacadas cartas de la bbdd
-
         initUI();
     }
 
@@ -255,6 +253,9 @@ public class FinishRaceController {
 
         // If the game is over, display the result message
         if (gameOver) {
+            // TODO Borra partida si se ha acabado el juego
+            // dbSaveData.deleteGame(playerManager);
+            
             String resultMessage = prepareGameOverResultMessage();
             Label gameOverResultLabel = new Label(resultMessage);
             gameOverResultLabel.getStyleClass().add("gameOverResultMessage");
