@@ -4,6 +4,7 @@ module org.horseracegame {
     requires java.json;
     requires jdk.jdi;
     requires java.sql;
+    requires java.desktop;
 
     opens org.horseracegame.controllers to javafx.fxml;
     exports org.horseracegame;

@@ -2,6 +2,7 @@ package org.horseracegame.model;
 
 
 
+import org.horseracegame.database.DBSaveData;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.player.Bet;
 import org.horseracegame.model.player.Bot;
@@ -32,6 +33,7 @@ public class PlayerManager {
     private final int MAX_PLAYERS = 6;
     private ArrayList<Player> players = new ArrayList<>(); // The active players for the game
     private int pot = 0; // The sum of all the players' bets in a given moment
+    private DBSaveData dbSaveData = DBSaveData.getInstance();
 
     /**
      * Gets the number of active players in the players list.
@@ -258,7 +260,6 @@ public class PlayerManager {
             if (player.getBankroll() < MIN_BET) {
                 removedPlayersNames.add(player.getUserName());
                 iterator.remove();
-                player.setActive(false);
             }
         }
 

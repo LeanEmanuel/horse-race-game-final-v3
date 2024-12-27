@@ -25,6 +25,7 @@ import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
+import org.horseracegame.model.player.Player;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -183,6 +184,15 @@ public class RaceController {
             if (winner != null) {
                 timeline.stop();
                 disableControlButtons();
+
+                playerManager.distributeBetsAfterRace(winner);
+
+                // TODO Reset y update global
+                dbSaveData.updateGameInactiveState(playerManager.getPot());
+                dbSaveData.resetDrawnDeck();
+                dbSaveData.eliminatePlayers(playerManager);
+                dbSaveData.updatePlayerAndBoard(playerManager, gameHorsesRace);
+
                 goToFinishRace(winner);
             }
         } catch (GameExceptions.DeckEmptyException e) {
@@ -191,7 +201,6 @@ public class RaceController {
             timeline.stop();
         }
     }
-
 
     /**
      * Displays an alert informing the user that the deck is empty and a new one is being prepared.
@@ -383,7 +392,6 @@ public class RaceController {
         return false;  // the horse is not in the first position
     }
 
-
     /**
      * Generates the narration for the horse's movement during a turn based on its direction
      * and position on the board.
@@ -471,7 +479,6 @@ public class RaceController {
         int index = random.nextInt(phrases.length);
         return new StringBuilder(phrases[index]);
     }
-
 
     /**
      * Navigates to the "Finish Race" view, displaying the results of the horse race.
