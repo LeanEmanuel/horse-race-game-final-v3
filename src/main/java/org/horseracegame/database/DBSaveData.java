@@ -365,4 +365,37 @@ public class DBSaveData {
         System.out.println("Database error: " + e.getMessage());
         e.printStackTrace();
     }
+
+
+    public void saveLastDrawnCard(int gameId, Card lastDrawnCard) {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement updateLastDrawnCard = connection.prepareStatement(
+                    "UPDATE game SET last_drawn_card = ? WHERE game_id = ?")) {
+
+                updateLastDrawnCard.setString(1, lastDrawnCard.getCardCode());
+                updateLastDrawnCard.setInt(2, CurrentGame.getInstance().getCurrentGameId());
+
+                updateLastDrawnCard.executeUpdate();
+            }
+
+            connection.commit();
+        } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
+            handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
+        }
+    }
 }

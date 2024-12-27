@@ -15,6 +15,7 @@ import org.horseracegame.database.DBLoadData;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
+import org.horseracegame.model.sessionmanager.CurrentGame;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -78,12 +79,16 @@ public class LoadGameController {
 
     private boolean getGameData() {
         String selectedGame = savedGamesComboBox.getValue();
+
         if (selectedGame == null || selectedGame.isEmpty()) {
             System.out.println("No se seleccionó ninguna partida");
             return false;
         }
 
+
         int gameId = Integer.parseInt(selectedGame.replace("Game ", ""));
+        CurrentGame.getInstance().setCurrentGameId(gameId);
+
         DBLoadData dbLoadData = new DBLoadData();
 
         try {

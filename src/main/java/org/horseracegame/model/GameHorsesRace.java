@@ -7,6 +7,7 @@ import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
 import org.horseracegame.model.deck.FacedCard;
+import org.horseracegame.model.sessionmanager.CurrentGame;
 import org.horseracegame.utils.JsonUtils;
 import org.horseracegame.utils.ConsoleView;
 
@@ -42,12 +43,20 @@ public class GameHorsesRace {
 
 
     public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
-        //Crear el tablero con los caballos iniciales
-        this.board = new Board(horses, RACE_LENGTH);
 
-        if (this.cardsDeck == null) {
-            this.cardsDeck = new CardsDeck();
+        // Inicializar la lista de caballos
+        this.cardsKnight = horses;
+
+        //Crear el tablero con los caballos iniciales
+        this.board = new Board(horses, RACE_LENGTH, false);
+
+        //Inicializar el mazo y quitar las cartas extraídas
+        this.cardsDeck = new CardsDeck();
+        for (Card card : drawnCards) {
+            this.cardsDeck.removeCard(card);
         }
+        //Restaurar las cartas extraídas
+        this.drawnCards = new ArrayList<>(drawnCards);
 
         //Colocar los caballos en las posiciones guardadas
         for (int[] state : boardState) {
@@ -56,8 +65,7 @@ public class GameHorsesRace {
             board.getBoard()[horseIndex][position] = horses.get(horseIndex);
         }
 
-        //Restaurar las cartas extraídas
-        this.drawnCards = new ArrayList<>(drawnCards);
+
     }
 
 
@@ -67,7 +75,7 @@ public class GameHorsesRace {
      * sets up the board for the game, and starts the first turn at 1.
      */
     public void getReady() {
-        board = new Board(cardsKnight, RACE_LENGTH);
+        board = new Board(cardsKnight, RACE_LENGTH, true);
         currentTurn = 0;
         isActive = true;
     }
@@ -112,6 +120,10 @@ public class GameHorsesRace {
 
         try{
             lastDrawnCard = drawCard();
+
+            //Guarda en la BBDD la ultima carta
+            dbSaveData.saveLastDrawnCard(CurrentGame.getInstance().getCurrentGameId(), lastDrawnCard);
+
 
             //Guardar en JSON
             drawnCards.add(lastDrawnCard);

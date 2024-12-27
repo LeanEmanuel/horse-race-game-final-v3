@@ -24,10 +24,14 @@ public class Board {
      * @param horses The list of horses to place on the board.
      * @param trackLength The length of the track.
      */
-    public Board(ArrayList<Card> horses, int trackLength) {
+    public Board(ArrayList<Card> horses, int trackLength, boolean isNewRace) {
         this.trackLength = trackLength;
         this.board = new Card[horses.size()][trackLength];
-        initializeBoard(horses);
+
+        if(isNewRace){
+            initializeBoard(horses);
+        }
+
     }
 
 

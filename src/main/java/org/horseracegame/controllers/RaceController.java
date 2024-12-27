@@ -53,9 +53,9 @@ public class RaceController {
     private GridPane gridPane;
     @FXML
     private Pane pane_0_0, pane_0_1, pane_0_2, pane_0_3, pane_0_4, pane_0_5, pane_0_6, pane_0_7, pane_0_8,
-                pane_1_0, pane_1_1, pane_1_2, pane_1_3, pane_1_4, pane_1_5, pane_1_6, pane_1_7, pane_1_8,
-                pane_2_0, pane_2_1, pane_2_2, pane_2_3, pane_2_4, pane_2_5, pane_2_6, pane_2_7, pane_2_8,
-                pane_3_0, pane_3_1, pane_3_2, pane_3_3, pane_3_4, pane_3_5, pane_3_6, pane_3_7, pane_3_8;
+            pane_1_0, pane_1_1, pane_1_2, pane_1_3, pane_1_4, pane_1_5, pane_1_6, pane_1_7, pane_1_8,
+            pane_2_0, pane_2_1, pane_2_2, pane_2_3, pane_2_4, pane_2_5, pane_2_6, pane_2_7, pane_2_8,
+            pane_3_0, pane_3_1, pane_3_2, pane_3_3, pane_3_4, pane_3_5, pane_3_6, pane_3_7, pane_3_8;
 
     private Timeline timeline;
     private PlayerManager playerManager;
@@ -88,9 +88,30 @@ public class RaceController {
         playRace();
     }
 
+
     public void initView(PlayerManager playerManager, GameHorsesRace gameHorsesRace) {
-        // TODO Aquí os entran los datos de una partida cargada con una carrera a medias
+        this.playerManager = playerManager;
+        this.gameHorsesRace = gameHorsesRace;
+
+        //Configurar el tablero
+        board = gameHorsesRace.getBoard();
+        initializeLoadedBoardView();
+
+        //Configurar el turno
+        turnLabel.setText("Turno: " + gameHorsesRace.getCurrentTurn());
+
+        //Mostrar la ultima carta
+        if (gameHorsesRace.getLastDrawnCard() != null) {
+            currentCardImage.setImage(new Image(
+                    Objects.requireNonNull(getClass().getResource(gameHorsesRace.getLastDrawnCard().getImagePath())).toExternalForm()
+            ));
+        }
+
+        // Configurar el Timeline
+        setupTimeline();
+        enableControlButtons();
     }
+
 
     /**
      * Initializes the board view by placing horse cards in their starting positions.
@@ -107,20 +128,56 @@ public class RaceController {
 
                 if (pane != null) {
                     pane.getChildren().clear();
-                    Card card = boardArray[row][col];
-                    if (card != null) {
-                        ImageView cardImage = new ImageView(Objects.requireNonNull(getClass().getResource(card.getImagePath())).toExternalForm());
-                        cardImage.setFitHeight(90.0);
-                        cardImage.setFitWidth(56.0);
-
-                        // Vincula la posición X y Y para centrar la imagen
-                        cardImage.layoutXProperty().bind(pane.widthProperty().subtract(cardImage.fitWidthProperty()).divide(2));
-                        cardImage.layoutYProperty().bind(pane.heightProperty().subtract(cardImage.fitHeightProperty()).divide(2));
-                        pane.getChildren().add(cardImage);
+                    if (col == 0) {
+                        Card card = boardArray[row][col];
+                        if (card != null) {
+                            addCardToPane(card, pane);
+                        }
                     }
                 }
             }
         }
+    }
+
+
+    private void initializeLoadedBoardView() {
+        Card[][] boardArray = gameHorsesRace.getBoard().getBoard();
+
+        for (int row = 0; row < boardArray.length; row++) {
+            for (int col = 0; col < boardArray[row].length; col++) {
+                Pane pane = getPaneById(row, col);
+
+                if (pane != null) {
+                    pane.getChildren().clear();
+                    Card card = boardArray[row][col];
+                    if (card != null) {
+                        addCardToPane(card, pane);
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    /**
+     * Adds a card image to a specific pane.
+     *
+     * @param card The card to be displayed.
+     * @param pane The pane where the card will be added.
+     */
+    private void addCardToPane(Card card, Pane pane) {
+        ImageView cardImage = new ImageView(
+                Objects.requireNonNull(getClass().getResource(card.getImagePath())).toExternalForm()
+        );
+        cardImage.setFitHeight(90.0);
+        cardImage.setFitWidth(56.0);
+
+        // Center the card image in the pane
+        cardImage.layoutXProperty().bind(pane.widthProperty().subtract(cardImage.fitWidthProperty()).divide(2));
+        cardImage.layoutYProperty().bind(pane.heightProperty().subtract(cardImage.fitHeightProperty()).divide(2));
+
+        pane.getChildren().add(cardImage);
     }
 
 
@@ -138,6 +195,11 @@ public class RaceController {
         isPlaying = true;
     }
 
+
+    private void setupTimeline() {
+        this.timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> playTurn()));
+        this.timeline.setCycleCount(Timeline.INDEFINITE);
+    }
 
     /**
      * Simulates a single turn of the horse race. This method updates the game state and the user interface by:
@@ -296,6 +358,7 @@ public class RaceController {
         animationTimeline.setOnFinished(event -> targetImageView.setImage(null)); // Limpiar al finalizar
         animationTimeline.play();
     }
+
     /**
      * Handles the Skip button press event.
      * <p>
@@ -331,6 +394,12 @@ public class RaceController {
      */
     @FXML
     private void onPlayPauseButtonPressed() {
+
+        if (timeline == null) {
+            System.out.println("Timeline no inicializado.");
+            setupTimeline();
+        }
+
         if (timeline.getStatus() == Timeline.Status.RUNNING) {
             timeline.pause();
             playPauseButton.setText("Play");
