@@ -45,6 +45,10 @@ public class GameHorsesRace {
         //Crear el tablero con los caballos iniciales
         this.board = new Board(horses, RACE_LENGTH);
 
+        if (this.cardsDeck == null) {
+            this.cardsDeck = new CardsDeck();
+        }
+
         //Colocar los caballos en las posiciones guardadas
         for (int[] state : boardState) {
             int horseIndex = state[0];
@@ -307,10 +311,15 @@ public class GameHorsesRace {
         return lastDrawnCard;
     }
 
+    public void setLastDrawnCard(Card lastDrawnCard) {
+        this.lastDrawnCard = lastDrawnCard;
+    }
 
     public CardsDeck getCardsDeck() {
         return cardsDeck;
     }
+
+
 }
 
 

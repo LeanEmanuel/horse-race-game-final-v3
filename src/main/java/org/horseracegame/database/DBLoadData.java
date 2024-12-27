@@ -48,7 +48,7 @@ public class DBLoadData {
                         : new Bot(playerName, bankroll);
 
                 if (amountBet > 0 && cardCodeBet != null) {
-                    Card betCard = Card.fromCardCode(cardCodeBet);
+                    Card betCard = Card.fromSuitOnly(cardCodeBet);
                     player.setBet(new Bet(amountBet, betCard), amountBet);
                 }
                 playerManager.addPlayer(player);
@@ -123,6 +123,17 @@ public class DBLoadData {
         return horses;
     }
 
+    public int loadCurrentTurn(int gameId) throws SQLException {
+        String query = "SELECT current_turn FROM game WHERE game_id = ?";
+        try (PreparedStatement ps = dbConnection.openConnection().prepareStatement(query)) {
+            ps.setInt(1, gameId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("current_turn"); // Devuelve el turno actual
+            }
+        }
+        throw new SQLException("No se encontró el turno actual para game_id: " + gameId);
+    }
 
     public ArrayList<Card> loadDrawnCards(int gameId) throws SQLException {
         Connection connection = dbConnection.openConnection();
@@ -142,6 +153,21 @@ public class DBLoadData {
         return drawnCards;
     }
 
+
+    public Card loadLastDrawnCard(int gameId) throws SQLException {
+        String query = "SELECT last_drawn_card FROM game WHERE game_id = ?";
+        try (PreparedStatement ps = dbConnection.openConnection().prepareStatement(query)) {
+            ps.setInt(1, gameId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                String cardCode = rs.getString("last_drawn_card");
+                if (cardCode != null && !cardCode.isEmpty()) {
+                    return Card.fromCardCode(cardCode);
+                }
+            }
+        }
+        throw new SQLException("No se encontró la última carta sacada para game_id: " + gameId);
+    }
 
     public List<String> getAvailableGames() {
         Connection connection = dbConnection.openConnection();

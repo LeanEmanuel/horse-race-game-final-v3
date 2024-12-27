@@ -59,6 +59,16 @@ public abstract class Card {
         return new FacedCard(face, suit);
     }
 
+
+    public static Card fromSuitOnly(String suitString) {
+        if (suitString == null || suitString.isEmpty()) {
+            throw new IllegalArgumentException("Invalid card suit: " + suitString);
+        }
+
+        CardSuit suit = CardSuit.valueOf(suitString);
+        return new FacedCard(CardFace.KNIGHT, suit);
+    }
+
     /**
      * Returns a String with a Card description.
      * Examples: 4 of CUPS - KNIGHT of GOLD - 2 of SWORDS

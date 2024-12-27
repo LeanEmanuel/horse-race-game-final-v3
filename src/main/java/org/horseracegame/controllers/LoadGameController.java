@@ -106,6 +106,10 @@ public class LoadGameController {
                 // Restaura estado del juego
                 gameHorsesRace.restoreState(boardState, drawnCards, horses);
 
+                // Restaurar turno y última carta sacada
+                gameHorsesRace.setCurrentTurn(dbLoadData.loadCurrentTurn(gameId));
+                gameHorsesRace.setLastDrawnCard(dbLoadData.loadLastDrawnCard(gameId));
+
                 // Quitar las cartas extraídas del mazo
                 for (Card card : drawnCards) {
                     gameHorsesRace.getCardsDeck().removeCard(card);
