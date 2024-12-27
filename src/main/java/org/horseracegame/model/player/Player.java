@@ -1,5 +1,6 @@
 package org.horseracegame.model.player;
 
+import java.util.HashMap;
 import java.util.List;
 
 public abstract class Player implements Comparable<Player> {

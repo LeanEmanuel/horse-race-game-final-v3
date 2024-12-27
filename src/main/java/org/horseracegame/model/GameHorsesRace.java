@@ -99,9 +99,8 @@ public class GameHorsesRace {
             } catch (IOException e) {
                 consoleView.displayError(e.getMessage());
             }
-            boolean directionMove = moveHorse(lastDrawnCard);
             currentTurn++;
-            return directionMove;
+            return moveHorse(lastDrawnCard);
         }catch (GameExceptions.DeckEmptyException e){
             // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
             dbSaveData.resetDrawnDeck();
@@ -275,6 +274,9 @@ public class GameHorsesRace {
         return currentTurn;
     }
 
+    public void setCurrentTurn(int currentTurn) {
+        this.currentTurn = currentTurn;
+    }
 
     /**
      * Gets the card that has been draw in the current turn.

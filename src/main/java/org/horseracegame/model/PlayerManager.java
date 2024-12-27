@@ -33,6 +33,7 @@ public class PlayerManager {
     private final int MAX_PLAYERS = 6;
     private ArrayList<Player> players = new ArrayList<>(); // The active players for the game
     private int pot = 0; // The sum of all the players' bets in a given moment
+    private HashMap<String, Integer> playerEarnings;
     private DBSaveData dbSaveData = DBSaveData.getInstance();
 
     /**

@@ -32,6 +32,7 @@ public class FinishRaceController {
     private Card winnerCard;
     private HashMap<String, Integer> playerEarnings;
     private ArrayList<String> lostPlayers;
+    private DBSaveData dbSaveData = DBSaveData.getInstance();
 
     @FXML
     private Label title;
@@ -49,8 +50,8 @@ public class FinishRaceController {
      * @param playerManager The player manager which holds the game state and player information.
      * @param winnerCard The card that represents the winning horse in the race.
      */
-    public void initView(PlayerManager playerManager, Card winnerCard) {
-        initData(playerManager, winnerCard);
+    public void initView(PlayerManager playerManager, Card winnerCard, HashMap<String, Integer> playerEarnings) {
+        initData(playerManager, winnerCard, playerEarnings);
         initUI();
     }
 
@@ -61,10 +62,10 @@ public class FinishRaceController {
      * @param playerManager The player manager which holds the game state and player information.
      * @param winnerCard The card that represents the winning horse in the race.
      */
-    private void initData(PlayerManager playerManager, Card winnerCard) {
+    private void initData(PlayerManager playerManager, Card winnerCard, HashMap<String, Integer> playerEarnings) {
         this.playerManager = playerManager;
         this.winnerCard = winnerCard;
-        this.playerEarnings = this.playerManager.distributeBetsAfterRace(this.winnerCard);
+        this.playerEarnings = playerEarnings;
         this.lostPlayers = this.playerManager.removeLosers();
     }
 
@@ -254,7 +255,7 @@ public class FinishRaceController {
         // If the game is over, display the result message
         if (gameOver) {
             // TODO Borra partida si se ha acabado el juego
-            // dbSaveData.deleteGame(playerManager);
+            dbSaveData.deleteEndedGame();
             
             String resultMessage = prepareGameOverResultMessage();
             Label gameOverResultLabel = new Label(resultMessage);

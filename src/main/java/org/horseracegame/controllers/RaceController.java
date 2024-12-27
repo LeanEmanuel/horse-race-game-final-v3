@@ -63,6 +63,7 @@ public class RaceController {
     private Board board;
     private boolean movesForward;
     private boolean isPlaying = true; //Estado del botón Play/Pause
+    HashMap<String, Integer> playerEarnings;
     private DBSaveData dbSaveData = DBSaveData.getInstance();
 
 
@@ -181,11 +182,12 @@ public class RaceController {
 
             //Check for a winner
             Card winner = gameHorsesRace.getWinner();
+
             if (winner != null) {
                 timeline.stop();
                 disableControlButtons();
 
-                playerManager.distributeBetsAfterRace(winner);
+                playerEarnings = playerManager.distributeBetsAfterRace(winner);
 
                 // TODO Reset y update global
                 dbSaveData.updateGameInactiveState(playerManager.getPot());
@@ -503,7 +505,7 @@ public class RaceController {
         // set the controller
         FinishRaceController finishRaceController = finishRaceLoader.getController();
         // pass the data the controller will use
-        finishRaceController.initView(playerManager, winnerCard);
+        finishRaceController.initView(playerManager, winnerCard, playerEarnings);
         // get the current stage
         Stage stage = (Stage) turnLabel.getScene().getWindow();
         // Create the Player Creation scene and adds CSS

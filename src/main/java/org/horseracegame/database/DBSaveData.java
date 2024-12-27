@@ -62,7 +62,7 @@ public class DBSaveData {
                     Player player = playerManager.getIndexPlayer(i);
 
                     insertPlayer.setInt(1, gameId);
-                    insertPlayer.setInt(2, i + 1);
+                    insertPlayer.setInt(2, i);
                     insertPlayer.setString(3, player.getUserName());
                     insertPlayer.setInt(4, GameDefaults.DEFAULT_BET_AMOUNT);
                     insertPlayer.setString(5, GameDefaults.DEFAULT_CARD_CODE);
@@ -253,14 +253,14 @@ public class DBSaveData {
             connection.setAutoCommit(false);
 
             try (PreparedStatement updatePlayer = connection.prepareStatement(
-                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND active = true")) {
+                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND active = 1")) {
 
                 for (Player player : playerManager.getPlayers()) {
                     if (player.getActive()) {
                         updatePlayer.setInt(1, GameDefaults.DEFAULT_BET_AMOUNT);
                         updatePlayer.setString(2, GameDefaults.DEFAULT_CARD_CODE);
-                        updatePlayer.setInt(3, CurrentGame.getInstance().getCurrentGameId());
-                        updatePlayer.setInt(4, player.getBankroll());
+                        updatePlayer.setInt(3, player.getBankroll());
+                        updatePlayer.setInt(4, CurrentGame.getInstance().getCurrentGameId()); //TODO comprobar que se actualizan los datos de los players al terminar la carrera
 
                         updatePlayer.addBatch();
                     }
@@ -358,6 +358,35 @@ public class DBSaveData {
             if (connection != null) {
                 dbInstance.closeConnection();
             }
+        }
+    }
+
+    public void deleteEndedGame() {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement deleteGame = connection.prepareStatement(
+                    "DELETE FROM game WHERE game_id = ?")) {
+
+                deleteGame.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+
+                deleteGame.executeUpdate();
+            }
+
+            connection.commit();
+        } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
+            handleSQLException(e);
+        } finally {
+            dbInstance.closeConnection();
         }
     }
 
