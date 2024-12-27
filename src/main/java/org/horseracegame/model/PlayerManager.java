@@ -126,6 +126,11 @@ public class PlayerManager {
         return pot;
     }
 
+
+    public void setPot(int pot) {
+        this.pot = pot;
+    }
+
     /**
      * Creates a new arraylist of players.
      *
@@ -325,4 +330,5 @@ public class PlayerManager {
                 ",\n players=" + players +
                 '}';
     }
+
 }

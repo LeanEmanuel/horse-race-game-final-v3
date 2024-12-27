@@ -42,17 +42,17 @@ public class GameHorsesRace {
 
 
     public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
-        // Crear el tablero con los caballos iniciales
+        //Crear el tablero con los caballos iniciales
         this.board = new Board(horses, RACE_LENGTH);
 
-        // Colocar los caballos en las posiciones guardadas
+        //Colocar los caballos en las posiciones guardadas
         for (int[] state : boardState) {
-            int horseIndex = state[0]; // Índice del caballo
-            int position = state[1];  // Posición del caballo en el tablero
-            board.getBoard()[horseIndex][position] = horses.get(horseIndex); // Actualiza la posición en el tablero
+            int horseIndex = state[0];
+            int position = state[1];
+            board.getBoard()[horseIndex][position] = horses.get(horseIndex);
         }
 
-        // Restaurar las cartas extraídas
+        //Restaurar las cartas extraídas
         this.drawnCards = new ArrayList<>(drawnCards);
     }
 
@@ -291,6 +291,10 @@ public class GameHorsesRace {
      */
     public int getCurrentTurn() {
         return currentTurn;
+    }
+
+    public void setCurrentTurn(int currentTurn){
+        this.currentTurn = currentTurn;
     }
 
 

@@ -1,7 +1,11 @@
 package org.horseracegame.database;
 
+import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.PlayerManager;
 import org.horseracegame.model.deck.Card;
+import org.horseracegame.model.deck.CardFace;
+import org.horseracegame.model.deck.CardSuit;
+import org.horseracegame.model.deck.FacedCard;
 import org.horseracegame.model.player.Bet;
 import org.horseracegame.model.player.Bot;
 import org.horseracegame.model.player.Human;
@@ -69,6 +73,27 @@ public class DBLoadData {
         throw new SQLException("No se pudo recuperar el pot de la partida.");
     }
 
+    public GameHorsesRace loadGameState(int gameId) {
+        Connection connection = dbConnection.openConnection();
+        GameHorsesRace gameHorsesRace = new GameHorsesRace();
+
+        String query = "SELECT current_turn, is_race_active FROM game WHERE game_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(query)) {
+            ps.setInt(1, gameId);
+            ResultSet result = ps.executeQuery();
+
+            if (result.next()) {
+                gameHorsesRace.setCurrentTurn(result.getInt("current_turn"));
+                gameHorsesRace.setActive(result.getBoolean("is_race_active"));
+            } else {
+                throw new SQLException("No se encontró el estado del juego para el game_id: " + gameId);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return gameHorsesRace;
+    }
 
     public List<int[]> loadGameBoard(int gameId) throws SQLException {
         Connection connection = dbConnection.openConnection();
@@ -88,6 +113,34 @@ public class DBLoadData {
         return boardState;
     }
 
+
+    public ArrayList<Card> loadHorses() {
+        ArrayList<Card> horses = new ArrayList<>();
+        horses.add(new FacedCard(CardFace.KNIGHT, CardSuit.SWORDS));
+        horses.add(new FacedCard(CardFace.KNIGHT, CardSuit.CUPS));
+        horses.add(new FacedCard(CardFace.KNIGHT, CardSuit.CLUBS));
+        horses.add(new FacedCard(CardFace.KNIGHT, CardSuit.GOLD));
+        return horses;
+    }
+
+
+    public ArrayList<Card> loadDrawnCards(int gameId) throws SQLException {
+        Connection connection = dbConnection.openConnection();
+        ArrayList<Card> drawnCards = new ArrayList<>();
+
+        String query = "SELECT card_code FROM drawncards WHERE game_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(query)) {
+            ps.setInt(1, gameId);
+            ResultSet result = ps.executeQuery();
+
+            while (result.next()) {
+                String cardCode = result.getString("card_code");
+                drawnCards.add(Card.fromCardCode(cardCode));
+            }
+        }
+
+        return drawnCards;
+    }
 
 
     public List<String> getAvailableGames() {
