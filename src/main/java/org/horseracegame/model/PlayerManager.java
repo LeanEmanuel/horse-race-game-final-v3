@@ -1,7 +1,6 @@
 package org.horseracegame.model;
 
 
-
 import org.horseracegame.database.DBSaveData;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.player.Bet;
@@ -149,16 +148,16 @@ public class PlayerManager {
     /**
      * Sets up the players for the game by creating human and bot players
      *
-     * @param humanNames A String array with the names of the human players
+     * @param humanNames   A String array with the names of the human players
      * @param numberOfBots The amount of bots to be created
      */
     public void setupPlayers(String[] humanNames, int numberOfBots) {
         int numberOfHumans = humanNames.length;
-        int totalPlayers = numberOfHumans+numberOfBots;
+        int totalPlayers = numberOfHumans + numberOfBots;
         int bots = 1;
 
         // Basic check of the amount of players
-        if (numberOfHumans<1 || totalPlayers>MAX_PLAYERS) {
+        if (numberOfHumans < 1 || totalPlayers > MAX_PLAYERS) {
             /*
             // Throw an exception once we studied exceptions
             throw new IllegalArgumentException("Invalid number of players: must have at least 1 human and not exceed max players.");
@@ -167,16 +166,26 @@ public class PlayerManager {
         }
 
         // Create players
-        for (int i=0; i<totalPlayers; i++) {
-            if (i<numberOfHumans) { // if there are still Human Players to create:
+        for (int i = 0; i < totalPlayers; i++) {
+            if (i < numberOfHumans) { // if there are still Human Players to create:
                 String humanName = humanNames[i];
                 players.add(new Human(StringManagement.capitalizeFirstLetter(humanName), INITIAL_BANKROLL));
             } else { // Otherwise create a Bot
-                players.add(new Bot("Bot "+bots, INITIAL_BANKROLL));
+                players.add(new Bot("Bot " + bots, INITIAL_BANKROLL));
                 bots++;
             }
         }
     }
+
+
+    public void addPlayer(Player player) {
+        if (players.size() < MAX_PLAYERS) {
+            players.add(player);
+        } else {
+            throw new IllegalStateException("Cannot add more players. Maximum player limit reached.");
+        }
+    }
+
 
     /**
      * Checks if the game is over based on the number and type of players remaining.
@@ -210,7 +219,7 @@ public class PlayerManager {
         if (totalWinningBetsAmount == 0) return playerEarnings;
 
         // Calculates each earning depending on each bet
-        for(Player player : players) {
+        for (Player player : players) {
             Card playerCard = player.getBet().getHorseBet();
             if (winner.getSuit().equals(playerCard.getSuit())) {
                 int playerBet = player.getBet().getBetAmount();
@@ -218,7 +227,7 @@ public class PlayerManager {
                 player.addToBankroll(winnings);
                 totalEarnings += winnings; // Accumulates the winnings
 
-                playerEarnings.put(player.getUserName(),winnings); // Stores the amount winnings for each player by its userName
+                playerEarnings.put(player.getUserName(), winnings); // Stores the amount winnings for each player by its userName
             }
         }
         pot -= totalEarnings; // Adjust the pot
@@ -235,7 +244,7 @@ public class PlayerManager {
         int totalBetsAmount = 0;
 
         // Calculates how many bets won
-        for(Player player : players) {
+        for (Player player : players) {
             Card playerCard = player.getBet().getHorseBet();
             if (winner.getSuit().equals(playerCard.getSuit())) {
                 totalBetsAmount += player.getBet().getBetAmount();
@@ -269,9 +278,9 @@ public class PlayerManager {
     /**
      * It sets the bet for the 'Human' player.
      *
-     * @param i Index of the 'Human' player in the list.
+     * @param i         Index of the 'Human' player in the list.
      * @param betAmount Bet amount established by the 'Human' player.
-     * @param betCard Card indicated by the 'Human' player (bet).
+     * @param betCard   Card indicated by the 'Human' player (bet).
      */
     public void indexHumanPlayerMakeBet(int i, int betAmount, Card betCard) {
         Player player = players.get(i);
@@ -282,12 +291,12 @@ public class PlayerManager {
     /**
      * It randomly sets the bet for the 'Bot' players.
      *
-     * @param i Index of the 'Bot' player in the list.
+     * @param i          Index of the 'Bot' player in the list.
      * @param betOptions List of cards option to bet for.
      */
     public void indexBotPlayerMakeBet(int i, ArrayList<Card> betOptions) {
         Player player = players.get(i);
-        ((Bot)player).makeBet(betOptions, this.MAX_BET, this.MIN_BET); // Randomly calculates the bets and options
+        ((Bot) player).makeBet(betOptions, this.MAX_BET, this.MIN_BET); // Randomly calculates the bets and options
         int betAmount = player.getBet().getBetAmount();
         pot += betAmount; // Increase the pot value
     }

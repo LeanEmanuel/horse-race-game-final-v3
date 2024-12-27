@@ -38,6 +38,27 @@ public abstract class Card {
      */
     public abstract String getCardCode();
 
+
+    public static Card fromCardCode(String cardCode){
+        String[] parts = cardCode.split("_");
+        if(parts.length != 2){
+            throw new IllegalArgumentException("Invalid card code: " + cardCode);
+
+        }
+        String value = parts[0];
+        String suitString  = parts[1];
+
+        if (value.matches("\\d+")){
+            int number = Integer.parseInt(value);
+            CardSuit suit = CardSuit.valueOf(suitString);
+            return new NumeredCard(number, suit);
+        }
+
+        CardFace face = CardFace.valueOf(value);
+        CardSuit suit = CardSuit.valueOf(suitString);
+        return new FacedCard(face, suit);
+    }
+
     /**
      * Returns a String with a Card description.
      * Examples: 4 of CUPS - KNIGHT of GOLD - 2 of SWORDS
