@@ -23,6 +23,19 @@ public class DBLoadData {
     private final DBConnection dbConnection = DBConnection.getInstance();
 
 
+    /**
+     * Loads the players for a specific game from the database.
+     * <p>
+     * This method retrieves all players associated with the specified game ID,
+     * including their position, name, bankroll, status (human or bot), activity status,
+     * and betting details. It initializes each player with the retrieved data and
+     * adds them to a {@code PlayerManager}.
+     * </p>
+     *
+     * @param gameId The ID of the game whose players need to be loaded.
+     * @return A {@code PlayerManager} containing all the players for the specified game.
+     * @throws SQLException If an error occurs while querying the database.
+     */
     public PlayerManager loadPlayers(int gameId) throws SQLException {
         PlayerManager playerManager = new PlayerManager();
         Connection connection = dbConnection.openConnection();
@@ -47,32 +60,66 @@ public class DBLoadData {
                         ? new Human(playerName, bankroll)
                         : new Bot(playerName, bankroll);
 
+                // Set the player's activity status
+                player.setActive(active);
+
+                // Set the player's bet if applicable
                 if (amountBet > 0 && cardCodeBet != null) {
                     Card betCard = Card.fromSuitOnly(cardCodeBet);
                     player.setBet(new Bet(amountBet, betCard));
                 }
-                playerManager.addPlayer(player);
+
+                // Añadir jugador en la posición específica de la lista
+                while (playerManager.getPlayers().size() <= position) {
+                    playerManager.getPlayers().add(null);
+                }
+                playerManager.getPlayers().set(position, player);
             }
         }
         return playerManager;
     }
 
 
+    /**
+     * Loads the pot value for a specific game from the database.
+     * <p>
+     * This method retrieves the pot amount associated with the specified game ID
+     * from the database. If the pot cannot be retrieved, a {@code SQLException} is thrown.
+     * </p>
+     *
+     * @param gameId The ID of the game whose pot value needs to be loaded.
+     * @return The pot value for the specified game.
+     * @throws SQLException If the pot cannot be retrieved or the game ID does not exist.
+     */
     public int loadPot(int gameId) throws SQLException {
         Connection connection = dbConnection.openConnection();
 
         String query = "SELECT pot FROM game WHERE game_id = ?";
         try (PreparedStatement ps = connection.prepareStatement(query)) {
             ps.setInt(1, gameId);
-            ResultSet rs = ps.executeQuery();
+            ResultSet result = ps.executeQuery();
 
-            if (rs.next()) {
-                return rs.getInt("pot");
+            if (result.next()) {
+                return result.getInt("pot");
             }
         }
-        throw new SQLException("No se pudo recuperar el pot de la partida.");
+        throw new SQLException("Failed to retrieve the pot for the game.");
     }
 
+
+    /**
+     * Loads the state of a specific game from the database.
+     * <p>
+     * This method retrieves the current turn and active state of the game
+     * associated with the specified game ID. It initializes and returns a
+     * {@code GameHorsesRace} instance with the retrieved data. If the game
+     * state cannot be found, a {@code SQLException} is thrown.
+     * </p>
+     *
+     * @param gameId The ID of the game whose state needs to be loaded.
+     * @return A {@code GameHorsesRace} instance representing the game's state.
+     * @throws RuntimeException If a database error occurs or the game state cannot be found.
+     */
     public GameHorsesRace loadGameState(int gameId) {
         Connection connection = dbConnection.openConnection();
         GameHorsesRace gameHorsesRace = new GameHorsesRace();
@@ -91,10 +138,23 @@ public class DBLoadData {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
         return gameHorsesRace;
     }
 
+
+    /**
+     * Loads the state of the game board for a specific game from the database.
+     * <p>
+     * This method retrieves the positions of all horses on the board associated
+     * with the specified game ID. It returns a list of integer arrays, where each
+     * array contains the horse's index and its current position.
+     * </p>
+     *
+     * @param gameId The ID of the game whose board state needs to be loaded.
+     * @return A list of integer arrays, where each array contains the horse index
+     * and its position on the board.
+     * @throws SQLException If an error occurs while querying the database.
+     */
     public List<int[]> loadGameBoard(int gameId) throws SQLException {
         Connection connection = dbConnection.openConnection();
         List<int[]> boardState = new ArrayList<>();
@@ -114,6 +174,16 @@ public class DBLoadData {
     }
 
 
+    /**
+     * Loads the predefined list of horse cards for the game.
+     * <p>
+     * This method creates and returns an {@code ArrayList} containing four {@code FacedCard}
+     * instances, each representing a knight card with a specific suit:
+     * SWORDS, CUPS, CLUBS, and GOLD.
+     * </p>
+     *
+     * @return An {@code ArrayList} of {@code Card} objects representing the horses.
+     */
     public ArrayList<Card> loadHorses() {
         ArrayList<Card> horses = new ArrayList<>();
         horses.add(new FacedCard(CardFace.KNIGHT, CardSuit.SWORDS));
@@ -123,18 +193,43 @@ public class DBLoadData {
         return horses;
     }
 
+
+    /**
+     * Loads the current turn of a specific game from the database.
+     * <p>
+     * This method retrieves the current turn value associated with the specified
+     * game ID. If the game ID is not found in the database, a {@code SQLException} is thrown.
+     * </p>
+     *
+     * @param gameId The ID of the game whose current turn needs to be loaded.
+     * @return The current turn of the specified game.
+     * @throws SQLException If the current turn cannot be retrieved or the game ID does not exist.
+     */
     public int loadCurrentTurn(int gameId) throws SQLException {
         String query = "SELECT current_turn FROM game WHERE game_id = ?";
         try (PreparedStatement ps = dbConnection.openConnection().prepareStatement(query)) {
             ps.setInt(1, gameId);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("current_turn"); // Devuelve el turno actual
+            ResultSet result = ps.executeQuery();
+            if (result.next()) {
+                return result.getInt("current_turn");
             }
         }
         throw new SQLException("No se encontró el turno actual para game_id: " + gameId);
     }
 
+
+    /**
+     * Loads the list of drawn cards for a specific game from the database.
+     * <p>
+     * This method retrieves all the cards that have already been drawn in the game
+     * associated with the specified game ID. Each card is reconstructed using its
+     * card code from the database.
+     * </p>
+     *
+     * @param gameId The ID of the game whose drawn cards need to be loaded.
+     * @return An {@code ArrayList} of {@code Card} objects representing the drawn cards.
+     * @throws SQLException If an error occurs while querying the database.
+     */
     public ArrayList<Card> loadDrawnCards(int gameId) throws SQLException {
         Connection connection = dbConnection.openConnection();
         ArrayList<Card> drawnCards = new ArrayList<>();
@@ -149,11 +244,23 @@ public class DBLoadData {
                 drawnCards.add(Card.fromCardCode(cardCode));
             }
         }
-
         return drawnCards;
     }
 
 
+    /**
+     * Loads the last drawn card for a specific game from the database.
+     * <p>
+     * This method retrieves the card code of the last drawn card for the game
+     * associated with the specified game ID. If the card code is found, it is
+     * used to reconstruct the {@code Card} object. If no card is found or the
+     * card code is invalid, a {@code SQLException} is thrown.
+     * </p>
+     *
+     * @param gameId The ID of the game whose last drawn card needs to be loaded.
+     * @return A {@code Card} object representing the last drawn card.
+     * @throws SQLException If the last drawn card cannot be retrieved or the game ID does not exist.
+     */
     public Card loadLastDrawnCard(int gameId) throws SQLException {
         String query = "SELECT last_drawn_card FROM game WHERE game_id = ?";
         try (PreparedStatement ps = dbConnection.openConnection().prepareStatement(query)) {
@@ -166,9 +273,21 @@ public class DBLoadData {
                 }
             }
         }
-        throw new SQLException("No se encontró la última carta sacada para game_id: " + gameId);
+        throw new SQLException("Last drawn card not found for game_id: " + gameId);
     }
 
+
+    /**
+     * Retrieves the list of available games from the database.
+     * <p>
+     * This method queries the database for all available game IDs and constructs
+     * a list of game identifiers in the format {@code "Game <gameId>"}. If an error
+     * occurs during the query, a {@code RuntimeException} is thrown.
+     * </p>
+     *
+     * @return A {@code List} of {@code String} objects, each representing an available game.
+     * @throws RuntimeException If a database error occurs while retrieving the game IDs.
+     */
     public List<String> getAvailableGames() {
         Connection connection = dbConnection.openConnection();
         List<String> games = new ArrayList<>();

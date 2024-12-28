@@ -41,9 +41,21 @@ public class GameHorsesRace {
     private DBSaveData dbSaveData = DBSaveData.getInstance();
 
 
-
+    /**
+     * Restores the game state from the provided data.
+     * <p>
+     * This method initializes the board, deck, and other components
+     * of the game based on the state retrieved from the database.
+     * It restores the positions of the horses, removes already drawn
+     * cards from the deck, and sets up the board accordingly.
+     * </p>
+     *
+     * @param boardState A list of arrays representing the horse positions on the board.
+     *                   Each array contains the horse index and its position.
+     * @param drawnCards A list of cards that have already been drawn in the game.
+     * @param horses     A list of cards representing the horses participating in the game.
+     */
     public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
-
 
         //Crear el tablero con los caballos iniciales
         this.board = new Board(horses, RACE_LENGTH, false);
@@ -69,7 +81,6 @@ public class GameHorsesRace {
             int position = state[1];
             board.getBoard()[horseIndex][position] = horses.get(horseIndex);
         }
-
     }
 
 
@@ -122,7 +133,7 @@ public class GameHorsesRace {
      */
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
 
-        try{
+        try {
             lastDrawnCard = drawCard();
 
             //Guarda en la BBDD la ultima carta
@@ -140,7 +151,7 @@ public class GameHorsesRace {
             boolean directionMove = moveHorse(lastDrawnCard);
             currentTurn++;
             return directionMove;
-        }catch (GameExceptions.DeckEmptyException e){
+        } catch (GameExceptions.DeckEmptyException e) {
             // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
             dbSaveData.resetDrawnDeck();
 
@@ -313,7 +324,7 @@ public class GameHorsesRace {
         return currentTurn;
     }
 
-    public void setCurrentTurn(int currentTurn){
+    public void setCurrentTurn(int currentTurn) {
         this.currentTurn = currentTurn;
     }
 
@@ -334,8 +345,6 @@ public class GameHorsesRace {
     public CardsDeck getCardsDeck() {
         return cardsDeck;
     }
-
-
 }
 
 

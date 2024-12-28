@@ -127,9 +127,16 @@ public class PlayerManager {
     }
 
 
+    /**
+     * Sets the pot value for the game.
+     * This method updates the total pot with the specified amount.
+     *
+     * @param pot The new pot value to be set.
+     */
     public void setPot(int pot) {
         this.pot = pot;
     }
+
 
     /**
      * Creates a new arraylist of players.
@@ -139,6 +146,7 @@ public class PlayerManager {
     public ArrayList<Player> getPlayers() {
         return new ArrayList<>(players);
     }
+
 
     /**
      * Retrieves the player at the specified index.
@@ -183,6 +191,16 @@ public class PlayerManager {
     }
 
 
+    /**
+     * Adds a player to the game.
+     * <p>
+     * This method adds a new player to the game if the maximum player limit
+     * has not been reached. Throws an exception if the limit is exceeded.
+     * </p>
+     *
+     * @param player The player to be added.
+     * @throws IllegalStateException if the maximum player limit is reached.
+     */
     public void addPlayer(Player player) {
         if (players.size() < MAX_PLAYERS) {
             players.add(player);
@@ -330,5 +348,4 @@ public class PlayerManager {
                 ",\n players=" + players +
                 '}';
     }
-
 }

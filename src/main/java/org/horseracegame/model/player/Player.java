@@ -39,7 +39,6 @@ public abstract class Player implements Comparable<Player> {
         return bankroll;
     }
 
-
     public void setBet(Bet bet) {
         this.bet = bet;
     }

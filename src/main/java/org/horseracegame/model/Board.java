@@ -21,17 +21,16 @@ public class Board {
     /**
      * Construct a Board with the specified horses and track length.
      *
-     * @param horses The list of horses to place on the board.
+     * @param horses      The list of horses to place on the board.
      * @param trackLength The length of the track.
      */
     public Board(ArrayList<Card> horses, int trackLength, boolean isNewRace) {
         this.trackLength = trackLength;
         this.board = new Card[horses.size()][trackLength];
 
-        if(isNewRace){
+        if (isNewRace) {
             initializeBoard(horses);
         }
-
     }
 
 
@@ -46,6 +45,7 @@ public class Board {
         }
     }
 
+
     /**
      * Retreats the horse in the specified row by moving it one position backward.
      *
@@ -56,7 +56,6 @@ public class Board {
         if (board[row][0] != null) {
             return;
         }
-
         for (int col = 1; col < trackLength; col++) {
             if (board[row][col] != null) {
                 board[row][col - 1] = board[row][col];
@@ -65,6 +64,7 @@ public class Board {
             }
         }
     }
+
 
     /**
      * Advances the horse in the specified row by moving it one position forward.
@@ -81,6 +81,7 @@ public class Board {
         }
     }
 
+
     /**
      * Check the state of the game to see if there is a winner.
      *
@@ -95,6 +96,18 @@ public class Board {
         return null;
     }
 
+
+    /**
+     * Retrieves the current position of a horse on the board.
+     * <p>
+     * This method checks the specified row in the board to find the column
+     * where the horse is currently located. If the horse is not found, it
+     * returns the default position (0).
+     * </p>
+     *
+     * @param i The row index representing the horse.
+     * @return The column index of the horse's position, or {@code 0} if the horse is not found.
+     */
     public int getHorsePosition(int i) {
         for (int j = 0; j < board[i].length; j++) {
             if (board[i][j] != null) {
@@ -104,6 +117,19 @@ public class Board {
         return 0;
     }
 
+
+    /**
+     * Retrieves the position of a specific card on the board.
+     * <p>
+     * This method searches the board for the given card and returns its position
+     * as an array containing the row and column indices. If the card is not found,
+     * it returns {@code null}.
+     * </p>
+     *
+     * @param card The {@code Card} to locate on the board.
+     * @return An array with two integers: the row and column indices of the card's position,
+     *         or {@code null} if the card is not found.
+     */
     public int[] getCardPosition(Card card) {
         for (int row = 0; row < board.length; row++) {
             for (int col = 0; col < board[row].length; col++) {
@@ -114,6 +140,7 @@ public class Board {
         }
         return null; // Card not found
     }
+
 
     public int[] calculateNewPosition(Card card, boolean movesForward) {
         int[] currentPosition = getCardPosition(card);
@@ -126,6 +153,7 @@ public class Board {
         }
         return null; // Invalid calculation
     }
+
 
     /**
      * Gets the current state of the board
