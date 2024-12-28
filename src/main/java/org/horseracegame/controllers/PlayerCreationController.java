@@ -99,7 +99,7 @@ public class PlayerCreationController {
         String[] humanNames = names.toArray(new String[0]);
         playerManager.setupPlayers(humanNames,bots);
 
-        // TODO Guardar info básica de la partida y de sus jugadores
+        // Saves the basic info of the game and its players created
         dbSaveData.saveGameAndPlayers(playerManager);
 
         backToTitleWithNewData(event);
@@ -194,7 +194,6 @@ public class PlayerCreationController {
      * @return A string representing the player's configuration: PLAYER_DISABLED, PLAYER_IS_BOT, or the entered name.
      */
     private String getPlayer(HBox hBox) {
-
         // Access the three children inside the HBox
         CheckBox checkBox = (CheckBox) hBox.getChildren().get(0); // First child: CheckBox
         TextField textField = (TextField) hBox.getChildren().get(1); // Second child: TextField

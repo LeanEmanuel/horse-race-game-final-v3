@@ -113,7 +113,7 @@ public class CardsDeck {
         return drawnCard;
     }
 
-    //Méto-do que devuelve true si esta la carta en el Set
+    //Método que devuelve true si esta la carta en el Set
     public boolean contains(Card card) {
         return cardsDeck.contains(card);
     }

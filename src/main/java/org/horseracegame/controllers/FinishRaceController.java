@@ -255,7 +255,7 @@ public class FinishRaceController {
 
         // If the game is over, display the result message
         if (gameOver) {
-            // TODO Borra partida si se ha acabado el juego
+            // Completly deletes the game if it has been ended
             dbSaveData.deleteEndedGame();
             
             String resultMessage = prepareGameOverResultMessage();

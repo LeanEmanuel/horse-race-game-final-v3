@@ -36,7 +36,6 @@ public class LoadGameController {
     @FXML
     public Button loadGameButton, backGameButton;
 
-
     /**
      * Initializes the "Load Game" controller.
      * <p>
@@ -53,7 +52,6 @@ public class LoadGameController {
         initData();
     }
 
-
     /**
      * Prepares the "Load Game" view for user interaction.
      * <p>
@@ -65,7 +63,6 @@ public class LoadGameController {
         initData();
         initUI();
     }
-
 
     /**
      * Loads available saved games from the database.
@@ -82,7 +79,6 @@ public class LoadGameController {
         savedGamesComboBox.getItems().addAll(availableGames);
     }
 
-
     /**
      * Initializes the UI components for the "Load Game" view.
      * <p>
@@ -97,7 +93,6 @@ public class LoadGameController {
         loadGameImage.setPreserveRatio(true);
         loadGameImage.setSmooth(true);
     }
-
 
     /**
      * Loads the selected game and navigates to the appropriate view.
@@ -121,7 +116,6 @@ public class LoadGameController {
             backToTitleWithLoadedData(event);
         }
     }
-
 
     /**
      * Retrieves and restores the data for the selected game from the database.
@@ -149,7 +143,7 @@ public class LoadGameController {
         DBLoadData dbLoadData = new DBLoadData();
 
         try {
-            //cargar estado de la partida
+            // Load the game state
             gameHorsesRace = dbLoadData.loadGameState(gameId);
             System.out.println("carga de game horse race correcta");
 
@@ -157,22 +151,22 @@ public class LoadGameController {
 
             System.out.println("carga de players correcta " + playerManager.getPlayers());
 
-            //cargar el pote
+            // Load the pot
             int pot = dbLoadData.loadPot(gameId);
             playerManager.setPot(pot);
 
             if (gameHorsesRace.getActive()) {
-                // Cargar el tablero y cartas extraídas para carreras activas
+                // Load the board and drawn card from active games
                 List<int[]> boardState = dbLoadData.loadGameBoard(gameId);
                 ArrayList<Card> drawnCards = dbLoadData.loadDrawnCards(gameId);
 
-                //Crear la lista de caballos
+                // Creates the horse list
                 ArrayList<Card> horses = dbLoadData.loadHorses();
 
-                // Restaura estado del juego
+                // Restore the game state
                 gameHorsesRace.restoreState(boardState, drawnCards, horses);
 
-                // Restaurar turno y última carta sacada
+                // Restore the turn and the last drawn card
                 gameHorsesRace.setCurrentTurn(dbLoadData.loadCurrentTurn(gameId));
                 gameHorsesRace.setLastDrawnCard(dbLoadData.loadLastDrawnCard(gameId));
             }
@@ -183,6 +177,15 @@ public class LoadGameController {
         }
     }
 
+    /**
+     * Sets the {@code PlayerManager} for the controller.
+     * <p>
+     * This method assigns the provided {@code PlayerManager} instance to the controller,
+     * allowing it to manage and access the game's player data.
+     * </p>
+     *
+     * @param playerManager The {@code PlayerManager} to be assigned.
+     */
     public void setPlayerManager(PlayerManager playerManager) {
         this.playerManager = playerManager;
     }
@@ -258,17 +261,17 @@ public class LoadGameController {
             return;
         }
 
-        // Obtén el controlador del WelcomeView
+        // Obtains the controller from WelcomeView
         WelcomeController welcomeController = welcomeViewLoader.getController();
 
-        // Pasa el playerManager al controlador antes de inicializar la vista
+        // Pass the 'playerManager' to the controller before the view initialization
         if (playerManager != null) {
             welcomeController.initView(playerManager);
         } else {
             System.out.println("Error: PlayerManager no inicializado.");
         }
 
-        // Cambia la escena
+        // Changes the scene
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene welcomeViewScene = new Scene(welcomeViewRoot);
         welcomeViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());

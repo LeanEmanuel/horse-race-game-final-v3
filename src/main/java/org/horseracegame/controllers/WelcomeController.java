@@ -59,7 +59,7 @@ public class WelcomeController {
         this.playerManager = playerManager;
         this.isGameActive = isGameActive;
 
-        // TODO Inicializar base de datos y dejarla lista para la aplicación
+        // Initialize the Database and let it ready for its use
         initializeDatabase();
     }
 
@@ -200,6 +200,13 @@ public class WelcomeController {
         }
     }
 
+    /**
+     * Exits the application.
+     * <p>
+     * This method gracefully terminates the JavaFX application by calling {@code Platform.exit()},
+     * ensuring that all resources are properly released.
+     * </p>
+     */
     public void exitApp() {
         Platform.exit();
     }
@@ -221,13 +228,14 @@ public class WelcomeController {
     public void goToPlayerCreation(ActionEvent event) {
         // Load Player Creation view
         FXMLLoader playerCreationLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/PlayerCreationView.fxml"));
-
         BorderPane playerCreationRoot = null;
+
         try {
             playerCreationRoot = playerCreationLoader.load();
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
         // set the controller
         PlayerCreationController playerCreationController = playerCreationLoader.getController();
         // pass the data the controller will use
@@ -250,13 +258,16 @@ public class WelcomeController {
     public void goToBettingView(ActionEvent event) {
         FXMLLoader bettingViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/BettingView.fxml"));
         BorderPane bettingViewRoot = null;
+
         try {
             bettingViewRoot = bettingViewLoader.load();
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
         BettingController bettingController = bettingViewLoader.getController();
         bettingController.initView(playerManager);
+
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene bettingViewScene = new Scene(bettingViewRoot);
         bettingViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/bettingView-style.css")).toExternalForm());
@@ -264,14 +275,17 @@ public class WelcomeController {
         stage.show();
     }
 
+    // TODO
     public void goToLoadGame(ActionEvent event) {
         FXMLLoader loadGameViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/LoadGameView.fxml"));
         BorderPane loadGameViewRoot = null;
+
         try {
             loadGameViewRoot = loadGameViewLoader.load();
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
         LoadGameController loadGameController = loadGameViewLoader.getController();
         loadGameController.setPlayerManager(playerManager);
         loadGameController.initView();
@@ -311,7 +325,6 @@ public class WelcomeController {
                         
                         \uD83D\uDC34 Afterward, you'll return to the main screen, where you can view the ranking and decide if you'd like to play another race.""";
 
-
         Stage gameRulesStage = new Stage();
         gameRulesStage.initModality(Modality.APPLICATION_MODAL); // Disable the origin view
         gameRulesStage.setTitle("Game Rules");
@@ -330,8 +343,6 @@ public class WelcomeController {
         StackPane stackPane = new StackPane();
         stackPane.getStyleClass().add("gameRulesVBoxBackground");
         stackPane.getChildren().add(gameRulesVBox);
-
-
 
         Scene scene = new Scene(stackPane, 600, 430);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());

@@ -66,7 +66,6 @@ public class RaceController {
     HashMap<String, Integer> playerEarnings;
     private DBSaveData dbSaveData = DBSaveData.getInstance();
 
-
     /**
      * Sets the player model data for use in the view.
      *
@@ -83,13 +82,23 @@ public class RaceController {
         initializeBoardView();
         enableControlButtons();
 
-        // TODO Guardar estado de la partida y las apuestas
+        // Saves the game state and its bets made
         dbSaveData.saveGameStateAndBets(gameHorsesRace.getActive(), playerManager);
 
         playRace();
     }
 
-
+    /**
+     * Initializes the view with the game state and player data.
+     * <p>
+     * This method sets up the game board, turn label, last drawn card image, and control buttons
+     * based on the provided {@code PlayerManager} and {@code GameHorsesRace} instances. It also
+     * configures the timeline for managing game turns.
+     * </p>
+     *
+     * @param playerManager The {@code PlayerManager} containing the game's player data.
+     * @param gameHorsesRace The {@code GameHorsesRace} containing the current game state.
+     */
     public void initView(PlayerManager playerManager, GameHorsesRace gameHorsesRace) {
         this.playerManager = playerManager;
         this.gameHorsesRace = gameHorsesRace;
@@ -112,7 +121,6 @@ public class RaceController {
         setupTimeline();
         enableControlButtons();
     }
-
 
     /**
      * Initializes the board view by placing horse cards in their starting positions.
@@ -138,7 +146,14 @@ public class RaceController {
         }
     }
 
-
+    /**
+     * Initializes the visual representation of the loaded game board.
+     * <p>
+     * This method updates the board view by iterating through the board's 2D array of cards
+     * and assigning the appropriate cards to their corresponding panes. If a pane contains
+     * a card, it is visually represented; otherwise, the pane is cleared.
+     * </p>
+     */
     private void initializeLoadedBoardView() {
         Card[][] boardArray = gameHorsesRace.getBoard().getBoard();
 
@@ -156,8 +171,6 @@ public class RaceController {
             }
         }
     }
-
-
 
     /**
      * Adds a card image to a specific pane.
@@ -179,7 +192,6 @@ public class RaceController {
         pane.getChildren().add(cardImage);
     }
 
-
     /**
      * Starts the horse race by initializing a timeline that calls the {@code playTurn()} method
      * every 2 seconds, simulating the progression of the game.
@@ -194,7 +206,13 @@ public class RaceController {
         isPlaying = true;
     }
 
-
+    /**
+     * Configures the timeline for the game turns.
+     * <p>
+     * This method initializes the {@code Timeline} object to trigger the {@code playTurn}
+     * method at regular intervals of 1 second. The timeline is set to run indefinitely.
+     * </p>
+     */
     private void setupTimeline() {
         this.timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> playTurn()));
         this.timeline.setCycleCount(Timeline.INDEFINITE);
@@ -226,8 +244,6 @@ public class RaceController {
             Card drawnCard = gameHorsesRace.getLastDrawnCard();
             playAnimation(movesForward);
 
-
-
             //Update displayed card
             currentCardImage.setImage(new Image(Objects.requireNonNull(getClass().getResource(drawnCard.getImagePath())).toExternalForm()));
 
@@ -239,7 +255,7 @@ public class RaceController {
             //Refresh the board
             initializeBoardView();
 
-            // TODO Guardar la carta sacada y estado tablero
+            // Saves the last card drawn to the database and its board state (Tables: drawncards, gameboard)
             dbSaveData.saveCardAndBoardState(gameHorsesRace);
 
             //Check for a winner
@@ -249,9 +265,10 @@ public class RaceController {
                 timeline.stop();
                 disableControlButtons();
 
+                // Stores the earnings and distributes them
                 playerEarnings = playerManager.distributeBetsAfterRace(winner);
 
-                // TODO Reset y update global
+                // Global reset and update for all the fields
                 dbSaveData.updateGameInactiveState(playerManager.getPot());
                 dbSaveData.resetDrawnDeck();
                 dbSaveData.eliminatePlayers(playerManager);
@@ -491,7 +508,6 @@ public class RaceController {
         return narration;
     }
 
-
     /**
      * Generates a random narration for a horse's forward movement.
      * <p>
@@ -514,7 +530,15 @@ public class RaceController {
         return new StringBuilder(phrases[index]);
     }
 
-
+    /**
+     * Generates a random message for when a horse tries to move backward from the first position.
+     * <p>
+     * This method returns a {@code StringBuilder} containing a randomly selected phrase that
+     * describes the inability of a horse to move backward from the starting position.
+     * </p>
+     *
+     * @return A {@code StringBuilder} with the selected message.
+     */
     private StringBuilder backwardsFromFirstPosition() {
         String[] phrases = {
                 "The horse is at the starting line and cannot move backward.",
@@ -527,7 +551,6 @@ public class RaceController {
         int index = random.nextInt(phrases.length);
         return new StringBuilder(phrases[index]);
     }
-
 
     /**
      * Generates a random narration for a horse's attempt to move backward from the first position.
@@ -585,6 +608,16 @@ public class RaceController {
         stage.show();
     }
 
+    /**
+     * Navigates back to the "Welcome View."
+     * <p>
+     * This method transitions the application to the WelcomeView.fxml view. It initializes
+     * the new controller with a fresh instance of {@code PlayerManager}, effectively resetting
+     * the game state. The current stage is updated to display the Welcome View scene.
+     * </p>
+     *
+     * @param event The {@code ActionEvent} triggered by the UI element to navigate back to the Welcome View.
+     */
     public void backToWelcomeView(ActionEvent event) {
         FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
         BorderPane welcomeViewRoot = null;

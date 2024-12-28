@@ -132,15 +132,13 @@ public class GameHorsesRace {
      * and increments the turn counter.
      */
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
-
         try {
             lastDrawnCard = drawCard();
 
-            //Guarda en la BBDD la ultima carta
-            dbSaveData.saveLastDrawnCard(CurrentGame.getInstance().getCurrentGameId(), lastDrawnCard);
+            // Save the last drawn card linked to its game_id in the database (Table: game)
+            dbSaveData.saveLastDrawnCard(lastDrawnCard);
 
-
-            //Guardar en JSON
+            // Saves it in the JSON file
             drawnCards.add(lastDrawnCard);
 
             try {
@@ -148,19 +146,15 @@ public class GameHorsesRace {
             } catch (IOException e) {
                 consoleView.displayError(e.getMessage());
             }
-            boolean directionMove = moveHorse(lastDrawnCard);
             currentTurn++;
-            return directionMove;
+            return moveHorse(lastDrawnCard);
         } catch (GameExceptions.DeckEmptyException e) {
-            // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
+            // Deletes the drawn cards in the database and prepares a new CardDeck
             dbSaveData.resetDrawnDeck();
-
             prepareDeck();
-            currentTurn++;
 
             throw e;
         }
-
     }
 
 

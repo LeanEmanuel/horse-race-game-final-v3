@@ -17,7 +17,6 @@ public class Board {
     private Card[][] board;
     private int trackLength;
 
-
     /**
      * Construct a Board with the specified horses and track length.
      *
@@ -33,7 +32,6 @@ public class Board {
         }
     }
 
-
     /**
      * Initializes the board by placing the horses at the starting position.
      *
@@ -44,7 +42,6 @@ public class Board {
             board[i][0] = horses.get(i);
         }
     }
-
 
     /**
      * Retreats the horse in the specified row by moving it one position backward.
@@ -65,7 +62,6 @@ public class Board {
         }
     }
 
-
     /**
      * Advances the horse in the specified row by moving it one position forward.
      *
@@ -81,7 +77,6 @@ public class Board {
         }
     }
 
-
     /**
      * Check the state of the game to see if there is a winner.
      *
@@ -95,7 +90,6 @@ public class Board {
         }
         return null;
     }
-
 
     /**
      * Retrieves the current position of a horse on the board.
@@ -116,44 +110,6 @@ public class Board {
         }
         return 0;
     }
-
-
-    /**
-     * Retrieves the position of a specific card on the board.
-     * <p>
-     * This method searches the board for the given card and returns its position
-     * as an array containing the row and column indices. If the card is not found,
-     * it returns {@code null}.
-     * </p>
-     *
-     * @param card The {@code Card} to locate on the board.
-     * @return An array with two integers: the row and column indices of the card's position,
-     *         or {@code null} if the card is not found.
-     */
-    public int[] getCardPosition(Card card) {
-        for (int row = 0; row < board.length; row++) {
-            for (int col = 0; col < board[row].length; col++) {
-                if (board[row][col] != null && board[row][col].equals(card)) {
-                    return new int[]{row, col};
-                }
-            }
-        }
-        return null; // Card not found
-    }
-
-
-    public int[] calculateNewPosition(Card card, boolean movesForward) {
-        int[] currentPosition = getCardPosition(card);
-        if (currentPosition != null) {
-            int row = currentPosition[0];
-            int col = currentPosition[1];
-            col = movesForward ? col + 1 : col - 1; // Advance or retreat
-            col = Math.max(0, Math.min(col, board[row].length - 1)); // Clamp within bounds
-            return new int[]{row, col};
-        }
-        return null; // Invalid calculation
-    }
-
 
     /**
      * Gets the current state of the board
