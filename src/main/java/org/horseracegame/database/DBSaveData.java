@@ -260,12 +260,15 @@ public class DBSaveData {
                     if (player == null) {
                         continue;
                     }
+                    String cardSuit = (player.getBet() != null && player.getBet().getHorseBet() != null)
+                            ? player.getBet().getHorseBet().getSuit().name()
+                            : null;
 
                     updatePlayer.setInt(1, CurrentGame.getInstance().getCurrentGameId());
                     updatePlayer.setInt(2, playerManager.getPlayers().indexOf(player));
                     updatePlayer.setString(3, player.getUserName());
                     updatePlayer.setInt(4, player.getBet() != null ? player.getBet().getBetAmount() : 0);
-                    updatePlayer.setString(5, player.getBet() != null ? player.getBet().getHorseBet().getCardCode() : null);
+                    updatePlayer.setString(5, cardSuit);
                     updatePlayer.setInt(6, player.getBankroll());
                     updatePlayer.setBoolean(7, player instanceof Human);
 
