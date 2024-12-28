@@ -4,16 +4,22 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
+<?import javafx.geometry.Insets?>
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.horseracegame.controllers.LoadGameController">
    <top>
       <ImageView fx:id="loadGameImage" pickOnBounds="true" preserveRatio="true" styleClass="" BorderPane.alignment="CENTER">
       </ImageView>
    </top>
+   <!--<Button fx:id="exitButton" mnemonicParsing="false" onAction="#back" text="Exit">
+      <VBox.margin>
+         <Insets bottom="10.0" top="10.0" />
+      </VBox.margin></Button>-->
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
             <ComboBox fx:id="savedGamesComboBox" prefWidth="200.0" promptText="Select game" />
             <Button fx:id="loadGameButton" mnemonicParsing="false" onAction="#loadGame" text="Load Game" />
+            <Button fx:id="backGameButton" mnemonicParsing="false" onAction="#backToWelcome" text="Back" />
          </children>
       </HBox>
    </center>

@@ -34,7 +34,7 @@ public class LoadGameController {
     @FXML
     public ComboBox<String> savedGamesComboBox;
     @FXML
-    public Button loadGameButton;
+    public Button loadGameButton, backGameButton;
 
 
     /**
@@ -183,6 +183,9 @@ public class LoadGameController {
         }
     }
 
+    public void setPlayerManager(PlayerManager playerManager) {
+        this.playerManager = playerManager;
+    }
 
     /**
      * Navigates to the race view with the loaded game data.
@@ -236,6 +239,36 @@ public class LoadGameController {
         WelcomeController welcomeController = welcomeViewLoader.getController();
         welcomeController.initView(playerManager);
 
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene welcomeViewScene = new Scene(welcomeViewRoot);
+        welcomeViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());
+        stage.setScene(welcomeViewScene);
+        stage.show();
+    }
+
+    @FXML
+    private void backToWelcome(ActionEvent event) {
+        FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
+        BorderPane welcomeViewRoot;
+
+        try {
+            welcomeViewRoot = welcomeViewLoader.load();
+        } catch (IOException e) {
+            System.out.println("Error al cargar WelcomeView: " + e.getMessage());
+            return;
+        }
+
+        // Obtén el controlador del WelcomeView
+        WelcomeController welcomeController = welcomeViewLoader.getController();
+
+        // Pasa el playerManager al controlador antes de inicializar la vista
+        if (playerManager != null) {
+            welcomeController.initView(playerManager);
+        } else {
+            System.out.println("Error: PlayerManager no inicializado.");
+        }
+
+        // Cambia la escena
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene welcomeViewScene = new Scene(welcomeViewRoot);
         welcomeViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());

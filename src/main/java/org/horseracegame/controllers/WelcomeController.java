@@ -111,6 +111,8 @@ public class WelcomeController {
         nextRaceButton.setDisable(!isGameActive);
         newGameButton.setDisable(isGameActive);
 
+        dynamicContentVBox.getChildren().clear();
+
         if (!playerManager.getPlayers().isEmpty()) {
             displayRanking();
         } else {
@@ -130,6 +132,8 @@ public class WelcomeController {
      * The welcome message invites the user to start a new game.
      */
     private void displayWelcomeMessage() {
+        dynamicContentVBox.getChildren().clear();
+
         String welcomeMessage = "Welcome to the Horse Race Game!\nTo start a new game please click on the 'New Game' button";
         Label welcomeLabel = new Label(welcomeMessage);
         welcomeLabel.getStyleClass().add("welcomeLabel");
@@ -269,7 +273,9 @@ public class WelcomeController {
             System.out.println("Error: " + e.getMessage());
         }
         LoadGameController loadGameController = loadGameViewLoader.getController();
+        loadGameController.setPlayerManager(playerManager);
         loadGameController.initView();
+
         Stage stage =(Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene loadGameViewScene = new Scene(loadGameViewRoot);
         loadGameViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/loadGameView-style.css")).toExternalForm());
