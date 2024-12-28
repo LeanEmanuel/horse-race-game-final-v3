@@ -65,7 +65,7 @@ public class DBLoadData {
                     player.setBet(new Bet(amountBet, betCard));
                 }
 
-                playerManager.getPlayers().add(player);
+                playerManager.addPlayer(player);
                 System.out.println("Player added metodo loadPlayers: " + player);
             }
         }

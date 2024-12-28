@@ -110,7 +110,7 @@ public class DBSaveData {
             }
 
             try (PreparedStatement updatePlayer = connection.prepareStatement(
-                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND player_position = ?")) {
+                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND player_name = ?")) {
 
                 for (int i = 0; i < playerManager.getPlayers().size(); i++) {
                     Player player = playerManager.getIndexPlayer(i);
@@ -120,7 +120,7 @@ public class DBSaveData {
                     updatePlayer.setInt(3, player.getBankroll());
 
                     updatePlayer.setInt(4, CurrentGame.getInstance().getCurrentGameId());
-                    updatePlayer.setInt(5, i);
+                    updatePlayer.setString(5, player.getUserName());
 
                     updatePlayer.addBatch();
                 }
@@ -211,13 +211,14 @@ public class DBSaveData {
             connection.setAutoCommit(false);
 
             try (PreparedStatement eliminatePlayer = connection.prepareStatement(
-                    "DELETE FROM player WHERE game_id = ? AND player_position = ?")) {
+                    "DELETE FROM player WHERE game_id = ? AND player_name = ?")) {
 
                 for (int i = 0; i < playerManager.getPlayers().size(); i++) {
+                    Player player = playerManager.getIndexPlayer(i);
                     if (playerManager.getIndexPlayerBankroll(i) < playerManager.getMIN_BET()) {
 
                         eliminatePlayer.setInt(1, CurrentGame.getInstance().getCurrentGameId());
-                        eliminatePlayer.setInt(2, i);
+                        eliminatePlayer.setString(2, player.getUserName());
 
                         eliminatePlayer.addBatch();
                     }
@@ -249,28 +250,12 @@ public class DBSaveData {
             connection.setAutoCommit(false);
 
             try (PreparedStatement updatePlayer = connection.prepareStatement(
-                    "INSERT INTO player (game_id, player_position, player_name, amount_bet, card_code_bet, bankroll, is_human) " +
-                            "VALUES (?, ?, ?, ?, ?, ?, ?)" +
-                            "ON DUPLICATE KEY UPDATE " +
-                            "amount_bet = VALUES(amount_bet), " +
-                            "card_code_bet = VALUES(card_code_bet), " +
-                            "bankroll = VALUES(bankroll);")) {
+                    "UPDATE player SET amount_bet = 0, card_code_bet = null, bankroll = ? WHERE game_id = ? AND player_name = ?")) {
 
                 for (Player player : playerManager.getPlayers()) {
-                    if (player == null) {
-                        continue;
-                    }
-                    String cardSuit = (player.getBet() != null && player.getBet().getHorseBet() != null)
-                            ? player.getBet().getHorseBet().getSuit().name()
-                            : null;
-
-                    updatePlayer.setInt(1, CurrentGame.getInstance().getCurrentGameId());
-                    updatePlayer.setInt(2, playerManager.getPlayers().indexOf(player));
+                    updatePlayer.setInt(1, player.getBankroll());
+                    updatePlayer.setInt(2, CurrentGame.getInstance().getCurrentGameId());
                     updatePlayer.setString(3, player.getUserName());
-                    updatePlayer.setInt(4, player.getBet() != null ? player.getBet().getBetAmount() : 0);
-                    updatePlayer.setString(5, cardSuit);
-                    updatePlayer.setInt(6, player.getBankroll());
-                    updatePlayer.setBoolean(7, player instanceof Human);
 
                     updatePlayer.addBatch();
                 }

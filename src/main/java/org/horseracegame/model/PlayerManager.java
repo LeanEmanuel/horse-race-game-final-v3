@@ -145,7 +145,7 @@ public class PlayerManager {
      * @return arraylist List of players created
      */
     public ArrayList<Player> getPlayers() {
-        return players;
+        return new ArrayList<>(players);
     }
 
 
