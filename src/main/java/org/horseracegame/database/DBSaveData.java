@@ -3,6 +3,7 @@ package org.horseracegame.database;
 import org.horseracegame.model.Board;
 import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardFace;
+import org.horseracegame.model.player.Human;
 import org.horseracegame.model.sessionmanager.GameDefaults;
 import org.horseracegame.model.GameHorsesRace;
 import org.horseracegame.model.sessionmanager.CurrentGame;
@@ -248,15 +249,25 @@ public class DBSaveData {
             connection.setAutoCommit(false);
 
             try (PreparedStatement updatePlayer = connection.prepareStatement(
-                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ?, player_position = ? WHERE game_id = ? AND player_name = ?")) {
+                    "INSERT INTO player (game_id, player_position, player_name, amount_bet, card_code_bet, bankroll, is_human) " +
+                            "VALUES (?, ?, ?, ?, ?, ?, ?)" +
+                            "ON DUPLICATE KEY UPDATE " +
+                            "amount_bet = VALUES(amount_bet), " +
+                            "card_code_bet = VALUES(card_code_bet), " +
+                            "bankroll = VALUES(bankroll);")) {
 
                 for (Player player : playerManager.getPlayers()) {
-                    updatePlayer.setInt(1, GameDefaults.DEFAULT_BET_AMOUNT);
-                    updatePlayer.setString(2, GameDefaults.DEFAULT_CARD_CODE);
-                    updatePlayer.setInt(3, player.getBankroll());
-                    updatePlayer.setInt(4, playerManager.getPlayers().indexOf(player));
-                    updatePlayer.setInt(5, CurrentGame.getInstance().getCurrentGameId());
-                    updatePlayer.setString(6, player.getUserName());
+                    if (player == null) {
+                        continue;
+                    }
+
+                    updatePlayer.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+                    updatePlayer.setInt(2, playerManager.getPlayers().indexOf(player));
+                    updatePlayer.setString(3, player.getUserName());
+                    updatePlayer.setInt(4, player.getBet() != null ? player.getBet().getBetAmount() : 0);
+                    updatePlayer.setString(5, player.getBet() != null ? player.getBet().getHorseBet().getCardCode() : null);
+                    updatePlayer.setInt(6, player.getBankroll());
+                    updatePlayer.setBoolean(7, player instanceof Human);
 
                     updatePlayer.addBatch();
                 }

@@ -93,7 +93,14 @@ public class WelcomeController {
      */
     private void initData (PlayerManager playerManager) {
         this.playerManager = playerManager;
-        this.isGameActive = !playerManager.isGameOver();
+        System.out.println("jugadores en welcome players: " + playerManager.getPlayers());
+
+        //Comprobar si hay jugadores y si la partida está activa
+        if (playerManager.getPlayers().isEmpty()) {
+            this.isGameActive = false; // No hay jugadores, juego inactivo
+        } else {
+            this.isGameActive = !playerManager.isGameOver(); // Verificar si el juego está activo o terminado
+        }
     }
 
     /**
@@ -104,7 +111,7 @@ public class WelcomeController {
         nextRaceButton.setDisable(!isGameActive);
         newGameButton.setDisable(isGameActive);
 
-        if (isGameActive) {
+        if (!playerManager.getPlayers().isEmpty()) {
             displayRanking();
         } else {
             displayWelcomeMessage();
@@ -156,6 +163,8 @@ public class WelcomeController {
      * The method uses CSS to style each part of the display.
      */
     private void displayRanking() {
+        dynamicContentVBox.getChildren().clear();
+
         ArrayList<Player> players = playerManager.getPlayers();
         Collections.sort(players);
 

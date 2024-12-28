@@ -114,6 +114,7 @@ public class LoadGameController {
             System.out.println("Error loading game data.");
             return;
         }
+        System.out.println(gameHorsesRace.getActive());
         if (gameHorsesRace.getActive()) {
             goToRaceViewWithLoadedData(event);
         } else {
@@ -150,7 +151,11 @@ public class LoadGameController {
         try {
             //cargar estado de la partida
             gameHorsesRace = dbLoadData.loadGameState(gameId);
+            System.out.println("carga de game horse race correcta");
+
             playerManager = dbLoadData.loadPlayers(gameId);
+
+            System.out.println("carga de players correcta " + playerManager.getPlayers());
 
             //cargar el pote
             int pot = dbLoadData.loadPot(gameId);

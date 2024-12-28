@@ -40,7 +40,7 @@ public class DBLoadData {
         PlayerManager playerManager = new PlayerManager();
         Connection connection = dbConnection.openConnection();
 
-        String query = "SELECT player_position, player_name, bankroll, is_human, active, amount_bet, card_code_bet " +
+        String query = "SELECT player_position, player_name, bankroll, is_human, amount_bet, card_code_bet " +
                 "FROM player WHERE game_id = ?";
 
         try (PreparedStatement ps = connection.prepareStatement(query)) {
@@ -52,7 +52,6 @@ public class DBLoadData {
                 int position = result.getInt("player_position");
                 int bankroll = result.getInt("bankroll");
                 boolean isHuman = result.getBoolean("is_human");
-                boolean active = result.getBoolean("active");
                 int amountBet = result.getInt("amount_bet");
                 String cardCodeBet = result.getString("card_code_bet");
 
@@ -60,20 +59,14 @@ public class DBLoadData {
                         ? new Human(playerName, bankroll)
                         : new Bot(playerName, bankroll);
 
-                // Set the player's activity status
-                player.setActive(active);
-
                 // Set the player's bet if applicable
                 if (amountBet > 0 && cardCodeBet != null) {
                     Card betCard = Card.fromSuitOnly(cardCodeBet);
                     player.setBet(new Bet(amountBet, betCard));
                 }
 
-                // Añadir jugador en la posición específica de la lista
-                while (playerManager.getPlayers().size() <= position) {
-                    playerManager.getPlayers().add(null);
-                }
-                playerManager.getPlayers().set(position, player);
+                playerManager.getPlayers().add(player);
+                System.out.println("Player added metodo loadPlayers: " + player);
             }
         }
         return playerManager;
@@ -133,7 +126,7 @@ public class DBLoadData {
                 gameHorsesRace.setCurrentTurn(result.getInt("current_turn"));
                 gameHorsesRace.setActive(result.getBoolean("is_race_active"));
             } else {
-                throw new SQLException("No se encontró el estado del juego para el game_id: " + gameId);
+                throw new SQLException("Game state not found for game_id: " + gameId);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -214,7 +207,7 @@ public class DBLoadData {
                 return result.getInt("current_turn");
             }
         }
-        throw new SQLException("No se encontró el turno actual para game_id: " + gameId);
+        throw new SQLException("Current turn not found for game_id: " + gameId);
     }
 
 
