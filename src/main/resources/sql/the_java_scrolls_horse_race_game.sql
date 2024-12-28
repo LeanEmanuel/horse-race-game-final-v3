@@ -32,7 +32,6 @@ CREATE TABLE if NOT EXISTS Player (
 	card_code_bet VARCHAR(20),
 	bankroll INT NOT NULL,
 	is_human BOOLEAN NOT NULL,
-	active BOOLEAN NOT NULL,
 	PRIMARY KEY (player_position, game_id),
 	FOREIGN KEY (game_id) REFERENCES Game(game_id) ON DELETE CASCADE ON UPDATE CASCADE
 );

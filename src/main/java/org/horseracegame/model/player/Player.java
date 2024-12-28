@@ -7,13 +7,11 @@ public abstract class Player implements Comparable<Player> {
     private String userName;
     private int bankroll;
     private Bet bet;
-    private Boolean active;
 
     public Player(String userName, int bankroll) {
         this.userName = userName;
         this.bankroll = bankroll;
         this.bet = null;
-        this.active = true;
     }
 
     public String getUserName() {
@@ -26,14 +24,6 @@ public abstract class Player implements Comparable<Player> {
 
     public Boolean isHuman() {
         return this instanceof Human;
-    }
-
-    public void setActive(Boolean active) {
-        this.active = active;
-    }
-
-    public Boolean getActive() {
-        return active;
     }
 
     public int getBankroll() {

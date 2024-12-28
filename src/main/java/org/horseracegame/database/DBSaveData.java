@@ -56,7 +56,7 @@ public class DBSaveData {
             }
 
             try (PreparedStatement insertPlayer = connection.prepareStatement(
-                    "INSERT INTO player (game_id, player_position, player_name, amount_bet, card_code_bet, bankroll, is_human, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
+                    "INSERT INTO player (game_id, player_position, player_name, amount_bet, card_code_bet, bankroll, is_human) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
 
                 for (int i = 0; i < playerManager.getPlayers().size(); i++) {
                     Player player = playerManager.getIndexPlayer(i);
@@ -68,7 +68,6 @@ public class DBSaveData {
                     insertPlayer.setString(5, GameDefaults.DEFAULT_CARD_CODE);
                     insertPlayer.setInt(6, player.getBankroll());
                     insertPlayer.setBoolean(7, player.isHuman());
-                    insertPlayer.setBoolean(8, player.getActive());
 
                     insertPlayer.addBatch();
                 }
@@ -211,17 +210,13 @@ public class DBSaveData {
             connection.setAutoCommit(false);
 
             try (PreparedStatement eliminatePlayer = connection.prepareStatement(
-                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ?, active = false WHERE game_id = ? AND player_position = ?")) {
+                    "DELETE FROM player WHERE game_id = ? AND player_position = ?")) {
 
                 for (int i = 0; i < playerManager.getPlayers().size(); i++) {
                     if (playerManager.getIndexPlayerBankroll(i) < playerManager.getMIN_BET()) {
 
-                        eliminatePlayer.setInt(1, GameDefaults.DEFAULT_BET_AMOUNT);
-                        eliminatePlayer.setString(2, GameDefaults.DEFAULT_CARD_CODE);
-                        eliminatePlayer.setInt(3, GameDefaults.DEFAULT_BANKROLL);
-
-                        eliminatePlayer.setInt(4, CurrentGame.getInstance().getCurrentGameId());
-                        eliminatePlayer.setInt(5, i);
+                        eliminatePlayer.setInt(1, CurrentGame.getInstance().getCurrentGameId());
+                        eliminatePlayer.setInt(2, i);
 
                         eliminatePlayer.addBatch();
                     }
@@ -246,27 +241,50 @@ public class DBSaveData {
         }
     }
 
-    public void updatePlayerAndBoard(PlayerManager playerManager, GameHorsesRace gameHorsesRace) {
+    public void updatePlayer(PlayerManager playerManager) {
         Connection connection = null;
         try {
             connection = dbInstance.openConnection();
             connection.setAutoCommit(false);
 
             try (PreparedStatement updatePlayer = connection.prepareStatement(
-                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ? WHERE game_id = ? AND active = 1")) {
+                    "UPDATE player SET amount_bet = ?, card_code_bet = ?, bankroll = ?, player_position = ? WHERE game_id = ? AND player_name = ?")) {
 
                 for (Player player : playerManager.getPlayers()) {
-                    if (player.getActive()) {
-                        updatePlayer.setInt(1, GameDefaults.DEFAULT_BET_AMOUNT);
-                        updatePlayer.setString(2, GameDefaults.DEFAULT_CARD_CODE);
-                        updatePlayer.setInt(3, player.getBankroll());
-                        updatePlayer.setInt(4, CurrentGame.getInstance().getCurrentGameId()); //TODO comprobar que se actualizan los datos de los players al terminar la carrera
+                    updatePlayer.setInt(1, GameDefaults.DEFAULT_BET_AMOUNT);
+                    updatePlayer.setString(2, GameDefaults.DEFAULT_CARD_CODE);
+                    updatePlayer.setInt(3, player.getBankroll());
+                    updatePlayer.setInt(4, playerManager.getPlayers().indexOf(player));
+                    updatePlayer.setInt(5, CurrentGame.getInstance().getCurrentGameId());
+                    updatePlayer.setString(6, player.getUserName());
 
-                        updatePlayer.addBatch();
-                    }
+                    updatePlayer.addBatch();
                 }
                 updatePlayer.executeBatch();
             }
+
+            connection.commit();
+        } catch (SQLException e) {
+            try {
+                if (!connection.getAutoCommit()) {
+                    connection.rollback();
+                }
+            } catch (SQLException rollbackException) {
+                handleSQLException(rollbackException);
+            }
+            handleSQLException(e);
+        } finally {
+            if (connection != null) {
+                dbInstance.closeConnection();
+            }
+        }
+    }
+
+    public void updateBoard(GameHorsesRace gameHorsesRace) {
+        Connection connection = null;
+        try {
+            connection = dbInstance.openConnection();
+            connection.setAutoCommit(false);
 
             try (PreparedStatement resetBoard = connection.prepareStatement(
                     "UPDATE gameboard SET position = ? WHERE game_id = ?")) {

@@ -67,6 +67,7 @@ public class FinishRaceController {
         this.winnerCard = winnerCard;
         this.playerEarnings = playerEarnings;
         this.lostPlayers = this.playerManager.removeLosers();
+        dbSaveData.updatePlayer(playerManager);
     }
 
     /**

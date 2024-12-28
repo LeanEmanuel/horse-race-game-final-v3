@@ -193,7 +193,7 @@ public class RaceController {
                 dbSaveData.updateGameInactiveState(playerManager.getPot());
                 dbSaveData.resetDrawnDeck();
                 dbSaveData.eliminatePlayers(playerManager);
-                dbSaveData.updatePlayerAndBoard(playerManager, gameHorsesRace);
+                dbSaveData.updateBoard(gameHorsesRace);
 
                 goToFinishRace(winner);
             }
