@@ -6,6 +6,7 @@ CREATE TABLE if NOT EXISTS Game (
    game_id INT AUTO_INCREMENT PRIMARY KEY,
    is_race_active BOOLEAN NOT NULL,
    current_turn INT NOT NULL,
+   last_drawn_card VARCHAR(20),
    pot INT NOT NULL
 );
 

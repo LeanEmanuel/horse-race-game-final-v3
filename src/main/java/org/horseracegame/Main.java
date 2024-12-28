@@ -21,7 +21,7 @@ public class Main extends Application {
         try {
             root = mainLoader.load();
         } catch (IOException e) {
-            System.out.println("Error: "+ e.getMessage());;
+            System.out.println("Error: "+ e.getMessage());
         }
         Scene scene = new Scene(root);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());

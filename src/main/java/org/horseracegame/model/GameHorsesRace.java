@@ -7,6 +7,7 @@ import org.horseracegame.model.deck.Card;
 import org.horseracegame.model.deck.CardSuit;
 import org.horseracegame.model.deck.CardsDeck;
 import org.horseracegame.model.deck.FacedCard;
+import org.horseracegame.model.sessionmanager.CurrentGame;
 import org.horseracegame.utils.JsonUtils;
 import org.horseracegame.utils.ConsoleView;
 
@@ -14,6 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 
 import static org.horseracegame.model.deck.CardFace.KING;
 import static org.horseracegame.model.deck.CardFace.KNIGHT;
@@ -40,12 +42,55 @@ public class GameHorsesRace {
 
 
     /**
+     * Restores the game state from the provided data.
+     * <p>
+     * This method initializes the board, deck, and other components
+     * of the game based on the state retrieved from the database.
+     * It restores the positions of the horses, removes already drawn
+     * cards from the deck, and sets up the board accordingly.
+     * </p>
+     *
+     * @param boardState A list of arrays representing the horse positions on the board.
+     *                   Each array contains the horse index and its position.
+     * @param drawnCards A list of cards that have already been drawn in the game.
+     * @param horses     A list of cards representing the horses participating in the game.
+     */
+    public void restoreState(List<int[]> boardState, ArrayList<Card> drawnCards, ArrayList<Card> horses) {
+
+        //Crear el tablero con los caballos iniciales
+        this.board = new Board(horses, RACE_LENGTH, false);
+
+        //Inicializar el mazo y quitar las cartas extraídas
+        this.cardsDeck = new CardsDeck();
+        modifyDeck();
+
+        for (Card card : drawnCards) {
+            if (this.cardsDeck.contains(card)) {
+                this.cardsDeck.removeCard(card);
+                System.out.println("Removed card: " + card.getCardCode());
+            } else {
+                System.out.println("Card not found in deck: " + card.getCardCode());
+            }
+        }
+        //Restaurar las cartas extraídas
+        this.drawnCards = new ArrayList<>(drawnCards);
+
+        //Colocar los caballos en las posiciones guardadas
+        for (int[] state : boardState) {
+            int horseIndex = state[0];
+            int position = state[1];
+            board.getBoard()[horseIndex][position] = horses.get(horseIndex);
+        }
+    }
+
+
+    /**
      * Prepares the game to start a new round.
      * This method initializes the card deck, modifies the deck according to the rules,
      * sets up the board for the game, and starts the first turn at 1.
      */
     public void getReady() {
-        board = new Board(cardsKnight, RACE_LENGTH);
+        board = new Board(cardsKnight, RACE_LENGTH, true);
         currentTurn = 0;
         isActive = true;
     }
@@ -88,8 +133,12 @@ public class GameHorsesRace {
      */
     public boolean takeTurn() throws GameExceptions.DeckEmptyException {
 
-        try{
+        try {
             lastDrawnCard = drawCard();
+
+            //Guarda en la BBDD la ultima carta
+            dbSaveData.saveLastDrawnCard(CurrentGame.getInstance().getCurrentGameId(), lastDrawnCard);
+
 
             //Guardar en JSON
             drawnCards.add(lastDrawnCard);
@@ -99,9 +148,10 @@ public class GameHorsesRace {
             } catch (IOException e) {
                 consoleView.displayError(e.getMessage());
             }
+            boolean directionMove = moveHorse(lastDrawnCard);
             currentTurn++;
-            return moveHorse(lastDrawnCard);
-        }catch (GameExceptions.DeckEmptyException e){
+            return directionMove;
+        } catch (GameExceptions.DeckEmptyException e) {
             // TODO Se eliminan las cartas de la bbdd para resetear y preparar la baraja
             dbSaveData.resetDrawnDeck();
 
@@ -278,6 +328,7 @@ public class GameHorsesRace {
         this.currentTurn = currentTurn;
     }
 
+
     /**
      * Gets the card that has been draw in the current turn.
      *
@@ -287,6 +338,9 @@ public class GameHorsesRace {
         return lastDrawnCard;
     }
 
+    public void setLastDrawnCard(Card lastDrawnCard) {
+        this.lastDrawnCard = lastDrawnCard;
+    }
 
     public CardsDeck getCardsDeck() {
         return cardsDeck;

@@ -30,6 +30,11 @@ public abstract class Player implements Comparable<Player> {
         return bankroll;
     }
 
+    public void setBet(Bet bet) {
+        this.bet = bet;
+    }
+
+
     /**
      * Checks if the player has the amount indicated by himself and make the bet.
      *
