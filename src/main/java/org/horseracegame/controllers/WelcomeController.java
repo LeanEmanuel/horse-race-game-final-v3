@@ -71,7 +71,6 @@ public class WelcomeController {
         if (!isDatabaseInitialized) {
             DBConnection dbConnection = DBConnection.getInstance();
             dbConnection.openConnection();
-            System.out.println("Database initialized and ready.");
             dbConnection.closeConnection();
             isDatabaseInitialized = true;
         }

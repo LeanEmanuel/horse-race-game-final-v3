@@ -35,7 +35,6 @@ public class DBConnection {
                 connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
             }
         } catch (SQLException e) {
-            System.out.println("Error opening connection: " + e.getMessage());
             if (e.getMessage().contains("Unknown database")) {
                 createDatabase();
             }
@@ -59,7 +58,6 @@ public class DBConnection {
             // Connects to the specific database URL
             connection = DriverManager.getConnection(DBInfo.URL, DBInfo.USER, DBInfo.PASSWORD);
 
-            System.out.println("Database has been created.");
         } catch (SQLException e) {
             System.out.println("Error creating database: " + e.getMessage());
         }
@@ -83,8 +81,6 @@ public class DBConnection {
             StringBuilder sqlBuilder = new StringBuilder();
             String line;
 
-            System.out.println("Reading SQL file..");
-
             // While SQL files contains lines..
             while ((line = br.readLine()) != null) {
                 sqlBuilder.append(line); // Add line to the string builder
@@ -95,7 +91,6 @@ public class DBConnection {
                     sqlBuilder.setLength(0);
                 }
             }
-            System.out.println("Database structure has been set.");
         } catch (IOException | SQLException e) {
             System.out.println("Error reading the SQL file: " + e.getMessage());
         }
